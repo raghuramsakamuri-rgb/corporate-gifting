@@ -335,3 +335,15 @@ pre.code { background: var(--maroon-900); color: var(--gold-100); padding: 1rem 
 .coming-up { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
 .coming-up__card { display: flex; flex-direction: column; gap: 0.3rem; }
 .coming-up__card strong { font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; color: var(--maroon-800); }
+
+/* Loading placeholders */
+.page-loading { padding-block: 3rem; }
+.page-loading--compact { padding-block: 0.5rem; }
+.skel { background: linear-gradient(90deg, rgba(90, 30, 45, 0.06) 25%, rgba(90, 30, 45, 0.12) 37%, rgba(90, 30, 45, 0.06) 63%); background-size: 400% 100%; animation: skel 1.4s ease infinite; border-radius: 8px; }
+.skel--title { height: 2.4rem; width: min(420px, 70%); margin-bottom: 1rem; }
+.skel--line { height: 0.9rem; width: min(640px, 90%); margin-bottom: 0.6rem; }
+.skel--short { width: min(360px, 55%); }
+.skel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; margin-top: 2rem; }
+.skel--card { height: 220px; }
+@keyframes skel { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+@media (prefers-reduced-motion: reduce) { .skel { animation: none; } }
