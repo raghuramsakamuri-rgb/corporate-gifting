@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { getCatalogue, getCategories, getCollections } from "@/lib/catalogue";
 import { ProductGrid } from "@/components/product-card";
@@ -31,6 +32,7 @@ export default async function BeyondTheOrdinary({ searchParams }: { searchParams
           </div>
           {activeCollection && (
             <div className="mt-1">
+              {activeCollection.hero_image_url && <img className="collection-banner" src={activeCollection.hero_image_url} alt={activeCollection.name} />}
               <h2 className="mb-0">{activeCollection.name}</h2>
               <p className="lead">{activeCollection.tagline} {activeCollection.introduction}</p>
             </div>

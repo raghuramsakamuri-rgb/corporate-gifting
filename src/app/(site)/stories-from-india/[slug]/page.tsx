@@ -20,6 +20,7 @@ export default async function RegionPage({ params }: { params: P }) {
   return (
     <>
       <PageHero crumbs={[{ href: "/stories-from-india", label: "Stories from India" }]} eyebrow={c.region_name ?? "Stories from India"} title={c.name} lead={c.tagline} />
+      {c.hero_image_url && <div className="container"><img className="collection-banner" src={c.hero_image_url} alt={`${c.name} — ${c.tagline ?? ""}`} /></div>}
       <section className="section section--tight">
         <div className="container two-col">
           <div className="prose">
