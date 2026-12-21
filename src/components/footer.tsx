@@ -1,0 +1,56 @@
+import Link from "next/link";
+import { site } from "@/lib/site";
+import { BrandMark, Placeholder } from "./brand";
+
+export function Footer() {
+  return (
+    <footer className="site-footer">
+      <div className="container">
+        <div className="footer-grid">
+          <div>
+            <div className="row" style={{ marginBottom: "1rem" }}>
+              <BrandMark />
+              <strong style={{ fontFamily: "var(--font-display)", fontSize: "1.4rem", color: "var(--white)" }}>Tohfa</strong>
+            </div>
+            <p className="small">{site.tagline} {site.promise}</p>
+            <p className="small">
+              {site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <Placeholder>Add contact email</Placeholder>}
+              <br />
+              {site.phone ? <a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a> : <Placeholder>Add phone number</Placeholder>}
+            </p>
+          </div>
+          <div>
+            <h4>Discover</h4>
+            <ul>
+              <li><Link href="/catalogue">Catalogue</Link></li>
+              <li><Link href="/stories-from-india">Stories from India</Link></li>
+              <li><Link href="/beyond-the-ordinary">Beyond the Ordinary</Link></li>
+              <li><Link href="/makers">Makers</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Gifting</h4>
+            <ul>
+              <li><Link href="/consultant">AI gifting consultant</Link></li>
+              <li><Link href="/gift-box">Build a gift box</Link></li>
+              <li><Link href="/enquire">Corporate & bulk enquiry</Link></li>
+              <li><Link href="/events">Events</Link> · <Link href="/weddings">Weddings</Link></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Customers</h4>
+            <ul>
+              <li><Link href="/account">My orders</Link></li>
+              <li><Link href="/account/orders">Track an order</Link></li>
+              <li><Link href="/login">Sign in</Link></li>
+            </ul>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} Tohfa</span>
+          <span>{site.promise}</span>
+        </div>
+      </div>
+    </footer>
+  );
+}
