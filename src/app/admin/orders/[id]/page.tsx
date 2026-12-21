@@ -65,7 +65,7 @@ export default async function AdminOrder({ params, searchParams }: { params: P; 
         <div>
           <p className="eyebrow mb-0">{o.ref}{quote && <> · from <Link href={`/admin/quotations/${quote.id}`}>{quote.ref}</Link></>}</p>
           <h1 className="mb-0">{o.title}</h1>
-          <p className="small muted mb-0">{o.recipient_count ?? "?"} gifts · {o.destination_count} destination(s) · requested by {formatDate(o.requested_by)} · {formatINR(o.total, true)}</p>
+          <p className="small muted mb-0">{o.recipient_count != null ? `${o.recipient_count} gifts` : "Gift count not set"} · {o.destination_count} destination(s) · {o.requested_by ? `requested by ${formatDate(o.requested_by)}` : "no requested date"} · {formatINR(o.total, true)}</p>
         </div>
         <div className="row">{o.is_delayed && <span className="badge badge--danger">Delayed</span>}<StatusBadge status={o.status} /></div>
       </div>
