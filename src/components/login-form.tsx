@@ -31,10 +31,16 @@ export function LoginForm({ next }: { next: string }) {
       } else {
         const { error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: redirect } });
         if (error) throw error;
-        setMsg({ kind: "success", text: "We've emailed you a sign-in link." });
+        setMsg({ kind: "success", text: "We've emailed you a sign-in link. It works once, for one hour. If your inbox groups several of these emails together, use the newest one." });
       }
     } catch (err) {
-      setMsg({ kind: "error", text: (err as Error).message });
+      const m = (err as Error).message;
+      const text = /rate limit|only request this after|too many/i.test(m)
+        ? "Too many sign-in emails were requested. Please wait a few minutes and try again, or sign in with your password."
+        : /invalid login credentials/i.test(m)
+          ? "That email and password don’t match. If you haven’t set a password yet, use an email link, then set one under Account → Password."
+          : m;
+      setMsg({ kind: "error", text });
     } finally {
       setBusy(false);
     }

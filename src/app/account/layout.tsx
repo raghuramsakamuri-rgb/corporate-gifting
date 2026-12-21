@@ -14,6 +14,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
           <Link href="/account/orders">Orders & tracking</Link>
           <Link href="/account/concepts">Saved AI concepts</Link>
           <Link href="/account/settings">Profile & notifications</Link>
+          <Link href="/account/settings#password">Password</Link>
           <h4>Gifting</h4>
           <Link href="/consultant">AI consultant</Link>
           <Link href="/gift-box">Gift-box builder</Link>

@@ -15,7 +15,7 @@ export default async function LoginPage({ searchParams }: { searchParams: SP }) 
         {sp.error && (
           <div className="notice notice--error mb-1" role="alert">
             {sp.error === "expired"
-              ? "That sign-in link has expired. Request a new one below."
+              ? "That sign-in link has expired or was already used. If you asked for more than one, Gmail may group them into one conversation — open the newest email (at the bottom). Or request a new link below."
               : sp.error === "other_browser"
                 ? "That sign-in link was opened in a different browser from the one that requested it. Request a new link below, then open it in this same browser."
                 : "That sign-in link didn’t work. Please request a new one below."}

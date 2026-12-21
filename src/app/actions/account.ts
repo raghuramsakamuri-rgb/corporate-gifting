@@ -128,3 +128,22 @@ export async function uploadRecipients(_p: ActionState & { errors?: { row: numbe
   revalidatePath(`/account/orders/${orderId}`);
   return { ok: true, message: `${rows.length} recipients saved. They'll be kept until ${formatDate(retention)}, then deleted.` };
 }
+
+/** Set or change the signed-in person's password, so they can sign in without an email link. */
+export async function setPassword(_p: ActionState, form: FormData): Promise<ActionState> {
+  await requireUser();
+  const password = String(form.get("password") ?? "");
+  const confirm = String(form.get("confirm") ?? "");
+  if (password.length < 8) return { error: "Use at least 8 characters." };
+  if (!/[A-Za-z]/.test(password) || !/\d/.test(password)) return { error: "Use a mix of letters and numbers." };
+  if (password !== confirm) return { error: "The two passwords don’t match." };
+  const db = await createClient();
+  const { error } = await db.auth.updateUser({ password });
+  if (error) {
+    if (/same/i.test(error.message)) return { error: "That’s already your password." };
+    if (/reauth|recent/i.test(error.message)) return { error: "For security, sign out and sign in again with an email link, then set your password." };
+    if (/weak|pwned|compromised/i.test(error.message)) return { error: "That password is too easy to guess. Please choose another." };
+    return { error: error.message };
+  }
+  return { ok: true, message: "Password saved. You can now sign in with your email and this password." };
+}
