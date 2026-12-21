@@ -14,5 +14,6 @@ export async function GET(request: NextRequest) {
     console.error("[auth/callback] exchangeCodeForSession failed:", error.code ?? error.name, error.message);
     return NextResponse.redirect(new URL("/login?error=other_browser", url.origin));
   }
-  return NextResponse.redirect(new URL("/login?error=invalid", url.origin));
+  const reason = url.searchParams.get("error_code") === "otp_expired" ? "expired" : "invalid";
+  return NextResponse.redirect(new URL(`/login?error=${reason}`, url.origin));
 }
