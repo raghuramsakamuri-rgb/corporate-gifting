@@ -4,6 +4,7 @@ import "./globals.css";
 import { env, isSupabaseConfigured } from "@/lib/env";
 import { site } from "@/lib/site";
 import { SetupRequired } from "@/components/setup-required";
+import { Analytics } from "@vercel/analytics/next";
 
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", style: ["normal", "italic"], axes: ["opsz"] });
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
         {isSupabaseConfigured() ? children : <SetupRequired />}
+        <Analytics />
       </body>
     </html>
   );

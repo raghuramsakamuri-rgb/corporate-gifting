@@ -21,6 +21,7 @@ export function GiftBoxBuilder({ productOptions, packagingOptions, packaging, si
 }) {
   const { box, update } = useBox();
   const [savedId, setSavedId] = useState<string | null>(null);
+  const [guestQuote, setGuestQuote] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [estimate, setEstimate] = useState<EstimateResult | null>(null);
   const [location, setLocation] = useState("");
@@ -80,6 +81,38 @@ export function GiftBoxBuilder({ productOptions, packagingOptions, packaging, si
           <Link className="btn" href="/catalogue">Browse the catalogue</Link>
           <Link className="btn btn--outline" href="/consultant">Ask the AI consultant</Link>
         </div>
+      </div>
+    );
+  }
+
+  // Plain-text summary of the box, sent with a guest enquiry so the team sees exactly what was built.
+  const boxSummary = () => {
+    const pack = packaging.find((p) => p.id === box.packagingOptionId);
+    const lines = [
+      `Gift box: ${box.name} — ${box.quantity} boxes`,
+      "",
+      "In each box:",
+      ...box.lines.map((l) => {
+        const extras = [
+          l.storyCard ? "story card" : "",
+          ...l.personalisation.filter((p) => p.value.trim()).map((p) => `${p.name}: ${p.value.trim()}`),
+        ].filter(Boolean);
+        return `• ${l.name} × ${l.qtyPerBox}${extras.length ? ` (${extras.join("; ")})` : ""}`;
+      }),
+      pack ? `Packaging: ${pack.name}` : "",
+      box.brandColours.length ? `Brand colours: ${box.brandColours.join(", ")}` : "",
+      ...box.packaging.filter((p) => p.value.trim()).map((p) => `${p.name}: ${p.value.trim()}`),
+      box.greetingMessage.trim() ? `Greeting card: ${box.greetingMessage.trim()}` : "",
+    ].filter((x, i) => x !== "" || i === 1);
+    return lines.join("\n").slice(0, 2900);
+  };
+
+  if (guestQuote) {
+    return (
+      <div className="stack" style={{ "--gap": "1.5rem" } as React.CSSProperties}>
+        <div className="notice">Add your details and we&apos;ll send a quotation for this box. Your box contents are already filled in below — no account needed.</div>
+        <EnquiryForm defaults={{ ...defaults, kind: "gift_box", recipient_count: String(box.quantity), delivery_location: location, required_by: requiredBy, message: boxSummary() }} />
+        <button type="button" className="linkish" onClick={() => setGuestQuote(false)}>← Back to my box</button>
       </div>
     );
   }
@@ -278,7 +311,12 @@ export function GiftBoxBuilder({ productOptions, packagingOptions, packaging, si
             Save & request a quotation
           </button>
         ) : (
-          <Link href="/login?next=/gift-box" className="btn btn--block">Sign in to save & request a quote</Link>
+          <>
+            <button type="button" className="btn btn--block" onClick={() => { setError(null); setGuestQuote(true); }}>Request a quotation</button>
+            <p className="tiny muted mb-0" style={{ textAlign: "center" }}>
+              No account needed. <Link href="/login?next=/gift-box">Sign in</Link> to save boxes and track orders.
+            </p>
+          </>
         )}
       </aside>
     </div>

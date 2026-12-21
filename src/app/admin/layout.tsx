@@ -15,6 +15,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <Link href="/admin/enquiries?type=events">Events & weddings</Link>
           <Link href="/admin/quotations">Quotations</Link>
           <Link href="/admin/ai-concepts">AI concepts review</Link>
+          <Link href="/admin/ai-access">AI consultant access</Link>
           <h4>Operations</h4>
           <Link href="/admin/orders">Orders & fulfilment</Link>
           <Link href="/admin/orders?filter=delayed">Delayed orders</Link>

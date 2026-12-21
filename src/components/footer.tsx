@@ -36,6 +36,8 @@ export function Footer() {
               <li><Link href="/gift-box">Build a gift box</Link></li>
               <li><Link href="/enquire">Corporate & bulk enquiry</Link></li>
               <li><Link href="/events">Events</Link> · <Link href="/weddings">Weddings</Link></li>
+              <li><Link href="/occasions">Upcoming occasions</Link></li>
+              <li><a href="/catalogue.pdf" download>Catalogue (PDF)</a></li>
             </ul>
           </div>
           <div>

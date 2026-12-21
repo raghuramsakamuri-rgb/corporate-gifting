@@ -340,6 +340,21 @@ async function main() {
     const r = await as<{ ref: string }>(ids.alice, `select ref from orders where id = $1`, [order]);
     assert.match(r[0].ref, /^ORD-\d{4}-\d{5}$/);
   });
+  console.log("\nAI consultant access");
+  await db.query(`insert into public.ai_access (user_id, company, purpose) values ($1, 'Acme', 'Diwali gifts for 50 people'), ($2, 'Other', 'Client gifts for 20 partners')`, [ids.alice, ids.bob]);
+  await test("customers see only their own access request", async () => {
+    const r = await as<{ user_id: string }>(ids.alice, `select user_id from ai_access`);
+    assert.deepEqual(r.map((x) => x.user_id), [ids.alice]);
+  });
+  await test("customers cannot approve themselves or add requests directly", async () => {
+    await rejects(as(ids.alice, `update ai_access set status = 'approved' where user_id = $1`, [ids.alice]), /permission denied/);
+    await rejects(as(ids.alice, `insert into ai_access (user_id, status) values ($1, 'approved')`, [ids.bob]), /permission denied/);
+    await rejects(as(null, `select * from ai_access`), /permission denied/);
+  });
+  await test("staff see every access request", async () => {
+    const r = await as(ids.staff, `select user_id from ai_access`);
+    assert.equal(r.length, 2);
+  });
   void other;
 
   console.log(`\n${passed} passed${process.exitCode ? ", some FAILED" : ""}`);

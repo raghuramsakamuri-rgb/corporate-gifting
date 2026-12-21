@@ -1,6 +1,6 @@
 import "server-only";
 import { createServiceClient } from "@/lib/supabase/server";
-import { env, isEmailConfigured, isWhatsAppConfigured } from "@/lib/env";
+import { env, isEmailConfigured, isEmailTestMode, isWhatsAppConfigured, RESEND_TEST_SENDER } from "@/lib/env";
 import { site } from "@/lib/site";
 
 export type Channel = "email" | "whatsapp";
@@ -20,7 +20,11 @@ export async function queueNotification(opts: {
   createdBy?: string;
 }) {
   const db = createServiceClient();
-  const configured = opts.channel === "email" ? isEmailConfigured() : isWhatsAppConfigured();
+  // Team alerts (templates starting "staff_") can go out through Resend's test
+  // sender before a domain is verified; customer emails wait for the domain.
+  const configured = opts.channel === "email"
+    ? isEmailConfigured() || (isEmailTestMode() && opts.template.startsWith("staff_"))
+    : isWhatsAppConfigured();
   const { data: row } = await db
     .from("notification_outbox")
     .insert({
@@ -68,7 +72,7 @@ async function sendEmail(to: string, subject: string, text: string) {
   const res = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: { Authorization: `Bearer ${env.resendKey}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ from: env.notifyFrom, to: [to], subject, text }),
+    body: JSON.stringify({ from: env.notifyFrom || `${site.brand} <${RESEND_TEST_SENDER}>`, to: [to], subject, text }),
   });
   if (!res.ok) throw new Error(`Email provider error ${res.status}`);
   const json = (await res.json()) as { id?: string };

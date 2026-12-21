@@ -29,7 +29,12 @@ export default async function CataloguePage({ searchParams }: { searchParams: SP
 
   return (
     <>
-      <PageHero eyebrow="The collection" title={<>A curated collection of <em>meaningful</em> things</>} lead="Every piece is chosen for its story, its maker or the experience it creates. Filter by region, craft, occasion or budget." />
+      <PageHero eyebrow="The collection" title={<>A curated collection of <em>meaningful</em> things</>} lead="Every piece is chosen for its story, its maker or the experience it creates. Filter by region, craft, occasion or budget.">
+        <div className="btn-row mt-1">
+          <a href="/catalogue.pdf" className="btn btn--gold btn--sm" download>Download catalogue (PDF)</a>
+          <a href="/occasions" className="btn btn--ghost-light btn--sm">Upcoming occasions</a>
+        </div>
+      </PageHero>
       <section className="section section--tight">
         <div className="container catalogue-layout">
           <form className="filters" method="get">

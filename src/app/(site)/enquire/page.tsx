@@ -2,6 +2,7 @@ import { PageHero } from "@/components/page-hero";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { getCollections } from "@/lib/catalogue";
 import { getSession } from "@/lib/auth";
+import { OCCASIONS } from "@/lib/site";
 
 export const metadata = { title: "Corporate & bulk enquiry" };
 type SP = Promise<Record<string, string | undefined>>;
@@ -24,6 +25,7 @@ export default async function EnquirePage({ searchParams }: { searchParams: SP }
             defaults={{
               kind: regionThemed ? "region_themed" : "corporate",
               region: sp.region ?? "",
+              occasion: OCCASIONS.includes(sp.occasion ?? "") ? sp.occasion! : "",
               contact_name: profile?.full_name ?? "",
               email: profile?.email ?? "",
             }}

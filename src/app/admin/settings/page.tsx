@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
-import { env, isEmailConfigured, isServiceRoleConfigured, isWhatsAppConfigured } from "@/lib/env";
+import { env, isEmailConfigured, isEmailTestMode, isServiceRoleConfigured, isWhatsAppConfigured } from "@/lib/env";
 import { loadEstimatorSettings } from "@/lib/fulfilment/load";
 import { getProvider } from "@/lib/ai/provider";
 import { purgeRecipientDataNow, saveEstimatorSettings, saveRetention, setUserRole } from "@/app/actions/admin-settings";
@@ -34,7 +34,11 @@ export default async function AdminSettings({ searchParams }: { searchParams: SP
   const integrations: [string, boolean, string][] = [
     ["Supabase service role", isServiceRoleConfigured(), "Needed for enquiry references, delivery estimates, notifications and AI usage logging."],
     [`AI consultant (${env.aiProvider}, ${env.aiModel})`, ai.ready, ai.ready ? "Configured on the server." : `Not configured (${ai.reason}) — the consultant page tells customers and offers the enquiry form instead.`],
-    ["Email (Resend)", isEmailConfigured(), "Customer updates are logged as “not configured” until RESEND_API_KEY and NOTIFY_FROM_EMAIL are set."],
+    ["Email (Resend)", isEmailConfigured() || isEmailTestMode(), isEmailConfigured()
+      ? `Sending from ${env.notifyFrom}.`
+      : isEmailTestMode()
+        ? "Test mode: team alerts (new enquiries, AI access requests) go to the Resend account owner's inbox. Customer emails start once NOTIFY_FROM_EMAIL is set on a verified domain."
+        : "Not configured — set RESEND_API_KEY to receive team alerts, and NOTIFY_FROM_EMAIL (on a verified domain) for customer emails."],
     ["WhatsApp Cloud API", isWhatsAppConfigured(), "Only customers who opt in receive WhatsApp updates."],
   ];
   const retentionDays = (retention.data?.value as { retention_days?: number } | null)?.retention_days ?? 180;

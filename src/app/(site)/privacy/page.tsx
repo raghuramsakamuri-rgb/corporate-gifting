@@ -3,7 +3,7 @@ import { PageHero } from "@/components/page-hero";
 import { site } from "@/lib/site";
 
 export const metadata = { title: "Privacy Policy" };
-const UPDATED = "21 December 2026";
+const UPDATED = "22 December 2026";
 
 export default function PrivacyPage() {
   return (
@@ -24,7 +24,7 @@ export default function PrivacyPage() {
             <li><strong>Organisation details</strong> — company name, billing and delivery addresses and tax details such as GSTIN, if you set up an organisation for invoicing.</li>
             <li><strong>Recipient lists</strong> — names, phone numbers, delivery addresses and personal messages for the people receiving your gifts, when you upload a recipient spreadsheet.</li>
             <li><strong>Order details</strong> — quotations, orders, artwork and logos you upload, delivery records and our communications with you.</li>
-            <li><strong>Gifting consultant</strong> — the brief you type into our AI gifting consultant, when that feature is available.</li>
+            <li><strong>Gifting consultant</strong> — your request for access (company and what you&apos;re planning) and the briefs you type into our AI gifting consultant.</li>
             <li><strong>Technical data</strong> — basic information needed to run the site securely, such as sign-in cookies and server logs (IP address, browser type and pages requested).</li>
           </ul>
 
@@ -48,7 +48,7 @@ export default function PrivacyPage() {
           <h2>4. Who we share it with</h2>
           <p>We share personal data only with service providers who help us run our business, and only as much as they need:</p>
           <ul>
-            <li><strong>Hosting and database</strong> — Vercel (website hosting) and Supabase (database, sign-in and file storage).</li>
+            <li><strong>Hosting and database</strong> — Vercel (website hosting and anonymous page-view analytics) and Supabase (database, sign-in and file storage).</li>
             <li><strong>Couriers and logistics partners</strong> — recipient names, addresses and phone numbers, to deliver gifts.</li>
             <li><strong>Makers and suppliers</strong> — personalisation details such as names or messages to be printed or engraved; never your contact details unless needed.</li>
             <li><strong>Messaging</strong> — email and WhatsApp Business providers, to send updates you have asked for.</li>
@@ -59,7 +59,8 @@ export default function PrivacyPage() {
           <h2>5. Cookies and local storage</h2>
           <p>
             We use only the cookies needed to keep you signed in and to protect the site. Your gift box is saved in your own browser&apos;s local storage until you
-            send it to us. We do not use advertising or tracking cookies.
+            send it to us. We do not use advertising or tracking cookies. To understand which pages are useful, we use Vercel Web Analytics, which counts
+            page views without cookies and without identifying you.
           </p>
 
           <h2>6. How long we keep it</h2>

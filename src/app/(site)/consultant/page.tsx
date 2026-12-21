@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
-import { BriefForm, RefineForm } from "@/components/consult-forms";
+import { BriefForm, RefineForm, AccessRequestForm } from "@/components/consult-forms";
 import { ConceptCard, type ConceptRow } from "@/components/concept-card";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { getProvider } from "@/lib/ai/provider";
@@ -8,6 +8,7 @@ import { getCategories, getCollections } from "@/lib/catalogue";
 import { getSession, getPrimaryOrg, isStaffRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import type { Brief } from "@/lib/ai/schema";
+import { getAiAccess } from "@/lib/ai/access";
 
 export const metadata = { title: "AI gifting consultant" };
 type SP = Promise<Record<string, string | undefined>>;
@@ -17,6 +18,9 @@ export default async function ConsultantPage({ searchParams }: { searchParams: S
   const status = getProvider().status();
   const { user, profile } = await getSession();
   const org = user ? await getPrimaryOrg(user.id) : null;
+  const staff = isStaffRole(profile);
+  const access = user && !staff ? await getAiAccess(user.id) : null;
+  const canUse = staff || access?.status === "approved";
   const enquiryDefaults = { contact_name: profile?.full_name ?? "", email: profile?.email ?? "", company_name: org?.organisations?.name ?? "" };
 
   type SessionRow = { id: string; brief: Brief; title: string | null };
@@ -43,7 +47,43 @@ export default async function ConsultantPage({ searchParams }: { searchParams: S
       <PageHero eyebrow="Intelligence meets imagination" title={<>Your ideas. Our creativity. <em>AI-powered gifting.</em></>} lead="Describe your occasion, people and budget. Our consultant proposes concepts using only products we actually have, with live prices and a delivery feasibility check — then refines them with you." />
       <section className="section section--tight">
         <div className="container">
-          {!status.ready ? (
+          {!user ? (
+            <div className="stack">
+              <div className="cta-band">
+                <div><h2>Sign in to use the AI consultant</h2><p>The consultant is available to approved business customers. Sign in to request access — or send your brief to our team now, no account needed.</p></div>
+                <div className="btn-row">
+                  <Link className="btn btn--gold" href="/login?next=/consultant">Sign in</Link>
+                  <Link className="btn btn--ghost-light" href="/enquire">Send a brief instead</Link>
+                </div>
+              </div>
+            </div>
+          ) : !canUse ? (
+            <div className="two-col">
+              <div className="stack">
+                {access?.status === "pending" ? (
+                  <div className="notice">
+                    <strong>Your request is with our team.</strong> We review every request personally and will email you once it&apos;s approved, usually within one working day.
+                  </div>
+                ) : access?.status === "denied" || access?.status === "revoked" ? (
+                  <div className="notice notice--warn">
+                    <strong>We can&apos;t offer AI consultant access to this account right now.</strong>{access.adminNote ? <> {access.adminNote}</> : null} Our team is happy to put concepts together for you — just send your brief below.
+                  </div>
+                ) : (
+                  <>
+                    <div className="notice">
+                      <strong>The AI consultant is available by approval.</strong> Tell us a little about your gifting plans and we&apos;ll switch it on for your account.
+                    </div>
+                    <AccessRequestForm defaults={{ company: org?.organisations?.name ?? "" }} />
+                  </>
+                )}
+                {access?.status !== "none" && <EnquiryForm defaults={{ ...enquiryDefaults, kind: "corporate" }} />}
+              </div>
+              <aside className="card card--paper small">
+                <p className="card__title">Prefer to talk to a person?</p>
+                <p className="mb-0">Our gifting team can propose concepts by hand. <Link href="/enquire">Send us your brief</Link> or <Link href="/contact">contact us</Link>.</p>
+              </aside>
+            </div>
+          ) : !status.ready ? (
             <div className="two-col">
               <div className="stack">
                 <div className="notice">
@@ -51,17 +91,12 @@ export default async function ConsultantPage({ searchParams }: { searchParams: S
                 </div>
                 <EnquiryForm defaults={{ ...enquiryDefaults, kind: "corporate" }} />
               </div>
-              {isStaffRole(profile) && (
+              {staff && (
                 <aside className="card card--paper small">
                   <p className="card__title">For administrators</p>
                   <p className="mb-0">Set <code className="inline">AI_PROVIDER</code> and the provider&apos;s API key on the server to enable the consultant. Current status: {status.reason}.</p>
                 </aside>
               )}
-            </div>
-          ) : !user ? (
-            <div className="cta-band">
-              <div><h2>Sign in to start a brief</h2><p>Your concepts are saved to your account so you can revisit, refine and send them for a quotation.</p></div>
-              <Link className="btn btn--gold" href="/login?next=/consultant">Sign in</Link>
             </div>
           ) : !session ? (
             <div className="consult">
@@ -75,6 +110,7 @@ export default async function ConsultantPage({ searchParams }: { searchParams: S
                     <li>Save the ones you like, customise them, or request a quotation. Our team reviews every concept.</li>
                   </ol>
                 </div>
+                {access && <p className="tiny muted mb-0">{Math.max(0, access.dailyLimit - access.usedToday)} of {access.dailyLimit} AI requests left today.</p>}
                 <p className="tiny muted">Prices and delivery estimates are calculated from our catalogue and fulfilment data, not by the AI. Delivery dates are confirmed by our team.</p>
               </aside>
               <BriefForm categories={categories.map((c) => ({ slug: c.slug, name: c.name }))} regions={regions.map((r) => ({ slug: r.slug, name: r.name }))} defaults={{ company_name: org?.organisations?.name ?? "", industry: org?.organisations?.industry ?? "" }} />

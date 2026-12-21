@@ -4,6 +4,8 @@ import { getCatalogue, getCollections, getMakers } from "@/lib/catalogue";
 import { ProductGrid } from "@/components/product-card";
 import { Arrow } from "@/components/brand";
 import { Testimonials } from "@/components/testimonials";
+import { upcomingOccasions, orderByDate } from "@/lib/occasions";
+import { formatDate } from "@/lib/format";
 
 // Royalty-free imagery carried over from the original brand website (Unsplash licence).
 const img = (id: string, w = 900) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=70&w=${w}`;
@@ -196,6 +198,30 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      {upcomingOccasions().length > 0 && (
+        <section className="section section--tight">
+          <div className="container">
+            <div className="section-head">
+              <p className="eyebrow">Coming up</p>
+              <h2>Plan your next gifting occasion</h2>
+            </div>
+            <div className="coming-up">
+              {upcomingOccasions().slice(0, 3).map((o) => {
+                const by = orderByDate(o);
+                return (
+                  <Link key={o.slug} href={`/occasions#${o.slug}`} className="card card-link coming-up__card">
+                    <span className="eyebrow">{o.when}</span>
+                    <strong>{o.name}</strong>
+                    <span className="small muted">{by ? `Order by ${formatDate(by)}` : "Short on time? Ask us"}</span>
+                  </Link>
+                );
+              })}
+            </div>
+            <p className="mt-1 mb-0"><Link href="/occasions">See all upcoming occasions →</Link></p>
+          </div>
+        </section>
+      )}
 
       <Testimonials />
 

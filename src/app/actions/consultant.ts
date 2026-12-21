@@ -6,13 +6,16 @@ import { getSession, getPrimaryOrg } from "@/lib/auth";
 import { BriefSchema } from "@/lib/ai/schema";
 import { consult } from "@/lib/ai/consultant";
 import { getProvider } from "@/lib/ai/provider";
+import { checkAiAllowed } from "@/lib/ai/access";
 
 export type ConsultState = { error?: string };
 
 export async function startConsultation(_prev: ConsultState, form: FormData): Promise<ConsultState> {
-  const { user } = await getSession();
+  const { user, profile } = await getSession();
   if (!user) return { error: "Please sign in to use the consultant." };
   if (!getProvider().status().ready) return { error: "The AI consultant is not connected yet." };
+  const allowed = await checkAiAllowed(user.id, profile);
+  if (!allowed.ok) return { error: allowed.error };
   const raw = Object.fromEntries(form);
   const parsed = BriefSchema.safeParse({ ...raw, preferred_categories: form.getAll("preferred_categories").map(String) });
   if (!parsed.success) return { error: "Please check your brief — some values look invalid." };
@@ -32,8 +35,10 @@ export async function startConsultation(_prev: ConsultState, form: FormData): Pr
 }
 
 export async function refineConsultation(_prev: ConsultState, form: FormData): Promise<ConsultState> {
-  const { user } = await getSession();
+  const { user, profile } = await getSession();
   if (!user) return { error: "Please sign in." };
+  const allowed = await checkAiAllowed(user.id, profile);
+  if (!allowed.ok) return { error: allowed.error };
   const sessionId = String(form.get("session_id"));
   const message = String(form.get("message") ?? "").trim().slice(0, 1500);
   if (!message) return { error: "Tell the consultant what you'd like to change." };

@@ -15,7 +15,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: S
   const sp = await searchParams;
   const db = await createClient();
   const since = isoDaysAgo(180);
-  const [newEnq, newEvt, openOrders, delayed, pendingAI, openIssues, pipeline, quotes, delivery, recent] = await Promise.all([
+  const [newEnq, newEvt, openOrders, delayed, pendingAI, openIssues, pipeline, quotes, delivery, recent, aiRequests] = await Promise.all([
     db.from("enquiries").select("id", { count: "exact", head: true }).eq("status", "new"),
     db.from("event_enquiries").select("id", { count: "exact", head: true }).eq("status", "new"),
     db.from("orders").select("id", { count: "exact", head: true }).not("status", "in", "(delivered,cancelled)"),
@@ -26,6 +26,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: S
     db.from("analytics_quotes").select("*").gte("month", since),
     db.from("analytics_delivery").select("on_time, committed_date, is_guaranteed"),
     db.from("enquiries").select("id, ref, company_name, occasion, recipient_count, status, created_at").order("created_at", { ascending: false }).limit(8),
+    db.from("ai_access").select("user_id", { count: "exact", head: true }).eq("status", "pending"),
   ]);
   const delivered = (delivery.data ?? []).filter((d) => d.on_time !== null);
   const onTime = delivered.length ? Math.round((100 * delivered.filter((d) => d.on_time).length) / delivered.length) : null;
@@ -46,6 +47,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: S
         <Link href="/admin/orders" className="kpi card-link"><strong>{openOrders.count ?? 0}</strong><span>Orders in progress</span></Link>
         <Link href="/admin/orders?filter=delayed" className={`kpi card-link ${delayed.data?.length ? "kpi--alert" : ""}`}><strong>{delayed.data?.length ?? 0}</strong><span>Delayed orders</span></Link>
         <Link href="/admin/ai-concepts" className="kpi card-link"><strong>{pendingAI.count ?? 0}</strong><span>AI concepts awaiting review</span></Link>
+        <Link href="/admin/ai-access" className={`kpi card-link ${aiRequests.count ? "kpi--alert" : ""}`}><strong>{aiRequests.count ?? 0}</strong><span>AI access requests waiting</span></Link>
         <Link href="/admin/vendors" className={`kpi card-link ${openIssues.count ? "kpi--alert" : ""}`}><strong>{openIssues.count ?? 0}</strong><span>Open supplier issues</span></Link>
         <div className="kpi"><strong>{onTime === null ? "—" : `${onTime}%`}</strong><span>On-time vs committed date ({delivered.length} delivered)</span></div>
         <div className="kpi"><strong>{quoted ? `${Math.round((100 * won) / quoted)}%` : "—"}</strong><span>Quote value won, last 6 months ({formatINR(won)} of {formatINR(quoted)})</span></div>

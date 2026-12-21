@@ -36,6 +36,11 @@ export default function ContactPage() {
                 <span className="small muted">For briefs, artwork and documents.</span>
               </a>
             )}
+            <a className="card card-link contact-card" href="/catalogue.pdf" download>
+              <span className="eyebrow">Catalogue</span>
+              <strong>Download PDF</strong>
+              <span className="small muted">Share it with your team for approval.</span>
+            </a>
             <Link className="card card-link contact-card" href="/enquire">
               <span className="eyebrow">Enquiry form</span>
               <strong>Request a quote</strong>

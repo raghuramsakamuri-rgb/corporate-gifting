@@ -322,3 +322,16 @@ pre.code { background: var(--maroon-900); color: var(--gold-100); padding: 1rem 
 @media (max-width: 1000px) { .footer-grid { grid-template-columns: 1fr 1fr 1fr; } }
 @media (max-width: 760px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+
+/* Upcoming occasions */
+.occasion-head { display: grid; grid-template-columns: minmax(0, 1fr) 260px; gap: 1.5rem; align-items: start; }
+.occasion-orderby { background: var(--maroon-900); color: var(--gold-100, #f6ead0); border-radius: var(--radius); padding: 1.1rem 1.2rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.occasion-orderby span { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-300, #e6c88a); font-weight: 700; }
+.occasion-orderby strong { font-family: var(--font-display); font-size: 1.6rem; font-weight: 500; color: #fff; }
+.occasion-orderby small { font-size: 0.8rem; opacity: 0.8; margin-bottom: 0.6rem; }
+.occasion-ideas { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 0; }
+.occasion-ideas li { background: var(--white); border: 1px solid var(--line); border-radius: 999px; padding: 0.35rem 0.85rem; font-size: 0.88rem; color: var(--ink-soft); }
+@media (max-width: 760px) { .occasion-head { grid-template-columns: 1fr; } }
+.coming-up { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.coming-up__card { display: flex; flex-direction: column; gap: 0.3rem; }
+.coming-up__card strong { font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; color: var(--maroon-800); }

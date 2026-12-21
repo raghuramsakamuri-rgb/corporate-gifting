@@ -17,4 +17,8 @@ export const env = {
 export const isSupabaseConfigured = () => Boolean(env.supabaseUrl && env.supabaseAnonKey);
 export const isServiceRoleConfigured = () => Boolean(env.supabaseUrl && env.supabaseServiceKey);
 export const isEmailConfigured = () => Boolean(env.resendKey && env.notifyFrom);
+/** Resend key but no verified sending domain yet: Resend's test sender can only
+ *  deliver to the Resend account owner, so only team alerts are sent. */
+export const isEmailTestMode = () => Boolean(env.resendKey && !env.notifyFrom);
+export const RESEND_TEST_SENDER = "onboarding@resend.dev";
 export const isWhatsAppConfigured = () => Boolean(env.whatsappToken && env.whatsappPhoneId);

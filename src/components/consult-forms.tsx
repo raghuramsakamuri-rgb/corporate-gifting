@@ -2,6 +2,7 @@
 import { useActionState } from "react";
 import { startConsultation, refineConsultation, type ConsultState } from "@/app/actions/consultant";
 import { OCCASIONS, RECIPIENT_TYPES } from "@/lib/site";
+import { requestAiAccess, type AccessState } from "@/app/actions/ai-access";
 
 export function BriefForm({ categories, regions, defaults }: { categories: { slug: string; name: string }[]; regions: { slug: string; name: string }[]; defaults: Record<string, string> }) {
   const [state, action, pending] = useActionState<ConsultState, FormData>(startConsultation, {});
@@ -54,6 +55,24 @@ export function RefineForm({ sessionId }: { sessionId: string }) {
       <textarea id="refine" name="message" maxLength={1500} required placeholder="Make the second one more premium, swap the notebook for something handmade, keep it under ₹1,200…" style={{ minHeight: 80, padding: "0.75rem", borderRadius: 12, border: "1px solid var(--line)" }} />
       <button className="btn btn--sm" disabled={pending}>{pending ? "Working on it…" : "Send"}</button>
       {state.error && <div className="notice notice--error small">{state.error}</div>}
+    </form>
+  );
+}
+
+export function AccessRequestForm({ defaults }: { defaults: { company: string } }) {
+  const [state, action, pending] = useActionState<AccessState, FormData>(requestAiAccess, {});
+  if (state.ok) {
+    return <div className="notice notice--success" role="status">Thanks — your request is in. We&apos;ll email you as soon as it&apos;s approved, usually within one working day.</div>;
+  }
+  return (
+    <form action={action} className="form-card stack">
+      <p className="card__title mb-0">Request access</p>
+      <div className="field"><label htmlFor="a-company">Company or organisation</label><input id="a-company" name="company" defaultValue={defaults.company} maxLength={160} required /></div>
+      <div className="field"><label htmlFor="a-purpose">What are you planning?</label>
+        <textarea id="a-purpose" name="purpose" maxLength={1000} required placeholder="e.g. Diwali gifts for about 200 employees across Bengaluru and Pune" style={{ minHeight: 90 }} />
+      </div>
+      <div><button className="btn" disabled={pending}>{pending ? "Sending…" : "Request access"}</button></div>
+      {state.error && <div className="notice notice--error" role="alert">{state.error}</div>}
     </form>
   );
 }
