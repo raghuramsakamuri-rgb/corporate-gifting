@@ -3,6 +3,7 @@ import { z } from "zod";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { getSession, getPrimaryOrg } from "@/lib/auth";
 import { isServiceRoleConfigured } from "@/lib/env";
+import { notifyNewEnquiry } from "@/lib/notify";
 
 export type FormState = { ok?: boolean; ref?: string; error?: string; fieldErrors?: Record<string, string> };
 
@@ -76,6 +77,11 @@ export async function submitEnquiry(_prev: FormState, form: FormData): Promise<F
     const row = await insertWithRef("enquiries", { ...parsed.data, user_id: user?.id ?? null, org_id: org?.org_id ?? null });
     if (parsed.data.gift_box_id) await createServiceClient().from("gift_boxes").update({ status: "submitted" }).eq("id", parsed.data.gift_box_id);
     if (parsed.data.ai_recommendation_id) await createServiceClient().from("ai_gifting_recommendations").update({ enquiry_id: row.id, is_saved: true }).eq("id", parsed.data.ai_recommendation_id);
+    const d = parsed.data;
+    await notifyNewEnquiry({
+      ref: row.ref, kind: d.kind.replace(/_/g, " "), name: `${d.contact_name} (${d.company_name})`, email: d.email,
+      summary: [d.phone && `Phone: ${d.phone}`, d.occasion && `Occasion: ${d.occasion}`, d.recipient_count && `Gifts: ${d.recipient_count}`, d.budget_per_gift && `Budget per gift: ₹${d.budget_per_gift}`, d.delivery_location && `Deliver to: ${d.delivery_location}`, d.required_by && `Needed by: ${d.required_by}`, d.message && `Message: ${d.message}`].filter((x): x is string => Boolean(x)),
+    });
     return { ok: true, ref: row.ref };
   } catch {
     return { error: "We couldn't send your enquiry just now. Please try again." };
@@ -114,6 +120,11 @@ export async function submitEventEnquiry(_prev: FormState, form: FormData): Prom
   const { user } = await getSession();
   try {
     const row = await insertWithRef("event_enquiries", { ...parsed.data, delivery_locations, user_id: user?.id ?? null });
+    const d = parsed.data;
+    await notifyNewEnquiry({
+      ref: row.ref, kind: d.kind, name: `${d.contact_name} — ${d.event_name}`, email: d.email,
+      summary: [d.phone && `Phone: ${d.phone}`, d.event_date && `Event date: ${d.event_date}`, d.recipient_count && `Guests/recipients: ${d.recipient_count}`, d.budget_per_gift && `Budget per gift: ₹${d.budget_per_gift}`, delivery_locations.length ? `Locations: ${delivery_locations.map((l) => `${l.label ? l.label + " — " : ""}${l.city}${l.recipients ? ` (${l.recipients})` : ""}`).join("; ")}` : null, d.delivery_deadline && `Needed by: ${d.delivery_deadline}`].filter((x): x is string => Boolean(x)),
+    });
     return { ok: true, ref: row.ref };
   } catch {
     return { error: "We couldn't send your enquiry just now. Please try again." };
