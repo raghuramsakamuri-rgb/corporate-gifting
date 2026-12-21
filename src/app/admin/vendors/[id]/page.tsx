@@ -8,6 +8,7 @@ import {
   saveVendorProduct, setVendorQuoteStatus, uploadVendorDocument,
 } from "@/app/actions/admin-vendors";
 import { logCommunication } from "@/app/actions/admin-ops";
+import { DirectUpload } from "@/components/direct-upload";
 
 type P = Promise<{ id: string }>;
 type SP = Promise<Record<string, string | undefined>>;
@@ -89,7 +90,7 @@ export default async function VendorWorkspace({ params, searchParams }: { params
               <div className="field"><label htmlFor="dt">Title</label><input id="dt" name="title" /></div>
               <div className="field"><label htmlFor="de">Expires</label><input id="de" name="expires_on" type="date" /></div>
             </div>
-            <input type="file" name="file" required accept="application/pdf,image/*" aria-label="Document file" />
+            <DirectUpload bucket="vendor-files" folder={`${id}/documents`} name="file" label="File" accept="application/pdf,image/jpeg,image/png,image/webp" required />
             <div><button className="btn btn--outline btn--sm">Upload</button></div>
           </form>
         </div>
@@ -171,7 +172,7 @@ export default async function VendorWorkspace({ params, searchParams }: { params
               <div className="field"><label>Lead days</label><input name="lead_days" type="number" min="0" /></div>
               <div className="field"><label>Valid until</label><input name="valid_until" type="date" /></div>
               <div className="field"><label>Status</label><select name="status" defaultValue="received">{["requested", "received", "accepted", "rejected"].map((s) => <option key={s} value={s}>{humanise(s)}</option>)}</select></div>
-              <div className="field"><label>Quote document</label><input name="file" type="file" accept="application/pdf,image/*" /></div>
+              <DirectUpload bucket="vendor-files" folder={`${id}/quotes`} name="file" label="Quote document" accept="application/pdf,image/jpeg,image/png,image/webp" />
             </div>
             <div className="field"><label>Notes</label><input name="notes" /></div>
             <div><button className="btn btn--sm">Save quote</button></div>

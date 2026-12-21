@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { requireStaff } from "@/lib/auth";
 import { PRODUCT_SECTIONS, sectionDef, type SectionKey } from "@/lib/admin/products";
 import { parseEntityForm } from "@/lib/admin/parse";
+import { readStoredFiles } from "@/lib/uploads";
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const refresh = (productId: string, slug?: string) => {
@@ -44,14 +45,8 @@ export async function addProductImage(form: FormData) {
   const productId = str(form, "product_id");
   const db = await createClient();
   let url = str(form, "url");
-  const file = form.get("file");
-  if (file instanceof File && file.size) {
-    if (file.size > 8 * 1024 * 1024 || !["image/jpeg", "image/png", "image/webp"].includes(file.type)) redirect(`/admin/products/${productId}?error=${encodeURIComponent("Images must be JPG, PNG or WebP and under 8 MB.")}`);
-    const path = `products/${productId}/${crypto.randomUUID()}-${file.name.toLowerCase().replace(/[^a-z0-9.]+/g, "-").slice(-60)}`;
-    const { error } = await db.storage.from("catalogue").upload(path, file, { contentType: file.type });
-    if (error) redirect(`/admin/products/${productId}?error=${encodeURIComponent(error.message)}`);
-    url = db.storage.from("catalogue").getPublicUrl(path).data.publicUrl;
-  }
+  const [up] = readStoredFiles(form, "file", `products/${productId}`, { max: 1 });
+  if (up) url = db.storage.from("catalogue").getPublicUrl(up.path).data.publicUrl;
   if (!/^https:\/\//i.test(url)) redirect(`/admin/products/${productId}?error=${encodeURIComponent("Upload an image or give an https:// URL.")}`);
   await db.from("product_images").insert({ product_id: productId, url, alt: str(form, "alt"), kind: str(form, "kind") || "product", sort_order: Number(str(form, "sort_order")) || 0 });
   refresh(productId);

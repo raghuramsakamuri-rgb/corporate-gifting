@@ -18,7 +18,7 @@ create schema auth; create schema storage;
 create table auth.users (id uuid primary key, email text, raw_user_meta_data jsonb default '{}');
 create function auth.uid() returns uuid language sql stable as $$
   select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
-create table storage.buckets (id text primary key, name text, public boolean);
+create table storage.buckets (id text primary key, name text, public boolean, file_size_limit bigint, allowed_mime_types text[]);
 create table storage.objects (id uuid primary key default gen_random_uuid(), bucket_id text, name text);
 alter table storage.objects enable row level security;
 create function storage.foldername(name text) returns text[] language sql immutable as $$
@@ -319,6 +319,15 @@ async function main() {
   await test("every public table has row level security", async () => {
     const r = await db.query<{ relname: string }>(`select relname from pg_class c join pg_namespace n on n.oid = c.relnamespace where n.nspname = 'public' and c.relkind = 'r' and not c.relrowsecurity`);
     assert.deepEqual(r.rows.map((x) => x.relname), []);
+  });
+
+  await test("storage buckets limit file size and type", async () => {
+    const r = await db.query<{ id: string; file_size_limit: string; allowed_mime_types: string[] }>(`select id, file_size_limit, allowed_mime_types from storage.buckets order by id`);
+    assert.equal(r.rows.length, 4);
+    for (const b of r.rows) {
+      assert.ok(Number(b.file_size_limit) > 0 && Number(b.file_size_limit) <= 10485760, `${b.id} size limit`);
+      assert.ok(b.allowed_mime_types?.length, `${b.id} types`);
+    }
   });
 
   console.log("\nInternal functions");

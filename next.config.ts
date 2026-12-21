@@ -6,9 +6,9 @@ const nextConfig: NextConfig = {
   // are split into cached shells + Suspense boundaries (see README).
   cacheComponents: false,
   experimental: {
-    // Evidence photos, proof of delivery, vendor documents and recipient spreadsheets
-    // are uploaded through Server Actions; each file is also capped at 10 MB in code.
-    serverActions: { bodySizeLimit: "25mb" },
+    // Photos and documents upload straight from the browser to Supabase
+    // Storage; only recipient spreadsheets (max 4 MB) pass through actions.
+    serverActions: { bodySizeLimit: "4.5mb" },
   },
   images: {
     remotePatterns: [

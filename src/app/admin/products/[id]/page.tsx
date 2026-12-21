@@ -6,6 +6,7 @@ import { EntityForm } from "@/components/admin/entity-form";
 import { PRODUCT_SECTIONS, type SectionKey } from "@/lib/admin/products";
 import { addProductImage, removeProductImage, saveProductSection, setGiftSetMembership, setProductCollections, setProductPersonalisation } from "@/app/actions/admin-products";
 import { StoryCardPreview } from "@/components/story-card";
+import { DirectUpload } from "@/components/direct-upload";
 
 type P = Promise<{ id: string }>;
 type SP = Promise<Record<string, string | undefined>>;
@@ -97,7 +98,7 @@ export default async function ProductEditor({ params, searchParams }: { params: 
         </div>
         <form action={addProductImage} className="card filters">
           <input type="hidden" name="product_id" value={id} />
-          <div className="field"><label htmlFor="if">Upload</label><input id="if" name="file" type="file" accept="image/jpeg,image/png,image/webp" /></div>
+          <DirectUpload bucket="catalogue" folder={`products/${id}`} name="file" label="Upload" accept="image/jpeg,image/png,image/webp" maxMB={8} />
           <div className="field"><label htmlFor="iu">…or image URL</label><input id="iu" name="url" type="url" placeholder="https://" /></div>
           <div className="field"><label htmlFor="ia">Alt text</label><input id="ia" name="alt" required /></div>
           <div className="field"><label htmlFor="ik">Kind</label><select id="ik" name="kind">{["product", "detail", "in_use", "maker", "packaging"].map((k) => <option key={k} value={k}>{humanise(k)}</option>)}</select></div>

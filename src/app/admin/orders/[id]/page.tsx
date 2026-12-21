@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { formatDate, formatDateTime, formatINR, humanise } from "@/lib/format";
 import { StatusBadge } from "@/components/status-badge";
 import { EstimateView } from "@/components/estimate-view";
+import { DirectUpload } from "@/components/direct-upload";
 import type { EstimateResult } from "@/lib/fulfilment/estimate";
 import {
   addShipmentUpdate, closeCommitment, commitDelivery, logCommunication, postOrderUpdate, recordDelay, recordQualityCheck,
@@ -196,7 +197,10 @@ export default async function AdminOrder({ params, searchParams }: { params: P; 
                 <div className="field"><label>Dispatch date</label><input name="dispatch_date" type="date" defaultValue={s?.dispatch_date ?? ""} /></div>
                 <div className="field"><label>Expected delivery</label><input name="expected_delivery_date" type="date" defaultValue={s?.expected_delivery_date ?? ""} /></div>
                 <div className="field"><label>Delivered on</label><input name="actual_delivery_date" type="date" defaultValue={s?.actual_delivery_date ?? ""} /></div>
-                <div className="field"><label>Proof of delivery</label><input name="pod" type="file" accept="image/*,application/pdf" />{s?.proof_of_delivery_path && url(s.proof_of_delivery_path) && <a className="hint" href={url(s.proof_of_delivery_path)!} target="_blank" rel="noreferrer">View current</a>}</div>
+                <div>
+                  <DirectUpload bucket="order-files" folder={`${id}/proof-of-delivery`} name="pod" label="Proof of delivery" accept="image/jpeg,image/png,image/webp,image/heic,application/pdf" />
+                  {s?.proof_of_delivery_path && url(s.proof_of_delivery_path) && <a className="hint" href={url(s.proof_of_delivery_path)!} target="_blank" rel="noreferrer">View current</a>}
+                </div>
                 <div className="field"><label>Location (for status change)</label><input name="location" /></div>
                 <div className="field"><label>Note</label><input name="note" /></div>
               </div>
@@ -251,7 +255,7 @@ export default async function AdminOrder({ params, searchParams }: { params: P; 
             <div className="field"><label htmlFor="ut">Title</label><input id="ut" name="title" required placeholder="e.g. Personalisation underway" /></div>
             <div className="field"><label htmlFor="ub">Details</label><textarea id="ub" name="body" style={{ minHeight: 70 }} /></div>
             <div className="field"><label htmlFor="um">Stage</label><select id="um" name="milestone_code"><option value="">—</option>{defs.data?.map((d) => <option key={d.code} value={d.code}>{d.label}</option>)}</select></div>
-            <div className="field"><label htmlFor="up">Photos / files (max 12, 10 MB each)</label><input id="up" name="photos" type="file" multiple accept="image/*,application/pdf" /></div>
+            <DirectUpload bucket="order-files" folder={`${id}/updates`} name="photos" label="Photos / files (max 12, 10 MB each)" accept="image/jpeg,image/png,image/webp,image/heic,application/pdf" multiple maxFiles={12} />
             <div className="field"><label htmlFor="uc">Photo caption</label><input id="uc" name="caption" /></div>
             <div className="field"><label htmlFor="uv">Visible to</label><select id="uv" name="visibility"><option value="customer">Customer</option><option value="internal">Internal only</option></select></div>
             <label className="check small"><input type="checkbox" name="notify" /> Notify customer</label>
@@ -271,7 +275,7 @@ export default async function AdminOrder({ params, searchParams }: { params: P; 
               <div className="field"><label htmlFor="dk">Type</label><select id="dk" name="kind">{DOC_KINDS.map((k) => <option key={k} value={k}>{humanise(k)}</option>)}</select></div>
               <div className="field"><label htmlFor="dt">Title</label><input id="dt" name="title" /></div>
             </div>
-            <input name="file" type="file" required accept="image/*,application/pdf" aria-label="Document file" />
+            <DirectUpload bucket="order-files" folder={`${id}/documents`} name="file" label="File" accept="application/pdf,image/jpeg,image/png,image/webp" required />
             <label className="check small"><input type="checkbox" name="visible_to_customer" /> Visible to customer</label>
             <div><button className="btn btn--outline btn--sm">Upload</button></div>
           </form>
@@ -297,7 +301,7 @@ export default async function AdminOrder({ params, searchParams }: { params: P; 
               <div className="field"><label htmlFor="qd">Defects found</label><input id="qd" name="defects_found" type="number" min="0" defaultValue={0} /></div>
             </div>
             <div className="field"><label htmlFor="qn">Notes</label><textarea id="qn" name="notes" style={{ minHeight: 60 }} /></div>
-            <input name="photos" type="file" multiple accept="image/*" aria-label="QC photos" />
+            <DirectUpload bucket="order-files" folder={`${id}/qc`} name="photos" label="QC photos (max 8)" accept="image/jpeg,image/png,image/webp,image/heic" multiple maxFiles={8} />
             <div><button className="btn btn--outline btn--sm">Record check</button></div>
           </form>
         </div>

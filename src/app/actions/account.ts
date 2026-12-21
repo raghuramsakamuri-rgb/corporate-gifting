@@ -61,7 +61,7 @@ export async function requestReorder(form: FormData) {
   redirect(`/account?reorder=${data}`);
 }
 
-const MAX_BYTES = 5 * 1024 * 1024;
+const MAX_BYTES = 4 * 1024 * 1024; // stays under hosting request limits (~4.5 MB on Vercel)
 
 /** Validate and store a recipient spreadsheet for an order (authorised members only). */
 export async function uploadRecipients(_p: ActionState & { errors?: { row: number; field: string; message: string }[] }, form: FormData) {
@@ -69,7 +69,7 @@ export async function uploadRecipients(_p: ActionState & { errors?: { row: numbe
   const orderId = String(form.get("order_id"));
   const file = form.get("file");
   if (!(file instanceof File) || !file.size) return { error: "Choose a CSV or Excel file." };
-  if (file.size > MAX_BYTES) return { error: "The file is larger than 5 MB." };
+  if (file.size > MAX_BYTES) return { error: "The file is larger than 4 MB. Split it into smaller files." };
   const db = await createClient();
   const { data: order } = await db.from("orders").select("id, org_id").eq("id", orderId).maybeSingle();
   if (!order?.org_id) return { error: "Order not found." };

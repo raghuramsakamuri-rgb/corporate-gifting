@@ -6,29 +6,11 @@ import { requireStaff } from "@/lib/auth";
 import { notifyOrderCustomers } from "@/lib/notify";
 import { checkFeasibility, parseLocation } from "@/lib/fulfilment/load";
 import { formatDate } from "@/lib/format";
+import { readStoredFiles } from "@/lib/uploads";
 
-const MAX_FILE = 10 * 1024 * 1024;
-const ALLOWED = ["image/jpeg", "image/png", "image/webp", "image/heic", "application/pdf"];
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const back = (orderId: string, msg?: string, isError = false): never =>
   redirect(`/admin/orders/${orderId}${msg ? `?${isError ? "error" : "ok"}=${encodeURIComponent(msg)}` : ""}`);
-
-/** Upload files for an order to the private bucket, under <order_id>/<folder>/. */
-async function uploadOrderFiles(orderId: string, folder: string, files: File[]) {
-  const db = await createClient();
-  const paths: { path: string; kind: "image" | "document"; name: string }[] = [];
-  for (const file of files) {
-    if (!file || file.size === 0) continue;
-    if (file.size > MAX_FILE) throw new Error(`${file.name} is larger than 10 MB.`);
-    if (!ALLOWED.includes(file.type)) throw new Error(`${file.name}: only JPG, PNG, WebP, HEIC or PDF files are accepted.`);
-    const safe = file.name.toLowerCase().replace(/[^a-z0-9.]+/g, "-").slice(-80);
-    const path = `${orderId}/${folder}/${crypto.randomUUID()}-${safe}`;
-    const { error } = await db.storage.from("order-files").upload(path, file, { contentType: file.type, upsert: false });
-    if (error) throw new Error(`Upload failed: ${error.message}`);
-    paths.push({ path, kind: file.type.startsWith("image/") ? "image" : "document", name: file.name });
-  }
-  return paths;
-}
 
 export async function updateOrderStatus(form: FormData) {
   await requireStaff();
@@ -171,13 +153,7 @@ export async function saveShipment(form: FormData) {
   const tracking = str(form, "tracking_url");
   if (tracking && !/^https?:\/\//i.test(tracking)) back(orderId, "Tracking link must start with http:// or https://", true);
   const db = await createClient();
-  let pod: string | undefined;
-  try {
-    const files = form.getAll("pod").filter((f): f is File => f instanceof File && f.size > 0);
-    if (files.length) pod = (await uploadOrderFiles(orderId, "proof-of-delivery", files.slice(0, 1)))[0]?.path;
-  } catch (e) {
-    back(orderId, (e as Error).message, true);
-  }
+  const pod = readStoredFiles(form, "pod", `${orderId}/proof-of-delivery`, { documents: true, max: 1 })[0]?.path;
   const status = str(form, "status") || "pending";
   const row = {
     order_id: orderId, destination_label: str(form, "destination_label") || null, shipment_ref: str(form, "shipment_ref") || null,
@@ -216,13 +192,8 @@ export async function postOrderUpdate(form: FormData) {
   const orderId = str(form, "order_id");
   const title = str(form, "title");
   if (!title) back(orderId, "Give the update a title.", true);
-  let media: { path: string; kind: string; caption?: string }[] = [];
-  try {
-    const files = form.getAll("photos").filter((f): f is File => f instanceof File && f.size > 0).slice(0, 12);
-    media = (await uploadOrderFiles(orderId, "updates", files)).map((m) => ({ path: m.path, kind: m.kind, caption: str(form, "caption") || undefined }));
-  } catch (e) {
-    back(orderId, (e as Error).message, true);
-  }
+  const media = readStoredFiles(form, "photos", `${orderId}/updates`, { documents: true, max: 12 })
+    .map((m) => ({ path: m.path, kind: m.kind, caption: str(form, "caption") || undefined }));
   const visibility = str(form, "visibility") === "internal" ? "internal" : "customer";
   const db = await createClient();
   const { error } = await db.from("order_updates").insert({
@@ -236,32 +207,20 @@ export async function postOrderUpdate(form: FormData) {
 export async function uploadOrderDocument(form: FormData) {
   const { user } = await requireStaff();
   const orderId = str(form, "order_id");
-  const kind = str(form, "kind");
-  try {
-    const files = form.getAll("file").filter((f): f is File => f instanceof File && f.size > 0);
-    if (!files.length) back(orderId, "Choose a file.", true);
-    const [up] = await uploadOrderFiles(orderId, "documents", files.slice(0, 1));
-    const db = await createClient();
-    const { error } = await db.from("order_documents").insert({
-      order_id: orderId, kind, title: str(form, "title") || up.name, storage_path: up.path, visible_to_customer: form.has("visible_to_customer"), uploaded_by: user.id,
-    });
-    if (error) throw new Error(error.message);
-  } catch (e) {
-    if ((e as { digest?: string }).digest?.startsWith("NEXT_REDIRECT")) throw e;
-    back(orderId, (e as Error).message, true);
-  }
+  const [up] = readStoredFiles(form, "file", `${orderId}/documents`, { documents: true, max: 1 });
+  if (!up) back(orderId, "Upload a file first.", true);
+  const db = await createClient();
+  const { error } = await db.from("order_documents").insert({
+    order_id: orderId, kind: str(form, "kind"), title: str(form, "title") || up.name, storage_path: up.path, visible_to_customer: form.has("visible_to_customer"), uploaded_by: user.id,
+  });
+  if (error) back(orderId, error.message, true);
   back(orderId, "Document uploaded.");
 }
 
 export async function recordQualityCheck(form: FormData) {
   const { user } = await requireStaff();
   const orderId = str(form, "order_id");
-  let photos: string[] = [];
-  try {
-    photos = (await uploadOrderFiles(orderId, "qc", form.getAll("photos").filter((f): f is File => f instanceof File && f.size > 0).slice(0, 8))).map((p) => p.path);
-  } catch (e) {
-    back(orderId, (e as Error).message, true);
-  }
+  const photos = readStoredFiles(form, "photos", `${orderId}/qc`, { max: 8 }).map((p) => p.path);
   const db = await createClient();
   const { error } = await db.from("quality_checks").insert({
     order_id: orderId, vendor_id: str(form, "vendor_id") || null, product_id: str(form, "product_id") || null,

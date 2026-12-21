@@ -3,33 +3,20 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { requireStaff } from "@/lib/auth";
+import { readStoredFiles } from "@/lib/uploads";
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
 const num = (f: FormData, k: string) => (str(f, k) === "" ? null : Number(str(f, k)));
 const done = (vendorId: string, msg: string, isError = false): never =>
   redirect(`/admin/vendors/${vendorId}?${isError ? "error" : "ok"}=${encodeURIComponent(msg)}`);
-const ALLOWED = ["application/pdf", "image/jpeg", "image/png", "image/webp"];
-
-async function uploadVendorFile(vendorId: string, folder: string, file: File) {
-  if (file.size > 10 * 1024 * 1024) throw new Error("Files must be 10 MB or smaller.");
-  if (!ALLOWED.includes(file.type)) throw new Error("Only PDF, JPG, PNG or WebP files are accepted.");
-  const db = await createClient();
-  const path = `${vendorId}/${folder}/${crypto.randomUUID()}-${file.name.toLowerCase().replace(/[^a-z0-9.]+/g, "-").slice(-80)}`;
-  const { error } = await db.storage.from("vendor-files").upload(path, file, { contentType: file.type });
-  if (error) throw new Error(error.message);
-  return path;
-}
-
 export async function uploadVendorDocument(form: FormData) {
   const { user } = await requireStaff();
   const vendorId = str(form, "vendor_id");
-  const file = form.get("file");
-  if (!(file instanceof File) || !file.size) done(vendorId, "Choose a file.", true);
-  let path = "";
-  try { path = await uploadVendorFile(vendorId, "documents", file as File); } catch (e) { done(vendorId, (e as Error).message, true); }
+  const [up] = readStoredFiles(form, "file", `${vendorId}/documents`, { documents: true, max: 1 });
+  if (!up) done(vendorId, "Upload a file first.", true);
   const db = await createClient();
   const { error } = await db.from("vendor_documents").insert({
-    vendor_id: vendorId, kind: str(form, "kind") || "other", title: str(form, "title") || (file as File).name, storage_path: path, expires_on: str(form, "expires_on") || null, uploaded_by: user.id,
+    vendor_id: vendorId, kind: str(form, "kind") || "other", title: str(form, "title") || up.name, storage_path: up.path, expires_on: str(form, "expires_on") || null, uploaded_by: user.id,
   });
   if (error) done(vendorId, error.message, true);
   done(vendorId, "Document uploaded.");
@@ -64,11 +51,7 @@ export async function removeVendorProduct(form: FormData) {
 export async function recordVendorQuote(form: FormData) {
   const { user } = await requireStaff();
   const vendorId = str(form, "vendor_id");
-  let docPath: string | null = null;
-  const file = form.get("file");
-  if (file instanceof File && file.size) {
-    try { docPath = await uploadVendorFile(vendorId, "quotes", file); } catch (e) { done(vendorId, (e as Error).message, true); }
-  }
+  const docPath = readStoredFiles(form, "file", `${vendorId}/quotes`, { documents: true, max: 1 })[0]?.path ?? null;
   const db = await createClient();
   const { error } = await db.from("vendor_quotes").insert({
     vendor_id: vendorId, product_id: str(form, "product_id") || null, order_id: str(form, "order_id") || null, quote_ref: str(form, "quote_ref") || null,
