@@ -251,10 +251,16 @@ export function GiftBoxBuilder({ productOptions, packagingOptions, packaging, si
           <label htmlFor="greet">Greeting card message</label>
           <textarea id="greet" maxLength={600} value={box.greetingMessage} onChange={(e) => update((b) => ({ ...b, greetingMessage: e.target.value }))} style={{ minHeight: 80 }} />
         </div>
-        <div className="concept__price">
-          <div><strong>{formatINR(perBox)}</strong><span>per box{unpriced ? " + quoted items" : ""}</span></div>
-          <div><strong>{formatINR(total)}</strong><span>for {box.quantity} boxes</span></div>
-        </div>
+        {unpriced && perBox === 0 && total === 0 ? (
+          <div className="concept__price">
+            <div><strong>Price on request</strong><span>for {box.quantity} boxes — we&apos;ll quote after reviewing your box</span></div>
+          </div>
+        ) : (
+          <div className="concept__price">
+            <div><strong>{formatINR(perBox)}</strong><span>per box{unpriced ? " + quoted items" : ""}</span></div>
+            <div><strong>{formatINR(total)}</strong><span>for {box.quantity} boxes{unpriced ? " + quoted items" : ""}</span></div>
+          </div>
+        )}
         <p className="tiny muted mb-0">Indicative, before GST and delivery, from current catalogue prices. Your quotation confirms the final price.</p>
         {error && <div className="notice notice--error">{error}</div>}
         {signedIn ? (
