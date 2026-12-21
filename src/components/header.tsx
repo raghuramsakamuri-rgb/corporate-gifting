@@ -17,9 +17,9 @@ export async function Header() {
   return (
     <header className="site-header">
       <div className="container nav">
-        <Link href="/" className="brand" aria-label="Tohfa home">
+        <Link href="/" className="brand" aria-label="ARV Gifting & Co home">
           <BrandMark />
-          <span className="brand__name">Tohfa<small>Gifting with a story</small></span>
+          <span className="brand__name">ARV Gifting & Co<small>Gifting with a story</small></span>
         </Link>
         <details className="nav__menu">
           <summary>Menu</summary>

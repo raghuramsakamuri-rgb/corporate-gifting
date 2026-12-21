@@ -22,7 +22,7 @@ export async function StoryCardPreview({ card, makerSlug }: { card: StoryCardDat
       <p className="story-card__story">{card.short_story}</p>
       {card.craft_description && <p className="story-card__craft">{card.craft_description}</p>}
       <div className="story-card__foot">
-        <span className="story-card__brand">Tohfa</span>
+        <span className="story-card__brand">ARV Gifting & Co</span>
         {qr && (
           <span className="row" style={{ "--gap": "0.5rem" } as React.CSSProperties}>
             <span className="tiny muted" style={{ maxWidth: "11ch", textAlign: "right" }}>Meet the maker</span>

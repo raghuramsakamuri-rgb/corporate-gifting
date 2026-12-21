@@ -8,7 +8,7 @@ export function ProductCard({ p }: { p: CatalogueProduct }) {
   return (
     <Link href={`/products/${p.slug}`} className="product-card">
       <div className="product-card__media">
-        {p.image_url ? <img src={p.image_url} alt={p.image_alt ?? p.name} loading="lazy" /> : <div className="placeholder-art">Tohfa</div>}
+        {p.image_url ? <img src={p.image_url} alt={p.image_alt ?? p.name} loading="lazy" /> : <div className="placeholder-art">ARV</div>}
       </div>
       <div className="product-card__body">
         {story && <span className="product-card__story">{story}</span>}

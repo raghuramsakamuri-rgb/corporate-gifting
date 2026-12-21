@@ -12,7 +12,7 @@ const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: { default: "Tohfa — Gifting with a story", template: "%s · Tohfa" },
+  title: { default: "ARV Gifting & Co — Gifting with a story", template: "%s · ARV Gifting & Co" },
   description:
     "Premium corporate, event and wedding gifting from India: artisan-made collections, creative experiences, an AI gifting consultant and transparent fulfilment.",
 };

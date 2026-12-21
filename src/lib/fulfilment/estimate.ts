@@ -87,7 +87,7 @@ export interface EstimateResult {
 }
 
 const DISCLAIMER =
-  "This is an estimate based on current stock, sourcing and courier data. It is not a delivery commitment; the Tohfa team confirms a delivery date after checking feasibility.";
+  "This is an estimate based on current stock, sourcing and courier data. It is not a delivery commitment; the ARV Gifting & Co team confirms a delivery date after checking feasibility.";
 
 const norm = (s: string | null | undefined) => (s ?? "").trim().toLowerCase();
 

@@ -9,7 +9,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
       <Header />
       <div className="shell">
         <nav className="shell__nav" aria-label="Account">
-          <h4>My Tohfa</h4>
+          <h4>My account</h4>
           <Link href="/account">Overview</Link>
           <Link href="/account/orders">Orders & tracking</Link>
           <Link href="/account/concepts">Saved AI concepts</Link>

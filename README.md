@@ -1,6 +1,6 @@
-# Tohfa platform
+# ARV Gifting & Co platform
 
-The full-stack Tohfa gifting platform: a story-led catalogue, Stories from India regional collections, the Beyond the Ordinary experiential range, maker profiles and story cards, a gift box builder, an AI gifting consultant, corporate and event/wedding enquiries, quotations, orders with delivery assurance and a customer transparency dashboard, plus private admin modules (vendors, sourcing, fulfilment, QC, catalogue, settings).
+The full-stack ARV Gifting & Co gifting platform: a story-led catalogue, Stories from India regional collections, the Beyond the Ordinary experiential range, maker profiles and story cards, a gift box builder, an AI gifting consultant, corporate and event/wedding enquiries, quotations, orders with delivery assurance and a customer transparency dashboard, plus private admin modules (vendors, sourcing, fulfilment, QC, catalogue, settings).
 
 It sits beside `../tohfa-website` (the static marketing site) and reuses its design system (`src/app/brand.css`).
 

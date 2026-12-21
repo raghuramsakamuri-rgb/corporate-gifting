@@ -1,7 +1,7 @@
 /** Brand and contact details. Empty values render as clearly marked
  *  placeholders — never as invented details. */
 export const site = {
-  brand: "Tohfa",
+  brand: "ARV Gifting & Co",
   tagline: "Offer a story, not just a catalogue.",
   promise: "Your gifting, delivered when it matters.",
   email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",

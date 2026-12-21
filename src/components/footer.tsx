@@ -10,7 +10,7 @@ export function Footer() {
           <div>
             <div className="row" style={{ marginBottom: "1rem" }}>
               <BrandMark />
-              <strong style={{ fontFamily: "var(--font-display)", fontSize: "1.4rem", color: "var(--white)" }}>Tohfa</strong>
+              <strong style={{ fontFamily: "var(--font-display)", fontSize: "1.4rem", color: "var(--white)" }}>ARV Gifting & Co</strong>
             </div>
             <p className="small">{site.tagline} {site.promise}</p>
             <p className="small">
@@ -47,7 +47,7 @@ export function Footer() {
           </div>
         </div>
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Tohfa</span>
+          <span>© {new Date().getFullYear()} ARV Gifting & Co</span>
           <span>{site.promise}</span>
         </div>
       </div>

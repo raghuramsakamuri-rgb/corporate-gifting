@@ -4,7 +4,7 @@ import { getCatalogue, getCollections, getMakers } from "@/lib/catalogue";
 import { ProductGrid } from "@/components/product-card";
 import { Arrow } from "@/components/brand";
 
-// Royalty-free imagery carried over from the Tohfa website (Unsplash licence).
+// Royalty-free imagery carried over from the original brand website (Unsplash licence).
 const img = (id: string, w = 900) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=70&w=${w}`;
 
 export default async function Home() {
@@ -26,7 +26,7 @@ export default async function Home() {
               Offer a <em>story</em>, not just a catalogue.
             </h1>
             <p className="lead">
-              Tohfa designs meaningful gifts with India&apos;s makers — artisan-made, regionally inspired, creatively personal — and shows you every
+              ARV Gifting & Co designs meaningful gifts with India&apos;s makers — artisan-made, regionally inspired, creatively personal — and shows you every
               step from sourcing to doorstep.
             </p>
             <div className="btn-row">

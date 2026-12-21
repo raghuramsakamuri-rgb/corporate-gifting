@@ -63,7 +63,7 @@ export function ConceptCard({ c, enquiryDefaults }: { c: ConceptRow; enquiryDefa
           <div className="row" style={{ "--gap": "0.35rem" } as React.CSSProperties}>
             {c.budget_fit === "within" && <span className="badge badge--success">Within budget</span>}
             {c.budget_fit === "over" && <span className="badge badge--warning">Over budget</span>}
-            {c.review_status === "approved" && <span className="badge badge--dark">Reviewed by Tohfa</span>}
+            {c.review_status === "approved" && <span className="badge badge--dark">Reviewed by ARV Gifting & Co</span>}
           </div>
         </div>
         <h3>{c.title}</h3>

@@ -9,7 +9,7 @@ export default async function LoginPage({ searchParams }: { searchParams: SP }) 
   return (
     <section className="section">
       <div className="container" style={{ maxWidth: 520 }}>
-        <p className="eyebrow">Your Tohfa account</p>
+        <p className="eyebrow">Your ARV Gifting & Co account</p>
         <h1 style={{ fontSize: "2.4rem" }}>Sign in</h1>
         <p className="muted">Track orders, save gift boxes and AI concepts, and accept quotations.</p>
         {sp.error && (

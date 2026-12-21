@@ -131,8 +131,8 @@ export async function sendQuotation(form: FormData) {
   const contact = (q.enquiries ?? q.event_enquiries) as { email: string; contact_name: string } | null;
   if (contact?.email) {
     await queueNotification({
-      channel: "email", to: contact.email, template: "quotation_sent", subject: `Your Tohfa quotation ${q.ref}`, createdBy: user.id,
-      body: `Hello ${contact.contact_name},\n\nYour quotation ${q.ref} (${q.title}) is ready. View and accept it here: ${env.siteUrl}/account/quotes/${q.id}\n\nTeam Tohfa`,
+      channel: "email", to: contact.email, template: "quotation_sent", subject: `Your ARV Gifting & Co quotation ${q.ref}`, createdBy: user.id,
+      body: `Hello ${contact.contact_name},\n\nYour quotation ${q.ref} (${q.title}) is ready. View and accept it here: ${env.siteUrl}/account/quotes/${q.id}\n\nTeam ARV Gifting & Co`,
     });
   }
   revalidatePath(`/admin/quotations/${id}`);

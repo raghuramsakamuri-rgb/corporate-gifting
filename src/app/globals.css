@@ -1,4 +1,4 @@
-/* Tohfa platform — additions on top of the brand design system (brand.css).
+/* ARV Gifting & Co platform — additions on top of the brand design system (brand.css).
    Same palette, type and spacing; new components for the platform. */
 @import "./brand.css";
 
@@ -248,3 +248,16 @@ pre.code { background: var(--maroon-900); color: var(--gold-100); padding: 1rem 
 .thumbs { display: flex; flex-wrap: wrap; gap: .5rem; }
 .thumbs img { width: 88px; height: 88px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line, #e6dccb); }
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Keep the brand name on one line; tighten it on phones so the menu still fits. */
+.brand__name { white-space: nowrap; }
+@media (max-width: 480px) {
+  .site-header .nav { gap: 0.5rem; }
+  .site-header .brand { gap: 0.4rem; flex: none; }
+  .site-header .brand__mark { width: 26px; height: 26px; }
+  .site-header .brand__name { font-size: 1rem; }
+  .site-header .brand__name small { font-size: 0.5rem; letter-spacing: 0.16em; }
+}
+@media (max-width: 360px) {
+  .site-header .brand__name small { display: none; }
+}
