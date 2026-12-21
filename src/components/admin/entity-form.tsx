@@ -48,7 +48,7 @@ export function EntityForm({ entity, def, row, refOptions, action: customAction,
           switch (f.type) {
             case "textarea": input = <textarea {...common} defaultValue={(v as string) ?? ""} />; break;
             case "boolean": input = <label className="check"><input type="checkbox" name={f.name} id={id} defaultChecked={Boolean(v ?? (f.name === "is_active" || f.name === "is_published" ? row === null && f.name === "is_active" : false))} /> Yes</label>; break;
-            case "number": input = <input {...common} type="number" step="any" defaultValue={v === null || v === undefined ? "" : String(v)} />; break;
+            case "number": input = <input {...common} type="number" step="any" min={f.min} max={f.max} defaultValue={v === null || v === undefined ? "" : String(v)} />; break;
             case "date": input = <input {...common} type="date" defaultValue={(v as string) ?? ""} />; break;
             case "datetime": input = <input {...common} type="datetime-local" defaultValue={v ? String(v).slice(0, 16) : ""} />; break;
             case "tags": input = <input {...common} defaultValue={Array.isArray(v) ? v.join(", ") : ""} placeholder="Comma-separated" />; break;

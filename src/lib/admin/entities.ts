@@ -14,6 +14,8 @@ export interface FieldDef {
   ref?: { table: string; label: string; filter?: [string, string] };
   help?: string;
   full?: boolean;
+  min?: number;
+  max?: number;
 }
 
 export interface EntityDef {
@@ -211,8 +213,8 @@ export const ENTITIES: Record<string, EntityDef> = {
       { name: "min_order_qty", label: "Minimum order qty", type: "number" },
       { name: "production_capacity_per_week", label: "Capacity / week", type: "number" },
       { name: "avg_lead_days", label: "Average lead days", type: "number" },
-      { name: "quality_rating", label: "Quality rating (0–5)", type: "number" },
-      { name: "reliability_rating", label: "Reliability rating (0–5)", type: "number" },
+      { name: "quality_rating", label: "Quality rating (0–5)", type: "number", min: 0, max: 5 },
+      { name: "reliability_rating", label: "Reliability rating (0–5)", type: "number", min: 0, max: 5 },
       { name: "payment_terms", label: "Payment terms", type: "text" },
       { name: "customisation_capabilities", label: "Customisation capabilities", type: "textarea", full: true },
       { name: "maker_id", label: "Linked public maker", type: "ref", ref: { table: "makers", label: "name" } },

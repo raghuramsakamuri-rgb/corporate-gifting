@@ -5,7 +5,7 @@ import { ConceptCard, type ConceptRow } from "@/components/concept-card";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { getProvider } from "@/lib/ai/provider";
 import { getCategories, getCollections } from "@/lib/catalogue";
-import { getSession, getPrimaryOrg } from "@/lib/auth";
+import { getSession, getPrimaryOrg, isStaffRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import type { Brief } from "@/lib/ai/schema";
 
@@ -51,10 +51,12 @@ export default async function ConsultantPage({ searchParams }: { searchParams: S
                 </div>
                 <EnquiryForm defaults={{ ...enquiryDefaults, kind: "corporate" }} />
               </div>
-              <aside className="card card--paper small">
-                <p className="card__title">For administrators</p>
-                <p className="mb-0">Set <code className="inline">AI_PROVIDER</code> and the provider&apos;s API key on the server to enable the consultant. Current status: {status.reason}.</p>
-              </aside>
+              {isStaffRole(profile) && (
+                <aside className="card card--paper small">
+                  <p className="card__title">For administrators</p>
+                  <p className="mb-0">Set <code className="inline">AI_PROVIDER</code> and the provider&apos;s API key on the server to enable the consultant. Current status: {status.reason}.</p>
+                </aside>
+              )}
             </div>
           ) : !user ? (
             <div className="cta-band">

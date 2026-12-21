@@ -6,16 +6,27 @@ import Papa from "papaparse";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { requireUser } from "@/lib/auth";
 import { validateRecipientRows } from "@/lib/recipients";
+import { formatDate } from "@/lib/format";
 
 export type ActionState = { ok?: boolean; error?: string; message?: string };
 
 export async function createOrganisation(_p: ActionState, form: FormData): Promise<ActionState> {
-  await requireUser();
+  const { user } = await requireUser();
   const name = String(form.get("name") ?? "").trim();
   if (name.length < 2) return { error: "Please enter your company name." };
   const db = await createClient();
-  const { error } = await db.rpc("create_organisation", { p_name: name.slice(0, 160), p_industry: String(form.get("industry") ?? "").slice(0, 80) || null });
-  if (error) return { error: "Could not create the organisation." };
+  const { data: orgId, error } = await db.rpc("create_organisation", { p_name: name.slice(0, 160), p_industry: String(form.get("industry") ?? "").slice(0, 80) || null });
+  if (error || !orgId) return { error: "Could not create the organisation." };
+  // Bring this person's earlier boxes, enquiries, quotations and orders into the
+  // new organisation, so colleagues see them and recipient lists can be uploaded.
+  const svc = createServiceClient();
+  await Promise.all([
+    svc.from("gift_boxes").update({ org_id: orgId }).eq("owner_id", user.id).is("org_id", null),
+    svc.from("enquiries").update({ org_id: orgId }).eq("user_id", user.id).is("org_id", null),
+    svc.from("event_enquiries").update({ org_id: orgId }).eq("user_id", user.id).is("org_id", null),
+    svc.from("quotations").update({ org_id: orgId }).eq("customer_user_id", user.id).is("org_id", null),
+    svc.from("orders").update({ org_id: orgId }).eq("customer_user_id", user.id).is("org_id", null),
+  ]);
   revalidatePath("/account");
   return { ok: true, message: "Organisation created." };
 }
@@ -115,5 +126,5 @@ export async function uploadRecipients(_p: ActionState & { errors?: { row: numbe
     }
   }
   revalidatePath(`/account/orders/${orderId}`);
-  return { ok: true, message: `${rows.length} recipients saved. They'll be kept until ${retention}, then deleted.` };
+  return { ok: true, message: `${rows.length} recipients saved. They'll be kept until ${formatDate(retention)}, then deleted.` };
 }

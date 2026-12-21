@@ -86,7 +86,7 @@ export default async function OrderJourneyPage({ params, searchParams }: { param
           </div>
 
           <div className="card">
-            <div className="row row--between"><p className="card__title mb-0">Your order journey</p>{current && <span className="small muted">Now: <strong>{current.label}</strong></span>}</div>
+            <div className="row row--between"><p className="card__title mb-0">Your order journey</p>{current && <span className="small muted">{current.started ? "Now" : "Next"}: <strong>{current.label}</strong></span>}</div>
             <div className="mt-1"><Journey stages={stages} /></div>
           </div>
 
@@ -159,6 +159,11 @@ export default async function OrderJourneyPage({ params, searchParams }: { param
               {uploads.data?.length ? (
                 <ul className="small mt-1 mb-0">{uploads.data.map((u) => <li key={u.id}>{u.file_name} · {u.row_count} rows · <StatusBadge status={u.status} /> {u.status === "accepted" && <span className="tiny muted">kept until {formatDate(u.retention_until)}</span>}</li>)}</ul>
               ) : null}
+            </div>
+          ) : !order.org_id ? (
+            <div className="card">
+              <p className="card__title">Recipients & personalisation</p>
+              <p className="small muted mb-0">To upload a recipient list (names, addresses, messages), first <Link href="/account">set up your organisation</Link>. This order will move into it automatically.</p>
             </div>
           ) : null}
 
