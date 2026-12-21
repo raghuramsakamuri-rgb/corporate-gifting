@@ -14,9 +14,10 @@ export function Footer() {
             </div>
             <p className="small">{site.tagline} {site.promise}</p>
             <p className="small">
-              {site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <Placeholder>Add contact email</Placeholder>}
-              <br />
+              {site.email && <><a href={`mailto:${site.email}`}>{site.email}</a><br /></>}
               {site.phone ? <a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a> : <Placeholder>Add phone number</Placeholder>}
+              {site.whatsapp && <><br /><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></>}
+              {site.city && <><br />{site.city}</>}
             </p>
           </div>
           <div>
