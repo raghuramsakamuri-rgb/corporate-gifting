@@ -34,6 +34,10 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <Link href="/admin/manage/packaging_options">Packaging</Link>
           <h4>System</h4>
           <Link href="/admin/settings">Settings & integrations</Link>
+          <h4>You</h4>
+          <Link href="/admin/settings#password">Change password</Link>
+          <Link href="/account">My account</Link>
+          <form action="/auth/signout" method="post" style={{ padding: "0.4rem 0.6rem" }}><button className="btn btn--ghost-light btn--sm">Sign out</button></form>
           <span className="tiny" style={{ display: "block", padding: "1rem 0.6rem 0", opacity: 0.6 }}>Signed in as {profile?.role}</span>
         </nav>
         <main id="main" className="shell__main">{children}</main>

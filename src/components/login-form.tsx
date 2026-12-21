@@ -1,4 +1,5 @@
 "use client";
+import { sendSignInLink } from "@/app/actions/sign-in";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/browser";
@@ -29,9 +30,17 @@ export function LoginForm({ next }: { next: string }) {
         if (error) throw error;
         setMsg({ kind: "success", text: "Check your inbox to confirm your email, then sign in." });
       } else {
-        const { error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: redirect } });
-        if (error) throw error;
-        setMsg({ kind: "success", text: "We've emailed you a sign-in link. It works once, for one hour. If your inbox groups several of these emails together, use the newest one." });
+        // Our own email first (unique subject, so it never hides in an old thread);
+        // Supabase's standard email if we can't send it ourselves.
+        const own = await sendSignInLink(email, next);
+        if (own.error) throw new Error(own.error);
+        if (own.ok) {
+          setMsg({ kind: "success", text: own.message! });
+        } else {
+          const { error } = await supabase.auth.signInWithOtp({ email, options: { emailRedirectTo: redirect } });
+          if (error) throw error;
+          setMsg({ kind: "success", text: "We've emailed you a sign-in link. It works once, for one hour. If your inbox groups several of these emails together, use the newest one." });
+        }
       }
     } catch (err) {
       const m = (err as Error).message;

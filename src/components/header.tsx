@@ -32,9 +32,12 @@ export async function Header() {
         <div className="nav__cta">
           <Link href="/gift-box" className="btn btn--outline btn--sm btn--hide-sm">Build a box</Link>
           {user ? (
-            <Link href={isStaffRole(profile) ? "/admin" : "/account"} className="btn btn--sm">
-              {isStaffRole(profile) ? "Admin" : "My account"}
-            </Link>
+            <>
+              {isStaffRole(profile) && <Link href="/account" className="btn btn--outline btn--sm btn--hide-sm">My account</Link>}
+              <Link href={isStaffRole(profile) ? "/admin" : "/account"} className="btn btn--sm">
+                {isStaffRole(profile) ? "Admin" : "My account"}
+              </Link>
+            </>
           ) : (
             <Link href="/login" className="btn btn--sm">Sign in</Link>
           )}

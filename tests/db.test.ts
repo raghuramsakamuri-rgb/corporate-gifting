@@ -355,6 +355,10 @@ async function main() {
     const r = await as(ids.staff, `select user_id from ai_access`);
     assert.equal(r.length, 2);
   });
+  await test("visitors and customers cannot read the sign-in link log", async () => {
+    await rejects(as(ids.alice, `select * from sign_in_link_log`), /permission denied/);
+    await rejects(as(null, `insert into sign_in_link_log (email) values ('x@y.z')`), /permission denied/);
+  });
   void other;
 
   console.log(`\n${passed} passed${process.exitCode ? ", some FAILED" : ""}`);

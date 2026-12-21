@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { requireAdmin } from "@/lib/auth";
+import { PasswordCard } from "@/components/password-card";
 import { createClient } from "@/lib/supabase/server";
 import { env, isEmailConfigured, isEmailTestMode, isServiceRoleConfigured, isWhatsAppConfigured } from "@/lib/env";
 import { loadEstimatorSettings } from "@/lib/fulfilment/load";
@@ -21,7 +22,7 @@ const NUMERIC: [string, string, string?][] = [
 ];
 
 export default async function AdminSettings({ searchParams }: { searchParams: SP }) {
-  await requireAdmin();
+  const { user: me } = await requireAdmin();
   const sp = await searchParams;
   const db = await createClient();
   const [settings, retention, team, roleChanges] = await Promise.all([
@@ -49,6 +50,11 @@ export default async function AdminSettings({ searchParams }: { searchParams: SP
       <h1 className="mb-0">Settings</h1>
       {sp.error && <div className="notice notice--error" role="alert">{sp.error}</div>}
       {sp.ok && <div className="notice notice--success" role="status">{sp.ok}</div>}
+
+      <section className="stack">
+        <h2 className="mb-0">Your sign-in</h2>
+        <PasswordCard email={me.email ?? ""} />
+      </section>
 
       <section className="stack">
         <h2 className="mb-0">Integrations</h2>
