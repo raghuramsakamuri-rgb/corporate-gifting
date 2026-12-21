@@ -3,6 +3,7 @@ import Link from "next/link";
 import { getCatalogue, getCollections, getMakers } from "@/lib/catalogue";
 import { ProductGrid } from "@/components/product-card";
 import { Arrow } from "@/components/brand";
+import { Testimonials } from "@/components/testimonials";
 
 // Royalty-free imagery carried over from the original brand website (Unsplash licence).
 const img = (id: string, w = 900) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=70&w=${w}`;
@@ -195,6 +196,8 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      <Testimonials />
 
       <section className="section section--tight">
         <div className="container">

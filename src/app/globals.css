@@ -265,3 +265,12 @@ pre.code { background: var(--maroon-900); color: var(--gold-100); padding: 1rem 
 /* Wide header photo on region and experience collections. */
 .collection-banner { display: block; width: 100%; aspect-ratio: 3 / 1; object-fit: cover; border-radius: var(--radius-lg, 18px); margin: 0.5rem 0 1rem; }
 @media (max-width: 640px) { .collection-banner { aspect-ratio: 16 / 9; } }
+
+/* Testimonials */
+.testimonials { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.testimonial { margin: 0; display: flex; flex-direction: column; gap: 0.75rem; position: relative; }
+.testimonial__mark { font-family: var(--font-display); font-size: 3.2rem; line-height: 0.6; color: var(--gold-500, #c8963e); height: 1.4rem; }
+.testimonial blockquote { margin: 0; font-size: 1.02rem; line-height: 1.6; color: var(--ink); flex: 1; }
+.testimonial figcaption { display: flex; flex-direction: column; gap: 0.2rem; align-items: flex-start; border-top: 1px solid var(--line); padding-top: 0.75rem; }
+.testimonial figcaption strong { color: var(--maroon-800); }
+.testimonial .badge { margin-top: 0.35rem; }
