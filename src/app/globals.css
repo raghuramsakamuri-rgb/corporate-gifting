@@ -21,6 +21,10 @@
   .nav__menu .nav__links { display: none; }
   .nav__menu[open] .nav__links { display: grid; position: absolute; right: 0; top: calc(100% + 0.6rem); background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 0.6rem; min-width: 240px; }
   .nav__cta .btn--hide-sm { display: none; }
+  /* Undo the static site's slide-in menu rules (brand.css) for the React header. */
+  .site-header .nav__menu { position: relative; inset: auto; padding: 0; background: none; display: block; opacity: 1; visibility: visible; transform: none; overflow: visible; margin-left: auto; }
+  .site-header .nav__cta .btn:not(.btn--hide-sm) { display: inline-flex; }
+  .site-header .nav__menu[open] .nav__links a { font-family: inherit; font-size: 0.95rem; font-weight: 600; color: var(--ink); padding: 0.55rem 0.75rem; border-bottom: 0; border-radius: 10px; }
 }
 
 /* ---------- Footer ---------- */
