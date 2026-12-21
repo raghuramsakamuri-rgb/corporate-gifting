@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import "./globals.css";
-import { isSupabaseConfigured } from "@/lib/env";
+import { env, isSupabaseConfigured } from "@/lib/env";
+import { site } from "@/lib/site";
 import { SetupRequired } from "@/components/setup-required";
 
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", style: ["normal", "italic"], axes: ["opsz"] });
@@ -12,6 +13,9 @@ const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
+  metadataBase: new URL(env.siteUrl),
+  openGraph: { siteName: site.brand, type: "website", locale: "en_IN" },
+  twitter: { card: "summary_large_image" },
   title: { default: "ARV Gifting & Co — Gifting with a story", template: "%s · ARV Gifting & Co" },
   description:
     "Premium corporate, event and wedding gifting from India: artisan-made collections, creative experiences, an AI gifting consultant and transparent fulfilment.",
