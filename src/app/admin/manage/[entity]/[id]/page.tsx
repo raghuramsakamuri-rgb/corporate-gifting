@@ -19,13 +19,17 @@ export default async function EntityEdit({ params, searchParams }: { params: P; 
   const db = await createClient();
   const row = id === "new" ? null : (await db.from(def.table).select("*").eq("id", id).maybeSingle()).data;
   if (id !== "new" && !row) notFound();
-  const refOptions: Record<string, { id: string; label: string }[]> = {};
-  for (const f of def.fields.filter((x) => x.type === "ref")) {
+  // Load every dropdown's options at the same time.
+  const refFields = def.fields.filter((x) => x.type === "ref");
+  const refLists = await Promise.all(refFields.map((f) => {
     let q = db.from(f.ref!.table).select(`id, ${f.ref!.label}`).order(f.ref!.label);
     if (f.ref!.filter) q = q.eq(f.ref!.filter[0], f.ref!.filter[1]);
-    const { data } = await q;
-    refOptions[f.name] = ((data ?? []) as unknown as Record<string, string>[]).map((r) => ({ id: r.id, label: r[f.ref!.label] }));
-  }
+    return q;
+  }));
+  const refOptions: Record<string, { id: string; label: string }[]> = Object.fromEntries(refFields.map((f, i) => [
+    f.name,
+    ((refLists[i].data ?? []) as unknown as Record<string, string>[]).map((r) => ({ id: r.id, label: r[f.ref!.label] })),
+  ]));
   const publicPath = row && def.publicPath ? def.publicPath(row) : null;
   return (
     <div className="stack" style={{ maxWidth: 980 }}>

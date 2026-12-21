@@ -14,14 +14,15 @@ type SP = Promise<Record<string, string | undefined>>;
 type RefOptions = Record<string, { id: string; label: string }[]>;
 
 async function loadRefs(db: Awaited<ReturnType<typeof createClient>>, key: SectionKey): Promise<RefOptions> {
-  const out: RefOptions = {};
-  for (const f of PRODUCT_SECTIONS[key].fields.filter((x) => x.type === "ref")) {
+  // Load every dropdown's options at the same time rather than one after another.
+  const fields = PRODUCT_SECTIONS[key].fields.filter((x) => x.type === "ref");
+  const lists = await Promise.all(fields.map(async (f) => {
     let q = db.from(f.ref!.table).select(`id, ${f.ref!.label}`).order(f.ref!.label);
     if (f.ref!.filter) q = q.eq(f.ref!.filter[0], f.ref!.filter[1]);
     const { data } = await q;
-    out[f.name] = ((data ?? []) as unknown as Record<string, string>[]).map((r) => ({ id: r.id, label: r[f.ref!.label] }));
-  }
-  return out;
+    return ((data ?? []) as unknown as Record<string, string>[]).map((r) => ({ id: r.id, label: r[f.ref!.label] }));
+  }));
+  return Object.fromEntries(fields.map((f, i) => [f.name, lists[i]]));
 }
 
 export default async function ProductEditor({ params, searchParams }: { params: P; searchParams: SP }) {
@@ -29,9 +30,12 @@ export default async function ProductEditor({ params, searchParams }: { params: 
   const sp = await searchParams;
   const db = await createClient();
   const isNew = id === "new";
-  const product = isNew ? null : (await db.from("products").select("*, makers(name, slug, is_published)").eq("id", id).maybeSingle()).data;
+  const [productRes, baseRefs] = await Promise.all([
+    isNew ? Promise.resolve({ data: null }) : db.from("products").select("*, makers(name, slug, is_published)").eq("id", id).maybeSingle(),
+    loadRefs(db, "base"),
+  ]);
+  const product = productRes.data;
   if (!isNew && !product) notFound();
-  const baseRefs = await loadRefs(db, "base");
   const saved = sp.saved ? <div className="notice notice--success" role="status">Saved.</div> : null;
 
   if (isNew || !product) {

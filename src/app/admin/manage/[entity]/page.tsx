@@ -13,12 +13,16 @@ export default async function EntityList({ params }: { params: P }) {
   const def = ENTITIES[entity];
   if (!def) notFound();
   const db = await createClient();
-  const { data: rows } = await db.from(def.table).select("*").order(def.order).limit(500);
-  const refs: Record<string, Map<string, string>> = {};
-  for (const f of def.fields.filter((x) => x.type === "ref" && def.list.includes(x.name))) {
-    const { data } = await db.from(f.ref!.table).select(`id, ${f.ref!.label}`);
-    refs[f.name] = new Map(((data ?? []) as unknown as Record<string, string>[]).map((r) => [r.id, r[f.ref!.label]]));
-  }
+  // Fetch the rows and every linked list at the same time.
+  const refFields = def.fields.filter((x) => x.type === "ref" && def.list.includes(x.name));
+  const [{ data: rows }, ...refLists] = await Promise.all([
+    db.from(def.table).select("*").order(def.order).limit(500),
+    ...refFields.map((f) => db.from(f.ref!.table).select(`id, ${f.ref!.label}`)),
+  ]);
+  const refs: Record<string, Map<string, string>> = Object.fromEntries(refFields.map((f, i) => [
+    f.name,
+    new Map(((refLists[i].data ?? []) as unknown as Record<string, string>[]).map((r) => [r.id, r[f.ref!.label]])),
+  ]));
   const cell = (name: string, v: unknown) => {
     if (refs[name]) return refs[name].get(String(v)) ?? "—";
     if (typeof v === "boolean") return v ? "Yes" : "—";
