@@ -13,16 +13,35 @@ export function EntityForm({ entity, def, row, refOptions, action: customAction,
   hidden?: Record<string, string>;
   submitLabel?: string;
 }) {
-  const [state, action, pending] = useActionState(customAction ?? saveEntity, {});
-  const val = (n: string) => (row ? row[n] : undefined);
+  const save = customAction ?? saveEntity;
+  // React resets a form after its action runs. On an error, keep what was typed
+  // and remount the form (new key) so the fields show it again.
+  type FormState = { error?: string; values?: FormData; attempt?: number };
+  const [state, action, pending] = useActionState<FormState, FormData>(
+    async (prev, form) => {
+      const res = await save(prev, form);
+      return res?.error ? { error: res.error, values: form, attempt: (prev.attempt ?? 0) + 1 } : { attempt: prev.attempt };
+    },
+    {},
+  );
+  const typed = state.error ? state.values : undefined;
+  const val = (n: string, type?: string): unknown => {
+    if (typed) {
+      if (type === "boolean") return typed.get(n) === "on";
+      const t = typed.get(n);
+      if (type === "tags") return typeof t === "string" && t ? t.split(",").map((x) => x.trim()) : [];
+      return typeof t === "string" ? t : undefined;
+    }
+    return row ? row[n] : undefined;
+  };
   return (
-    <form action={action} className="card stack">
+    <form key={state.attempt ?? 0} action={action} className="card stack">
       <input type="hidden" name="__entity" value={entity} />
       <input type="hidden" name="__id" value={String(row?.id ?? "new")} />
       {hidden && Object.entries(hidden).map(([k, v]) => <input key={k} type="hidden" name={k} value={v} />)}
       <div className="form-grid">
         {def.fields.map((f) => {
-          const v = val(f.name);
+          const v = val(f.name, f.type);
           const id = `e-${f.name}`;
           const common = { id, name: f.name, required: f.required };
           let input: React.ReactNode;

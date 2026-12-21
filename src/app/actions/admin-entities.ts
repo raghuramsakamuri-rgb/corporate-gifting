@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { requireStaff } from "@/lib/auth";
 import { ENTITIES } from "@/lib/admin/entities";
-import { parseEntityForm } from "@/lib/admin/parse";
+import { friendlyDbError, parseEntityForm, withoutNulls } from "@/lib/admin/parse";
 
 export async function saveEntity(_p: { error?: string }, form: FormData): Promise<{ error?: string }> {
   await requireStaff();
@@ -14,8 +14,8 @@ export async function saveEntity(_p: { error?: string }, form: FormData): Promis
   const { row, errors } = parseEntityForm(def, form);
   if (errors.length) return { error: errors.join(". ") };
   const db = await createClient();
-  const result = id && id !== "new" ? await db.from(def.table).update(row).eq("id", id).select("id").single() : await db.from(def.table).insert(row).select("id").single();
-  if (result.error) return { error: result.error.message };
+  const result = id && id !== "new" ? await db.from(def.table).update(row).eq("id", id).select("id").single() : await db.from(def.table).insert(withoutNulls(row)).select("id").single();
+  if (result.error) return { error: friendlyDbError(result.error, def.fields) };
   revalidatePath(`/admin/manage/${form.get("__entity")}`);
   redirect(`/admin/manage/${form.get("__entity")}/${result.data.id}?saved=1`);
 }
@@ -27,7 +27,7 @@ export async function deleteEntity(form: FormData) {
   if (!def) return;
   const db = await createClient();
   const { error } = await db.from(def.table).delete().eq("id", String(form.get("__id")));
-  if (error) redirect(`/admin/manage/${entity}/${form.get("__id")}?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/admin/manage/${entity}/${form.get("__id")}?error=${encodeURIComponent(friendlyDbError(error, def.fields))}`);
   revalidatePath(`/admin/manage/${entity}`);
   redirect(`/admin/manage/${entity}`);
 }

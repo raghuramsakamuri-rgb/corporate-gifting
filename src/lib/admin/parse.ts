@@ -37,3 +37,30 @@ export function parseEntityForm(def: Pick<EntityDef, "fields" | "slugFrom">, for
   if (def.slugFrom && "slug" in row && !row.slug) row.slug = slugify(String(row[def.slugFrom] ?? "")) || null;
   return { row, errors };
 }
+
+/** For inserts: leave blank fields out so the database's column defaults apply. */
+export function withoutNulls(row: Record<string, unknown>): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(row).filter(([, v]) => v !== null));
+}
+
+/** Turn a Postgres error into a sentence an admin can act on. */
+export function friendlyDbError(err: { code?: string; message: string }, fields: { name: string; label: string }[] = []): string {
+  const label = (col: string) => fields.find((f) => f.name === col)?.label ?? col.replace(/_/g, " ");
+  const col = err.message.match(/column "([^"]+)"/)?.[1];
+  const RULES: Record<string, string> = {
+    makers_publish_needs_consent: "A maker can only be published once they have consented to a public profile. Tick the consent box, or leave the profile unpublished.",
+    commitment_requires_date: "A committed delivery needs a date.",
+    guarantee_requires_acceptance: "A guaranteed date needs every feasibility check ticked and the responsibility box accepted.",
+    tracking_url_is_http: "The tracking link must start with http:// or https://.",
+  };
+  const rule = Object.keys(RULES).find((k) => err.message.includes(k));
+  if (rule) return RULES[rule];
+  switch (err.code) {
+    case "23502": return `${col ? label(col) : "A required field"} is required.`;
+    case "23505": return err.message.includes("slug") ? "That URL slug is already used. Choose a different one." : "A record with these details already exists.";
+    case "23503": return "This record is linked to other records, so it can’t be changed or removed this way.";
+    case "23514": return `One of the values isn’t allowed${col ? ` (${label(col)})` : ""}. Please check the form.`;
+    case "42501": return "You don’t have permission to do that.";
+    default: return err.message;
+  }
+}

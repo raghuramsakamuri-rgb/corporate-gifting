@@ -26,7 +26,14 @@ export async function getCatalogue(f: CatalogueFilters = {}): Promise<CatalogueP
   if (f.q) q = q.or(`name.ilike.%${f.q.replace(/[%,()]/g, " ")}%,short_description.ilike.%${f.q.replace(/[%,()]/g, " ")}%,craft_tradition.ilike.%${f.q.replace(/[%,()]/g, " ")}%`);
   if (f.category) q = q.eq("category_slug", f.category);
   if (f.group) q = q.eq("category_group", f.group);
-  if (f.region) q = q.eq("region_slug", f.region);
+  if (f.region) {
+    // In a region if its story names it as origin, or an admin added it to that regional collection.
+    const slug = f.region.replace(/[^a-z0-9-]/g, "");
+    const { data: col } = await db.from("collections").select("id").eq("slug", slug).maybeSingle();
+    const { data: links } = col ? await db.from("product_collections").select("product_id").eq("collection_id", col.id) : { data: [] };
+    const ids = (links ?? []).map((l) => l.product_id as string);
+    q = ids.length ? q.or(`region_slug.eq.${slug},id.in.(${ids.join(",")})`) : q.eq("region_slug", slug);
+  }
   if (f.occasion) q = q.contains("occasions", [f.occasion]);
   if (f.handmade) q = q.eq("handmade", true);
   if (f.womenLed) q = q.eq("women_led_source", true);

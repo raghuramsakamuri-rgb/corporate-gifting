@@ -1,15 +1,16 @@
 "use client";
-import { useActionState } from "react";
+import { useKeepValues } from "./use-keep-values";
 import { submitEnquiry, type FormState } from "@/app/actions/enquiries";
 import { Field, FormStatus } from "./fields";
 import { OCCASIONS, RECIPIENT_TYPES } from "@/lib/site";
 
-export function EnquiryForm({ defaults = {}, regions = [] }: { defaults?: Record<string, string>; regions?: { slug: string; name: string }[] }) {
-  const [state, action, pending] = useActionState<FormState, FormData>(submitEnquiry, {});
+export function EnquiryForm({ defaults: initialDefaults = {}, regions = [] }: { defaults?: Record<string, string>; regions?: { slug: string; name: string }[] }) {
+  const { state, action, pending, typed, formKey } = useKeepValues<FormState>(submitEnquiry, {});
+  const defaults: Record<string, string> = typed ? { ...initialDefaults, ...typed } : initialDefaults;
   const e = state.fieldErrors ?? {};
   if (state.ok) return <FormStatus state={state} />;
   return (
-    <form action={action} className="form-card" noValidate>
+    <form key={formKey} action={action} className="form-card" noValidate>
       <input type="hidden" name="kind" value={defaults.kind ?? "corporate"} />
       <input type="hidden" name="gift_box_id" value={defaults.gift_box_id ?? ""} />
       <input type="hidden" name="ai_recommendation_id" value={defaults.ai_recommendation_id ?? ""} />

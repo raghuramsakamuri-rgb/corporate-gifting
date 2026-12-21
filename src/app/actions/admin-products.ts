@@ -4,7 +4,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { requireStaff } from "@/lib/auth";
 import { PRODUCT_SECTIONS, sectionDef, type SectionKey } from "@/lib/admin/products";
-import { parseEntityForm } from "@/lib/admin/parse";
+import { friendlyDbError, parseEntityForm, withoutNulls } from "@/lib/admin/parse";
 import { readStoredFiles } from "@/lib/uploads";
 
 const str = (f: FormData, k: string) => String(f.get(k) ?? "").trim();
@@ -23,8 +23,8 @@ export async function saveProductSection(_p: { error?: string }, form: FormData)
   const db = await createClient();
   const id = str(form, "__id");
   if (key === "base") {
-    const res = id && id !== "new" ? await db.from("products").update(row).eq("id", id).select("id, slug").single() : await db.from("products").insert(row).select("id, slug").single();
-    if (res.error) return { error: res.error.message };
+    const res = id && id !== "new" ? await db.from("products").update(row).eq("id", id).select("id, slug").single() : await db.from("products").insert(withoutNulls(row)).select("id, slug").single();
+    if (res.error) return { error: friendlyDbError(res.error, sectionDef(key).fields) };
     refresh(res.data.id, res.data.slug);
     redirect(`/admin/products/${res.data.id}?saved=base`);
   }
@@ -35,7 +35,7 @@ export async function saveProductSection(_p: { error?: string }, form: FormData)
     if (!m?.is_published || !m.consent_to_publish) return { error: "The QR code links to the maker’s public profile. Link a published maker (with consent) to this product first, or untick the QR option." };
   }
   const { error } = await db.from(PRODUCT_SECTIONS[key].table).upsert({ ...row, product_id: productId, updated_at: new Date().toISOString() }, { onConflict: "product_id" });
-  if (error) return { error: error.message };
+  if (error) return { error: friendlyDbError(error, sectionDef(key).fields) };
   refresh(productId);
   redirect(`/admin/products/${productId}?saved=${key}`);
 }

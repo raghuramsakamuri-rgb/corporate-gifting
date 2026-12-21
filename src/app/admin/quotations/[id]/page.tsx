@@ -107,7 +107,7 @@ export default async function QuotationEditor({ params, searchParams }: { params
           <div className="card stack">
             <p className="card__title mb-0">Next step</p>
             {q.status === "draft" && <form action={sendQuotation}><input type="hidden" name="id" value={id} /><button className="btn btn--sm">Send to customer</button><p className="tiny muted mt-1 mb-0">Emails a link if email is configured, and lets them accept online.</p></form>}
-            {q.status === "sent" && <p className="small mb-0">Sent {formatDate(q.sent_at)} — waiting for the customer to respond. <form action={sendQuotation} style={{ display: "inline" }}><input type="hidden" name="id" value={id} /><button className="link-btn small">Resend</button></form></p>}
+            {q.status === "sent" && <div className="small mb-0">Sent {formatDate(q.sent_at)} — waiting for the customer to respond. <form action={sendQuotation} style={{ display: "inline" }}><input type="hidden" name="id" value={id} /><button className="link-btn small">Resend</button></form></div>}
             {q.status === "accepted" && !order && <form action={createOrderFromQuotation}><input type="hidden" name="id" value={id} /><button className="btn btn--sm">Create order</button></form>}
             {order && <p className="small mb-0">Order <Link href={`/admin/orders/${order.id}`}>{order.ref}</Link> created.</p>}
             {q.status === "declined" && <p className="small mb-0">The customer declined on {formatDate(q.responded_at)}.</p>}

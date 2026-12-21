@@ -36,7 +36,7 @@ export default async function EntityEdit({ params, searchParams }: { params: P; 
       {def.description && <p className="muted mb-0">{def.description}</p>}
       {sp.saved && <div className="notice notice--success">Saved.</div>}
       {sp.error && <div className="notice notice--error">{sp.error}</div>}
-      <EntityForm entity={entity} def={def} row={row} refOptions={refOptions} />
+      <EntityForm entity={entity} def={{ fields: def.fields }} row={row} refOptions={refOptions} />
       {entity === "vendors" && row && <Link className="btn btn--outline btn--sm" href={`/admin/vendors/${row.id}`}>Open vendor workspace (products, quotes, scorecard, documents) →</Link>}
       {row && (
         <form action={deleteEntity}>
