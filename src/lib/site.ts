@@ -10,6 +10,10 @@ export const site = {
   city: process.env.NEXT_PUBLIC_CONTACT_CITY ?? "",
 };
 
+/** wa.me chat link with an optional pre-filled message. */
+export const whatsappLink = (message = `Hi ${site.brand}, I'd like to know more about your gifts.`) =>
+  `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
+
 export const OCCASIONS = [
   "Employee onboarding", "Work anniversaries", "Festive gifting", "Diwali", "Client appreciation",
   "Leadership gifting", "Conferences", "Corporate events", "Team celebrations", "Corporate retreats",

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { site, whatsappLink } from "@/lib/site";
 import { BrandMark, Placeholder } from "./brand";
 
 export function Footer() {
@@ -16,7 +16,7 @@ export function Footer() {
             <p className="small">
               {site.email && <><a href={`mailto:${site.email}`}>{site.email}</a><br /></>}
               {site.phone ? <a href={`tel:${site.phone.replace(/\s/g, "")}`}>{site.phone}</a> : <Placeholder>Add phone number</Placeholder>}
-              {site.whatsapp && <><br /><a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></>}
+              {site.whatsapp && <><br /><a href={whatsappLink()} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></>}
               {site.city && <><br />{site.city}</>}
             </p>
           </div>
@@ -39,6 +39,14 @@ export function Footer() {
             </ul>
           </div>
           <div>
+            <h4>Company</h4>
+            <ul>
+              <li><Link href="/about">About us</Link></li>
+              <li><Link href="/contact">Contact</Link></li>
+              <li><Link href="/faq">FAQs</Link></li>
+            </ul>
+          </div>
+          <div>
             <h4>Customers</h4>
             <ul>
               <li><Link href="/account">My orders</Link></li>
@@ -49,7 +57,7 @@ export function Footer() {
         </div>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} ARV Gifting & Co</span>
-          <span>{site.promise}</span>
+          <span className="footer-legal"><Link href="/privacy">Privacy Policy</Link> · <Link href="/terms">Terms</Link></span>
         </div>
       </div>
     </footer>

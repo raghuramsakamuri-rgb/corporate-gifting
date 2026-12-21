@@ -1,0 +1,30 @@
+import Link from "next/link";
+import { PageHero } from "@/components/page-hero";
+import { FaqList } from "@/components/faq-list";
+import { faqGroups } from "@/lib/faqs";
+
+export const metadata = { title: "Frequently asked questions" };
+
+export default function FaqPage() {
+  return (
+    <>
+      <PageHero eyebrow="Help" title={<>Questions, <em>answered</em></>} lead="Everything companies and families usually ask before they order. Can't find yours? Just ask us." />
+      <section className="section section--tight">
+        <div className="container stack" style={{ maxWidth: 860 }}>
+          {faqGroups.map((g) => (
+            <div key={g.title}>
+              <h2 style={{ fontSize: "1.5rem" }}>{g.title}</h2>
+              <FaqList items={g.items} />
+            </div>
+          ))}
+          <div className="card card--paper">
+            <p className="card__title">Still have a question?</p>
+            <p className="mb-0">
+              <Link href="/contact">Contact us</Link> or <Link href="/enquire">send an enquiry</Link> and we&apos;ll get back to you.
+            </p>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
