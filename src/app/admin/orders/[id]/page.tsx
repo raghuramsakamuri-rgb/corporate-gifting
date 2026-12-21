@@ -214,7 +214,7 @@ export default async function AdminOrder({ params, searchParams }: { params: P; 
                   .map((u) => <li key={u.id}>{formatDateTime(u.occurred_at)} — {humanise(u.status)}{u.location ? `, ${u.location}` : ""}{u.note ? ` · ${u.note}` : ""}</li>)}</ul>
                 <form action={addShipmentUpdate} className="row" style={{ flexWrap: "wrap" }}>
                   <input type="hidden" name="order_id" value={id} /><input type="hidden" name="shipment_id" value={s.id} />
-                  <input name="status" placeholder="Tracking event" aria-label="Tracking event" required />
+                  <select name="status" aria-label="Tracking event" defaultValue="in_transit" required>{SHIPMENT_STATUSES.filter((x) => x !== "pending").map((x) => <option key={x} value={x}>{humanise(x)}</option>)}</select>
                   <input name="location" placeholder="Location" aria-label="Location" />
                   <input name="note" placeholder="Note" aria-label="Note" />
                   <button className="btn btn--ghost btn--sm">Add tracking event</button>
@@ -324,7 +324,7 @@ export default async function AdminOrder({ params, searchParams }: { params: P; 
         <div className="stack">
           <h2 className="mb-0">Communications</h2>
           <ul className="small">{comms.data?.map((c) => (
-            <li key={c.id}>{formatDateTime(c.created_at)} · {humanise(c.channel)} {c.direction === "inbound" ? "from" : "to"} {c.recipient ?? "—"} · <StatusBadge status={c.status} />{c.subject ? ` · ${c.subject}` : ""}</li>
+            <li key={c.id}>{formatDateTime(c.created_at)} · {humanise(c.channel)} ({c.direction === "inbound" ? "in" : "out"}){c.recipient ? ` · ${c.recipient}` : ""} · <StatusBadge status={c.status} />{c.subject ? ` · ${c.subject}` : ""}{c.body && <div className="muted">{c.body}</div>}</li>
           ))}</ul>
           {!comms.data?.length && <p className="small muted">Nothing logged yet.</p>}
           <form action={logCommunication} className="card stack">

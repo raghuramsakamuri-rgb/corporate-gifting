@@ -129,6 +129,13 @@ export default async function OrderJourneyPage({ params, searchParams }: { param
                   {s.expected_delivery_date && (<><dt>Expected</dt><dd>{formatDate(s.expected_delivery_date)}</dd></>)}
                   {s.actual_delivery_date && (<><dt>Delivered</dt><dd>{formatDate(s.actual_delivery_date)}</dd></>)}
                 </dl>
+                {s.shipment_updates?.length ? (
+                  <ul className="tiny muted mb-0">
+                    {[...s.shipment_updates].sort((a: { occurred_at: string }, b: { occurred_at: string }) => b.occurred_at.localeCompare(a.occurred_at)).slice(0, 5).map((u: { id: string; occurred_at: string; status: string; location: string | null; note: string | null }) => (
+                      <li key={u.id}>{formatDateTime(u.occurred_at)} · {humanise(u.status)}{u.location ? ` · ${u.location}` : ""}{u.note ? ` — ${u.note}` : ""}</li>
+                    ))}
+                  </ul>
+                ) : null}
                 <div className="row">
                   {s.tracking_url && <a className="small" href={s.tracking_url} target="_blank" rel="noreferrer">Track with courier →</a>}
                   {s.proof_of_delivery_path && url(s.proof_of_delivery_path) && <a className="small" href={url(s.proof_of_delivery_path)!} target="_blank" rel="noreferrer">Proof of delivery</a>}

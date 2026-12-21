@@ -10,8 +10,9 @@ export const formatDate = (v: string | Date | null | undefined, opts: Intl.DateT
 export const formatDateTime = (v: string | null | undefined) =>
   formatDate(v, { day: "numeric", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" });
 
+const ACRONYMS = /\b(gst|pan|msme|qc|ai|sku|moq|upi|inr)\b/gi;
 export const humanise = (s: string | null | undefined) =>
-  (s ?? "").replace(/[_-]+/g, " ").replace(/^\w/, (c) => c.toUpperCase());
+  (s ?? "").replace(/[_-]+/g, " ").replace(ACRONYMS, (m) => m.toUpperCase()).replace(/^\w/, (c) => c.toUpperCase());
 
 export const slugify = (s: string) =>
   s.toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "").slice(0, 80);

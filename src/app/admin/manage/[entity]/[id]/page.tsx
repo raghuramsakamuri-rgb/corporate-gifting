@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ConfirmButton } from "@/components/confirm-button";
 import { notFound } from "next/navigation";
 import { requireStaff } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -42,7 +43,7 @@ export default async function EntityEdit({ params, searchParams }: { params: P; 
         <form action={deleteEntity}>
           <input type="hidden" name="__entity" value={entity} />
           <input type="hidden" name="__id" value={String(row.id)} />
-          <button className="linkish small" style={{ color: "var(--danger)" }}>Delete this {def.singular}</button>
+          <ConfirmButton className="linkish small" style={{ color: "var(--danger)" }} message={`Delete this ${def.singular} permanently? This can't be undone.`}>Delete this {def.singular}</ConfirmButton>
         </form>
       )}
     </div>

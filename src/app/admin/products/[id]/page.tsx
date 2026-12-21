@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ConfirmButton } from "@/components/confirm-button";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { formatINR, humanise } from "@/lib/format";
@@ -92,7 +93,7 @@ export default async function ProductEditor({ params, searchParams }: { params: 
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={im.url} alt={im.alt} />
               <span className="tiny muted">{humanise(im.kind)} · {im.sort_order}</span>
-              <form action={removeProductImage}><input type="hidden" name="id" value={im.id} /><input type="hidden" name="product_id" value={id} /><button className="link-btn tiny">Remove</button></form>
+              <form action={removeProductImage}><input type="hidden" name="id" value={im.id} /><input type="hidden" name="product_id" value={id} /><ConfirmButton message="Remove this image?" className="link-btn tiny">Remove</ConfirmButton></form>
             </figure>
           ))}
         </div>

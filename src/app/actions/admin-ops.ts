@@ -16,17 +16,18 @@ export async function updateOrderStatus(form: FormData) {
   await requireStaff();
   const id = str(form, "order_id");
   const status = str(form, "status");
-  if (!["confirmed", "in_progress", "dispatched", "delivered", "on_hold", "cancelled"].includes(status)) return;
+  if (!["confirmed", "in_progress", "dispatched", "delivered", "on_hold", "cancelled"].includes(status)) back(id, "Choose a valid status.", true);
   const db = await createClient();
-  await db.from("orders").update({ status, dispatch_city: str(form, "dispatch_city") || null, delivery_location: str(form, "delivery_location") || null }).eq("id", id);
+  const { error } = await db.from("orders").update({ status, dispatch_city: str(form, "dispatch_city") || null, delivery_location: str(form, "delivery_location") || null }).eq("id", id);
   revalidatePath(`/admin/orders/${id}`);
+  back(id, error ? "Could not save the order." : "Order saved.", Boolean(error));
 }
 
 export async function updateMilestone(form: FormData) {
   const { user } = await requireStaff();
   const orderId = str(form, "order_id");
   const status = str(form, "status");
-  if (!["pending", "in_progress", "completed", "skipped"].includes(status)) return;
+  if (!["pending", "in_progress", "completed", "skipped"].includes(status)) back(orderId, "Choose a valid stage status.", true);
   const db = await createClient();
   const { data: before } = await db.from("order_fulfilment_milestones").select("status, started_at").eq("id", str(form, "id")).single();
   const now = new Date().toISOString();
@@ -47,6 +48,7 @@ export async function updateMilestone(form: FormData) {
     await notifyOrderCustomers(orderId, `Update: ${def?.customer_label ?? "progress"}`, `${def?.customer_label ?? "A stage"} is complete for your order.${note ? `\n\n${note}` : ""}`, user.id);
   }
   revalidatePath(`/admin/orders/${orderId}`);
+  back(orderId, "Stage updated.");
 }
 
 export async function recordDelay(form: FormData) {
@@ -85,6 +87,7 @@ export async function resolveDelay(form: FormData) {
     if (!count) await db.from("order_fulfilment_milestones").update({ is_delayed: false }).eq("order_id", orderId).eq("code", ev.milestone_code);
   }
   revalidatePath(`/admin/orders/${orderId}`);
+  back(orderId, "Delay resolved.");
 }
 
 /** Run the estimator against the order's items and record the result as an estimate (never a promise). */
@@ -98,6 +101,7 @@ export async function runOrderEstimate(form: FormData) {
   const items = ((o!.order_items ?? []) as { product_id: string | null; qty: number }[])
     .filter((i) => i.product_id)
     .map((i) => ({ productId: i.product_id!, qtyPerBox: Math.max(1, Math.ceil(Number(i.qty) / boxes)) }));
+  if (!items.length) back(orderId, "Could not estimate: none of this order's lines is linked to a catalogue product. Pick products on the quotation lines so lead times and stock can be checked.", true);
   const result = await checkFeasibility({ items, boxes, destinations: parseLocation(o!.delivery_location), dispatchCity: o!.dispatch_city, requiredBy: o!.requested_by });
   await db.from("delivery_commitments").insert({
     order_id: orderId, status: "estimate", estimated_date: result.latestDelivery ?? result.earliestDelivery, estimate_breakdown: result, created_by: user.id,
@@ -144,6 +148,7 @@ export async function closeCommitment(form: FormData) {
   const db = await createClient();
   await db.from("delivery_commitments").update({ status: outcome }).eq("id", str(form, "id"));
   revalidatePath(`/admin/orders/${str(form, "order_id")}`);
+  back(str(form, "order_id"), "Commitment closed.");
 }
 
 export async function saveShipment(form: FormData) {
@@ -181,9 +186,15 @@ export async function addShipmentUpdate(form: FormData) {
   const orderId = str(form, "order_id");
   const db = await createClient();
   const status = str(form, "status");
-  if (!status) return;
-  await db.from("shipment_updates").insert({ shipment_id: str(form, "shipment_id"), status, location: str(form, "location") || null, note: str(form, "note") || null });
+  if (!status) back(orderId, "Choose a tracking status.", true);
+  const shipmentId = str(form, "shipment_id");
+  await db.from("shipment_updates").insert({ shipment_id: shipmentId, status, location: str(form, "location") || null, note: str(form, "note") || null });
+  // Keep the shipment's headline status in step with its latest tracking event.
+  if (["dispatched", "in_transit", "out_for_delivery", "delivered", "exception", "returned"].includes(status)) {
+    await db.from("shipments").update(status === "delivered" ? { status, actual_delivery_date: new Date().toISOString().slice(0, 10) } : { status }).eq("id", shipmentId);
+  }
   revalidatePath(`/admin/orders/${orderId}`);
+  back(orderId, "Tracking update added.");
 }
 
 /** Post a progress update; customer-visible updates can carry evidence photos. */
@@ -236,11 +247,14 @@ export async function logCommunication(form: FormData) {
   const orderId = str(form, "order_id") || null;
   const vendorId = str(form, "vendor_id") || null;
   const channel = str(form, "channel");
-  if (!["email", "whatsapp", "phone", "portal", "meeting", "other"].includes(channel)) return;
+  const target = orderId ? `/admin/orders/${orderId}` : `/admin/vendors/${vendorId}`;
+  const finish = (msg: string, isError = false): never => redirect(`${target}?${isError ? "error" : "ok"}=${encodeURIComponent(msg)}`);
+  if (!["email", "whatsapp", "phone", "portal", "meeting", "other"].includes(channel)) finish("Choose a channel.", true);
   const db = await createClient();
-  await db.from("communications_log").insert({
+  const { error } = await db.from("communications_log").insert({
     order_id: orderId, vendor_id: vendorId, channel, direction: str(form, "direction") === "inbound" ? "inbound" : "outbound",
     recipient: str(form, "recipient") || null, subject: str(form, "subject") || null, body: str(form, "body").slice(0, 5000) || null, status: "logged", created_by: user.id,
   });
-  revalidatePath(orderId ? `/admin/orders/${orderId}` : `/admin/vendors/${vendorId}`);
+  revalidatePath(target);
+  finish(error ? "Could not log that." : "Logged.", Boolean(error));
 }

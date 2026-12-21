@@ -46,6 +46,7 @@ export async function removeVendorProduct(form: FormData) {
   const db = await createClient();
   await db.from("vendor_products").delete().eq("id", str(form, "id"));
   revalidatePath(`/admin/vendors/${str(form, "vendor_id")}`);
+  done(str(form, "vendor_id"), "Product removed.");
 }
 
 export async function recordVendorQuote(form: FormData) {
@@ -65,8 +66,9 @@ export async function recordVendorQuote(form: FormData) {
 export async function setVendorQuoteStatus(form: FormData) {
   await requireStaff();
   const db = await createClient();
-  await db.from("vendor_quotes").update({ status: str(form, "status") }).eq("id", str(form, "id"));
+  const { error } = await db.from("vendor_quotes").update({ status: str(form, "status") }).eq("id", str(form, "id"));
   revalidatePath(`/admin/vendors/${str(form, "vendor_id")}`);
+  done(str(form, "vendor_id"), error ? "Could not update the quote." : "Quote updated.", Boolean(error));
 }
 
 export async function recordVendorPerformance(form: FormData) {
@@ -103,14 +105,16 @@ export async function resolveSupplierIssue(form: FormData) {
   const db = await createClient();
   await db.from("supplier_issues").update({ status: "resolved", resolution: str(form, "resolution") || null, resolved_at: new Date().toISOString() }).eq("id", str(form, "id"));
   revalidatePath(`/admin/vendors/${str(form, "vendor_id")}`);
+  done(str(form, "vendor_id"), "Issue resolved.");
 }
 
 export async function addVendorNote(form: FormData) {
   const { user } = await requireStaff();
   const vendorId = str(form, "vendor_id");
   const body = str(form, "body");
-  if (!body) return;
+  if (!body) done(vendorId, "Write a note first.", true);
   const db = await createClient();
-  await db.from("vendor_notes").insert({ vendor_id: vendorId, body: body.slice(0, 5000), author: user.id });
+  const { error } = await db.from("vendor_notes").insert({ vendor_id: vendorId, body: body.slice(0, 5000), author: user.id });
   revalidatePath(`/admin/vendors/${vendorId}`);
+  done(vendorId, error ? "Could not save the note." : "Note added.", Boolean(error));
 }

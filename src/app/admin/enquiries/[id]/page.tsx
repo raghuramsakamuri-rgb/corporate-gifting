@@ -16,11 +16,12 @@ export default async function EnquiryDetail({ params, searchParams }: { params: 
   const db = await createClient();
   const { data: e } = await db.from(isEvent ? "event_enquiries" : "enquiries").select("*").eq("id", id).maybeSingle();
   if (!e) notFound();
-  const [notes, quotes, box, rec] = await Promise.all([
+  const [notes, quotes, box, rec, owner] = await Promise.all([
     db.from("enquiry_notes").select("*").eq(isEvent ? "event_enquiry_id" : "enquiry_id", id).order("created_at", { ascending: false }),
     db.from("quotations").select("id, ref, status, total").eq(isEvent ? "event_enquiry_id" : "enquiry_id", id),
     !isEvent && e.gift_box_id ? db.from("gift_boxes").select("*, gift_box_items(qty_per_box, include_story_card, personalisation, products(name, slug, price_inr))").eq("id", e.gift_box_id).single() : Promise.resolve({ data: null }),
     !isEvent && e.ai_recommendation_id ? db.from("ai_gifting_recommendations").select("id, title, price_per_box_inr, review_status").eq("id", e.ai_recommendation_id).single() : Promise.resolve({ data: null }),
+    e.assigned_to ? db.from("profiles").select("full_name, email").eq("id", e.assigned_to).maybeSingle() : Promise.resolve({ data: null }),
   ]);
   const skip = new Set(["id", "ref", "status", "assigned_to", "created_at", "updated_at", "user_id", "org_id", "gift_box_id", "ai_recommendation_id", "delivery_locations", "source_order_id"]);
   const fields = Object.entries(e).filter(([k, v]) => !skip.has(k) && v !== null && v !== "");
@@ -67,6 +68,7 @@ export default async function EnquiryDetail({ params, searchParams }: { params: 
             <div className="field"><label htmlFor="st">Status</label>
               <select id="st" name="status" defaultValue={e.status}>{["new", "in_review", "quoted", "won", "lost", "closed"].map((s) => <option key={s} value={s}>{humanise(s)}</option>)}</select>
             </div>
+            <p className="small mb-0">Assigned to: <strong>{owner.data ? (owner.data.full_name || owner.data.email) : "nobody yet"}</strong></p>
             <label className="check small"><input type="checkbox" name="assign_to_me" /> Assign to me</label>
             <div className="field"><label htmlFor="nt">Add internal note</label><textarea id="nt" name="note" style={{ minHeight: 80 }} /></div>
             <button className="btn btn--sm">Update</button>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ConfirmButton } from "@/components/confirm-button";
 import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { formatDate, formatDateTime, formatINR, humanise } from "@/lib/format";
@@ -112,7 +113,7 @@ export default async function VendorWorkspace({ params, searchParams }: { params
                   <td className="num">{s.lead_days ?? "—"}</td>
                   <td className="num">{s.min_order_qty ?? "—"}</td>
                   <td className="num">{s.capacity_per_week ?? "—"}</td>
-                  <td><form action={removeVendorProduct}><input type="hidden" name="id" value={s.id} /><input type="hidden" name="vendor_id" value={id} /><button className="link-btn small">Remove</button></form></td>
+                  <td><form action={removeVendorProduct}><input type="hidden" name="id" value={s.id} /><input type="hidden" name="vendor_id" value={id} /><ConfirmButton message="Remove this product from the vendor?" className="link-btn small">Remove</ConfirmButton></form></td>
                 </tr>
               );
             })}
@@ -240,7 +241,7 @@ export default async function VendorWorkspace({ params, searchParams }: { params
         </div>
         <div className="stack">
           <h2 className="mb-0">Communications</h2>
-          <ul className="small">{comms.data?.map((m) => <li key={m.id}>{formatDateTime(m.created_at)} · {humanise(m.channel)} {m.direction === "inbound" ? "from" : "to"} {m.recipient ?? "—"}{m.subject ? ` · ${m.subject}` : ""}</li>)}</ul>
+          <ul className="small">{comms.data?.map((m) => <li key={m.id}>{formatDateTime(m.created_at)} · {humanise(m.channel)} ({m.direction === "inbound" ? "in" : "out"}){m.recipient ? ` · ${m.recipient}` : ""}{m.subject ? ` · ${m.subject}` : ""}{m.body && <div className="muted">{m.body}</div>}</li>)}</ul>
           <form action={logCommunication} className="card stack">
             <input type="hidden" name="vendor_id" value={id} />
             <div className="grid grid--2">
