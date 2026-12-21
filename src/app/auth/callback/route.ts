@@ -10,6 +10,9 @@ export async function GET(request: NextRequest) {
     const supabase = await createClient();
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) return NextResponse.redirect(new URL(next, url.origin));
+    // Most often: the link was opened in a different browser from the one that asked for it.
+    console.error("[auth/callback] exchangeCodeForSession failed:", error.code ?? error.name, error.message);
+    return NextResponse.redirect(new URL("/login?error=other_browser", url.origin));
   }
-  return NextResponse.redirect(new URL("/login?error=1", url.origin));
+  return NextResponse.redirect(new URL("/login?error=invalid", url.origin));
 }

@@ -12,7 +12,15 @@ export default async function LoginPage({ searchParams }: { searchParams: SP }) 
         <p className="eyebrow">Your Tohfa account</p>
         <h1 style={{ fontSize: "2.4rem" }}>Sign in</h1>
         <p className="muted">Track orders, save gift boxes and AI concepts, and accept quotations.</p>
-        {sp.error && <div className="notice notice--error mb-1">That sign-in link didn&apos;t work. Please try again.</div>}
+        {sp.error && (
+          <div className="notice notice--error mb-1" role="alert">
+            {sp.error === "expired"
+              ? "That sign-in link has expired. Request a new one below."
+              : sp.error === "other_browser"
+                ? "That sign-in link was opened in a different browser from the one that requested it. Request a new link below, then open it in this same browser."
+                : "That sign-in link didn’t work. Please request a new one below."}
+          </div>
+        )}
         <LoginForm next={next} />
       </div>
     </section>

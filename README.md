@@ -60,3 +60,11 @@ npm test
 - **Cache Components is off** (`next.config.ts`) and the root layout renders per request: almost every page depends on the session or live data. Turning it on later means wrapping dynamic sections in `<Suspense>` and caching public catalogue reads with `"use cache"`.
 - Uploads go through Server Actions (body limit 25 MB; each file is capped at 8–10 MB in code).
 - Admin areas: `/admin` (dashboard and analytics), enquiries (corporate, and events & weddings), quotations, AI concepts, orders (milestones, delays, commitments, shipments, evidence, documents, QC, comms), vendors and sourcing, products, catalogue records (`/admin/manage/...`) and settings.
+
+### Sign-in links in any browser
+
+With Supabase's default email sender, sign-in links use the PKCE flow and only work in
+the browser that requested them. Once custom SMTP (e.g. Resend) is set up, edit the
+**Magic link** and **Confirm sign up** templates to link to
+`{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=email&next={{ .RedirectTo }}`
+so links work on any device (handled by `src/app/auth/confirm/route.ts`).
