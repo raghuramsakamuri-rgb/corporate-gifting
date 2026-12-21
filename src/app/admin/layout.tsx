@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ShellNav } from "@/components/shell-nav";
 import { Header } from "@/components/header";
 import { requireStaff } from "@/lib/auth";
 
@@ -8,7 +9,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
     <>
       <Header />
       <div className="shell">
-        <nav className="shell__nav" aria-label="Admin">
+        <ShellNav label="Admin">
           <Link href="/admin">Dashboard</Link>
           <h4>Sales</h4>
           <Link href="/admin/enquiries">Corporate enquiries</Link>
@@ -39,7 +40,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <Link href="/account">My account</Link>
           <form action="/auth/signout" method="post" style={{ padding: "0.4rem 0.6rem" }}><button className="btn btn--ghost-light btn--sm">Sign out</button></form>
           <span className="tiny" style={{ display: "block", padding: "1rem 0.6rem 0", opacity: 0.6 }}>Signed in as {profile?.role}</span>
-        </nav>
+        </ShellNav>
         <main id="main" className="shell__main">{children}</main>
       </div>
     </>
