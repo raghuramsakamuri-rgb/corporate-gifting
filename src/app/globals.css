@@ -85,10 +85,10 @@
 .region-card { position: relative; border-radius: var(--radius-lg); overflow: hidden; min-height: 240px; display: flex; align-items: flex-end; padding: 1.5rem; text-decoration: none; color: var(--white);
   background: radial-gradient(120% 120% at 0% 0%, var(--maroon-600), var(--maroon-900) 70%); }
 .region-card:not(:has(img))::before { content: ""; position: absolute; inset: 0; background-image: var(--pattern); opacity: 0.35; }
-.region-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55; }
-.region-card > div { position: relative; }
+.region-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.region-card > div { position: relative; z-index: 1; }
 .region-card h3 { color: var(--white); margin-bottom: 0.25rem; }
-.region-card p { margin: 0; color: rgba(246, 234, 208, 0.85); font-size: 0.92rem; }
+.region-card p { margin: 0; color: #fbf3e2; font-size: 0.92rem; }
 
 /* ---------- Filters ---------- */
 .catalogue-layout { display: grid; grid-template-columns: 260px 1fr; gap: 2rem; align-items: start; }
@@ -231,11 +231,15 @@ button.linkish { background: none; border: 0; padding: 0; color: var(--maroon-70
 .philosophy { font-family: var(--font-display); font-style: italic; font-size: clamp(1.6rem, 3vw, 2.4rem); color: var(--maroon-700); max-width: 26ch; line-height: 1.25; }
 .occasion-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
 .occasion-tile { border-radius: var(--radius-lg); padding: 2rem 1.75rem; text-decoration: none; color: var(--white); min-height: 260px; display: flex; flex-direction: column; justify-content: flex-end; position: relative; overflow: hidden; background: var(--maroon-800); }
-.occasion-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.45; transition: transform 0.9s var(--ease); }
+.occasion-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease); }
 .occasion-tile:hover img { transform: scale(1.05); }
 .occasion-tile > * { position: relative; }
+.occasion-tile > :not(img) { z-index: 1; }
+/* Full-colour photo with a fade only behind the words. */
+.region-card:has(img)::after, .occasion-tile::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(28, 8, 14, 0.92) 0%, rgba(28, 8, 14, 0.78) 32%, rgba(28, 8, 14, 0.3) 58%, transparent 78%); }
 .occasion-tile h3 { color: var(--white); }
-.occasion-tile p { color: rgba(246, 234, 208, 0.85); margin: 0; }
+.occasion-tile p { color: #fbf3e2; margin: 0; }
 @media (max-width: 900px) { .occasion-tiles { grid-template-columns: 1fr; } }
 .setup { max-width: 760px; margin: 4rem auto; padding: 0 1.25rem; }
 .setup code, code.inline { background: var(--paper); padding: 0.1rem 0.4rem; border-radius: 6px; font-size: 0.88em; }
