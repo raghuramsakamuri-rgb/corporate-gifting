@@ -47,7 +47,7 @@ export default async function Home() {
           <div className="hero__visual">
             <div className="hero__img hero__img--main"><img src={img("1608755728617-aefab37d2edd", "hero", 900)} alt="A premium gift box with ribbon" /></div>
             <div className="hero__img hero__img--a"><img src={img("1577083753695-e010191bacb5", "scene")} alt="Lit diyas" /></div>
-            <div className="hero__img hero__img--b"><img src={img("1764385827707-081defd5a4db", "product")} alt="Hands wrapping a gift" /></div>
+            <div className="hero__img hero__img--b"><img src={img("1695568181363-af5c78f4d059", "product")} alt="Indian sweets on a brass platter" /></div>
           </div>
         </div>
       </section>
@@ -195,17 +195,17 @@ export default async function Home() {
           </div>
           <div className="occasion-tiles swipe">
             <Link href="/enquire" className="occasion-tile">
-              <img src={img("1512909006721-3d6018887383", "tile")} alt="" />
+              <img src={img("1513885045260-6b3086b24c17", "tile")} alt="" />
               <h3>Corporate gifting</h3>
               <p>Onboarding, festive, client and leadership gifting at any scale.</p>
             </Link>
             <Link href="/events" className="occasion-tile">
-              <img src={img("1625552187571-7ee60ac43d2b", "tile")} alt="" />
+              <img src={img("1773828755374-0ee802d9f44b", "tile")} alt="" />
               <h3>Events & conferences</h3>
               <p>Delegate kits, speaker gifts and custom event souvenirs.</p>
             </Link>
             <Link href="/weddings" className="occasion-tile">
-              <img src={img("1759563871375-d5b140f6646e", "tile")} alt="" />
+              <img src={img("1745573673416-66e829644ae9", "tile")} alt="" />
               <h3>Weddings & celebrations</h3>
               <p>Welcome hampers, guest kits and personalised return gifts.</p>
             </Link>
