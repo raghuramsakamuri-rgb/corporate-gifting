@@ -37,7 +37,7 @@ export default async function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="hero section--pattern">
+      <section className="hero">
         <div className="container hero__grid">
           <div>
             <p className="eyebrow">Corporate · Events · Weddings</p>
@@ -119,7 +119,7 @@ export default async function Home() {
 
       {/* 3. Intelligence Meets Imagination — appears once the AI consultant is connected */}
       {aiReady() && (
-      <section className="section section--dark section--pattern">
+      <section className="section section--band">
         <div className="container split">
           <div>
             <p className="eyebrow">Intelligence meets imagination</p>
@@ -129,12 +129,12 @@ export default async function Home() {
               actually stock — priced from our live catalogue, with packaging, personalisation and a delivery feasibility check — then refines them with you.
             </p>
             <div className="btn-row">
-              <Link href="/consultant" className="btn btn--gold">Start a gifting brief <Arrow /></Link>
+              <Link href="/consultant" className="btn">Start a gifting brief <Arrow /></Link>
             </div>
           </div>
-          <div className="card" style={{ background: "rgba(255,255,255,0.05)", borderColor: "rgba(168,208,207,0.25)" }}>
-            <p className="small" style={{ color: "var(--accent-300)" }}>Example brief</p>
-            <p style={{ fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: "1.2rem", color: "var(--white)" }}>
+          <div className="card">
+            <p className="small muted">Example brief</p>
+            <p style={{ fontFamily: "var(--font-display)", fontSize: "1.2rem" }}>
               “500 welcome kits for a technology company, ₹1,500 per employee. Creative, useful and memorable.”
             </p>
             <ul className="checklist mb-0">
@@ -211,13 +211,13 @@ export default async function Home() {
         </div>
       </section>
 
-      <section className="section section--dark section--pattern">
+      <section className="section section--band">
         <div className="container split">
           <div>
             <p className="eyebrow">Yearly gifting plan {PLAN_YEAR}</p>
             <h2>One plan. Every festival.</h2>
             <p className="lead">Choose your festivals once. We plan the gifts with you at the start of the year, then deliver for each one.</p>
-            <div className="btn-row"><Link href="/yearly-plan" className="btn btn--gold">Plan my year <Arrow /></Link></div>
+            <div className="btn-row"><Link href="/yearly-plan" className="btn">Plan my year <Arrow /></Link></div>
           </div>
           <ul className="plan-dates">
             {["sankranti-pongal", "holi", "ugadi", "raksha-bandhan", "ganesh-chaturthi", "diwali"].map((s) => festivals.find((f) => f.slug === s)!).map((f) => (
@@ -261,8 +261,8 @@ export default async function Home() {
               <p>Share your requirements and our team will come back with curated options and a quotation.</p>
             </div>
             <div className="btn-row">
-              <Link href="/enquire" className="btn btn--gold">Send an enquiry</Link>
-              <Link href="/gift-box" className="btn btn--ghost-light">Build your own box</Link>
+              <Link href="/enquire" className="btn">Send an enquiry</Link>
+              <Link href="/gift-box" className="btn btn--outline">Build your own box</Link>
             </div>
           </div>
         </div>

@@ -24,7 +24,7 @@ export function SiteMenu({ links, account }: { links: MenuLink[]; account: MenuL
           ))}
         </ul>
         <div className="site-menu__foot">
-          <Link href="/enquire" className="btn btn--gold" onClick={close}>Send an enquiry</Link>
+          <Link href="/enquire" className="btn" onClick={close}>Send an enquiry</Link>
           {account.map((l) => <Link key={l.href} href={l.href} className="btn btn--outline" onClick={close}>{l.label}</Link>)}
         </div>
       </dialog>

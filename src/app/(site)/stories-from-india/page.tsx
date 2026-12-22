@@ -33,7 +33,7 @@ export default async function StoriesFromIndia() {
               <h2>Want a box themed entirely around <em>one region</em>?</h2>
               <p>Tell us the region, occasion and quantity — we&apos;ll curate a complete region-themed corporate gift box.</p>
             </div>
-            <Link href="/enquire?kind=region_themed" className="btn btn--gold">Request a regional box</Link>
+            <Link href="/enquire?kind=region_themed" className="btn">Request a regional box</Link>
           </div>
         </div>
       </section>

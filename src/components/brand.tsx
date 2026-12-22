@@ -1,9 +1,9 @@
 export function BrandMark({ size = 34 }: { size?: number }) {
   return (
     <svg className="brand__mark" width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
-      <rect x="1" y="1" width="38" height="38" rx="10" fill="#0a5c69" />
-      <path d="M20 7l13 13-13 13L7 20z" fill="none" stroke="#fbcf8a" strokeWidth="1.6" />
-      <circle cx="20" cy="20" r="4.5" fill="#f2a33a" />
+      <rect x="1" y="1" width="38" height="38" rx="8" fill="#111111" />
+      <path d="M20 7l13 13-13 13L7 20z" fill="none" stroke="#ffffff" strokeWidth="1.6" />
+      <circle cx="20" cy="20" r="4.5" fill="#ffffff" />
     </svg>
   );
 }

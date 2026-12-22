@@ -19,7 +19,7 @@ export default async function MakerPage({ params }: { params: P }) {
   const stories = (m.maker_stories ?? []).filter((s) => s.is_published).sort((a, b) => a.sort_order - b.sort_order);
   return (
     <>
-      <section className="section section--paper section--pattern">
+      <section className="section section--paper">
         <div className="container split">
           <div>
             <p className="eyebrow">{humanise(m.maker_type)}{m.state ? ` · ${[m.city, m.state].filter(Boolean).join(", ")}` : ""}</p>
@@ -28,7 +28,7 @@ export default async function MakerPage({ params }: { params: P }) {
             {m.background_story && <div className="prose"><p>{m.background_story}</p></div>}
             <div className="row">{m.women_led && <span className="badge">Women-led</span>}</div>
           </div>
-          <div className="frame frame--arch" style={{ aspectRatio: "4/5", background: "var(--paper)" }}>
+          <div className="frame" style={{ aspectRatio: "4/5", background: "var(--paper)" }}>
             {m.photo_url ? <img src={photo(m.photo_url, 900)} alt={m.name} /> : <div style={{ height: "100%", display: "grid", placeItems: "center", fontFamily: "var(--font-display)", fontSize: "5rem", color: "var(--brand-700)" }}>{m.name[0]}</div>}
           </div>
         </div>

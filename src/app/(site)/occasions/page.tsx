@@ -46,7 +46,7 @@ export default async function OccasionsPage() {
                   ) : (
                     <><span>Short on time?</span><strong>Ask us</strong><small>the recommended date has passed, but smaller orders may still be possible</small></>
                   )}
-                  <Link href={`/enquire?occasion=${encodeURIComponent(o.enquiryOccasion)}`} className="btn btn--sm btn--gold btn--block">Plan {o.name}</Link>
+                  <Link href={`/enquire?occasion=${encodeURIComponent(o.enquiryOccasion)}`} className="btn btn--sm btn--block">Plan {o.name}</Link>
                 </div>
               </div>
               <ul className="occasion-ideas">{o.ideas.map((idea) => <li key={idea}>{idea}</li>)}</ul>

@@ -46,11 +46,11 @@ export async function sendSignInLink(rawEmail: string, rawNext: string): Promise
   const link = `${env.siteUrl}/auth/confirm?token_hash=${encodeURIComponent(hash)}&type=magiclink&next=${encodeURIComponent(next)}`;
   const when = new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit", second: "2-digit", hour12: true }).format(new Date());
   const subject = `Your ${site.brand} sign-in link · ${when}`;
-  const html = `<div style="font-family:Arial,sans-serif;max-width:480px;color:#12262a">
-<h2 style="color:#0a5c69;margin:0 0 12px">Sign in to ${esc(site.brand)}</h2>
+  const html = `<div style="font-family:Arial,sans-serif;max-width:480px;color:#111111">
+<h2 style="color:#111111;margin:0 0 12px">Sign in to ${esc(site.brand)}</h2>
 <p>Click the button to sign in. This link works once and expires in 1 hour. Asking for a new link cancels this one.</p>
-<p style="margin:24px 0"><a href="${esc(link)}" style="background:#0a5c69;color:#fff;padding:12px 22px;border-radius:999px;text-decoration:none;display:inline-block">Sign in</a></p>
-<p style="font-size:12px;color:#4a5f63">Requested ${esc(when)} IST. If you didn't ask for this, you can ignore this email.</p></div>`;
+<p style="margin:24px 0"><a href="${esc(link)}" style="background:#111111;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;display:inline-block">Sign in</a></p>
+<p style="font-size:12px;color:#555555">Requested ${esc(when)} IST. If you didn't ask for this, you can ignore this email.</p></div>`;
   const text = `Sign in to ${site.brand}:\n${link}\n\nThis link works once and expires in 1 hour. Requested ${when} IST.`;
 
   const res = await fetch("https://api.resend.com/emails", {

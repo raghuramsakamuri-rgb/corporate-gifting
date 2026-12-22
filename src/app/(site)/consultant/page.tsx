@@ -55,8 +55,8 @@ export default async function ConsultantPage({ searchParams }: { searchParams: S
               <div className="cta-band">
                 <div><h2>Sign in to use the AI consultant</h2><p>The consultant is available to approved business customers. Sign in to request access — or send your brief to our team now, no account needed.</p></div>
                 <div className="btn-row">
-                  <Link className="btn btn--gold" href="/login?next=/consultant">Sign in</Link>
-                  <Link className="btn btn--ghost-light" href="/enquire">Send a brief instead</Link>
+                  <Link className="btn" href="/login?next=/consultant">Sign in</Link>
+                  <Link className="btn btn--outline" href="/enquire">Send a brief instead</Link>
                 </div>
               </div>
             </div>

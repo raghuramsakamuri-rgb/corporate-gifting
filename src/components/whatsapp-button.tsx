@@ -21,7 +21,7 @@ export function WhatsAppButton() {
 export function WhatsAppProduct({ name, url }: { name: string; url: string }) {
   if (!site.whatsapp) return null;
   return (
-    <a className="btn btn--wa" href={whatsappLink(`Hi ${site.brand}, I'd like to know more about the ${name}. ${url}`)} target="_blank" rel="noopener noreferrer">
+    <a className="btn btn--outline" href={whatsappLink(`Hi ${site.brand}, I'd like to know more about the ${name}. ${url}`)} target="_blank" rel="noopener noreferrer">
       <WhatsAppIcon />Ask on WhatsApp
     </a>
   );

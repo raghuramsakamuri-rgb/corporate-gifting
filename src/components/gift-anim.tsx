@@ -11,13 +11,13 @@ export function GiftAnim({ play = false, className = "" }: { play?: boolean; cla
         <path d="M80 48c4 5 6 9 6 12a6 6 0 0 1-12 0c0-3 2-7 6-12Z" fill="var(--tint)" />
         <path d="M54 72c6 14 46 14 52 0Z" fill="var(--brand-600)" />
       </g>
-      <g fill="var(--accent-500)">
+      <g fill="var(--accent-600)">
         {[[40, 44, 3], [54, 24, 4], [106, 22, 3], [120, 42, 4], [30, 66, 2.5], [130, 64, 2.5]].map(([x, y, r], i) => (
           <circle key={i} className="gift-anim__spark" style={{ "--n": i } as React.CSSProperties} cx={x} cy={y} r={r} />
         ))}
       </g>
-      <rect x="34" y="78" width="92" height="62" rx="5" fill="var(--brand-700)" />
-      <rect x="72" y="78" width="16" height="62" fill="var(--accent-500)" />
+      <rect x="34" y="78" width="92" height="62" rx="5" fill="var(--brand-600)" />
+      <rect x="72" y="78" width="16" height="62" fill="var(--accent-300)" />
       <g className="gift-anim__lid">
         <rect x="28" y="62" width="104" height="20" rx="4" fill="var(--brand-800)" />
         <rect x="71" y="62" width="18" height="20" fill="var(--accent-300)" />

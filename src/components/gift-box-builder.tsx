@@ -213,7 +213,7 @@ export function GiftBoxBuilder({ productOptions, packagingOptions, packaging, si
                     <button type="button" className="linkish tiny" onClick={() => update((b) => ({ ...b, brandColours: b.brandColours.filter((_, j) => j !== i) }))}>remove</button>
                   </span>
                 ))}
-                {box.brandColours.length < 6 && <button type="button" className="btn btn--outline btn--sm" onClick={() => update((b) => ({ ...b, brandColours: [...b.brandColours, "#0a5c69"] }))}>+ Add colour</button>}
+                {box.brandColours.length < 6 && <button type="button" className="btn btn--outline btn--sm" onClick={() => update((b) => ({ ...b, brandColours: [...b.brandColours, "#111111"] }))}>+ Add colour</button>}
               </div>
             </div>
             {packagingOptions.filter((o) => o.kind !== "brand_colours" && o.kind !== "story_card").map((o) => {

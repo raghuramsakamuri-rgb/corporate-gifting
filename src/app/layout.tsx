@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
-import { Fraunces, Manrope } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { env, isSupabaseConfigured } from "@/lib/env";
 import { site } from "@/lib/site";
@@ -9,8 +9,7 @@ import { SiteAnalytics } from "@/components/site-analytics";
 import { NavProgress } from "@/components/nav-progress";
 import { JsonLd } from "@/components/json-ld";
 
-const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", style: ["normal", "italic"], axes: ["opsz"] });
-const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
+const instrument = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument" });
 
 // Every page depends on the signed-in session, live stock or runtime
 // configuration, so render per request rather than at build time.
@@ -30,7 +29,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${fraunces.variable} ${manrope.variable}`}>
+    <html lang="en-IN" className={instrument.variable}>
       <body>
         <a className="skip-link" href="#main">Skip to content</a>
         <JsonLd data={{

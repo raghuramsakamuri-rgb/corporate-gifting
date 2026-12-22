@@ -63,8 +63,8 @@ export default async function GiftsLandingPage({ params }: { params: P }) {
         lead={page.intro[0]}
       >
         <div className="btn-row mt-1">
-          <Link href={enquire} className="btn btn--gold">Get a quotation</Link>
-          {site.whatsapp && <a href={whatsappLink(`Hi ${site.brand}, I'm interested in ${page.title}.`)} className="btn btn--ghost-light">Chat on WhatsApp</a>}
+          <Link href={enquire} className="btn">Get a quotation</Link>
+          {site.whatsapp && <a href={whatsappLink(`Hi ${site.brand}, I'm interested in ${page.title}.`)} className="btn btn--outline">Chat on WhatsApp</a>}
         </div>
       </PageHero>
 

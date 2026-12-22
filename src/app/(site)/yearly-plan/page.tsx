@@ -36,7 +36,7 @@ export default async function YearlyPlanPage() {
         title={<>One plan. <em>Every festival.</em></>}
         lead="Choose your festivals once. We plan the gifts with you at the start of the year, then deliver for each one."
       >
-        <div className="btn-row"><a href="#plan" className="btn btn--gold">Choose my festivals</a></div>
+        <div className="btn-row"><a href="#plan" className="btn">Choose my festivals</a></div>
       </PageHero>
       <section className="section section--tight">
         <div className="container">

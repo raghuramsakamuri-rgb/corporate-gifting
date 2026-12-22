@@ -100,8 +100,8 @@ export default function AboutPage() {
               <p>Tell us your occasion, headcount and budget. We&apos;ll do the rest.</p>
             </div>
             <div className="btn-row">
-              <Link href="/enquire" className="btn btn--gold">Send an enquiry</Link>
-              <Link href="/contact" className="btn btn--ghost-light">Contact us</Link>
+              <Link href="/enquire" className="btn">Send an enquiry</Link>
+              <Link href="/contact" className="btn btn--outline">Contact us</Link>
             </div>
           </div>
         </div>
