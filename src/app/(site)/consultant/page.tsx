@@ -10,7 +10,10 @@ import { createClient } from "@/lib/supabase/server";
 import type { Brief } from "@/lib/ai/schema";
 import { getAiAccess } from "@/lib/ai/access";
 
-export const metadata = { title: "AI gifting consultant" };
+export const metadata = {
+  title: "AI Gifting Consultant",
+  description: "Describe your occasion, people and budget, and our AI gifting consultant suggests three gift concepts from our catalogue.",
+};
 type SP = Promise<Record<string, string | undefined>>;
 
 export default async function ConsultantPage({ searchParams }: { searchParams: SP }) {

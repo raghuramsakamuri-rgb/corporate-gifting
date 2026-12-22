@@ -4,7 +4,10 @@ import { FaqList } from "@/components/faq-list";
 import { faqGroups } from "@/lib/faqs";
 import { site, whatsappLink } from "@/lib/site";
 
-export const metadata = { title: "Contact us" };
+export const metadata = {
+  title: "Contact Our Bengaluru Gifting Team",
+  description: "Talk to ARV Gifting & Co in Bengaluru about corporate, event and wedding gifts. Call, WhatsApp or send an enquiry.",
+};
 
 export default function ContactPage() {
   const topFaqs = faqGroups.flatMap((g) => g.items).slice(0, 5);

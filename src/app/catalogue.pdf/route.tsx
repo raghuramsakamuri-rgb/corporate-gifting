@@ -1,6 +1,8 @@
 /* eslint-disable jsx-a11y/alt-text -- react-pdf <Image> is not an HTML image */
 import { Document, Page, View, Text, Image, Link, StyleSheet, Font, renderToBuffer } from "@react-pdf/renderer";
 import { getCatalogue } from "@/lib/catalogue";
+import { photo } from "@/lib/photo";
+import { parsePhotoPath, watermarked } from "@/lib/watermark";
 import { site } from "@/lib/site";
 import { env } from "@/lib/env";
 import type { CatalogueProduct } from "@/lib/types";
@@ -44,8 +46,14 @@ const s = StyleSheet.create({
 
 const price = (p: CatalogueProduct) =>
   p.price_inr === null ? "Price on request" : `Rs. ${Number(p.price_inr).toLocaleString("en-IN")} + GST`;
-const jpg = (url: string | null) =>
-  url && url.includes("images.unsplash.com") ? url.replace(/auto=format&?/, "").replace(/[?&]w=\d+/, "") + "&fm=jpg&w=700&q=70" : url;
+/** Watermarked photo bytes for each product, keyed by id. A photo that can't be loaded is left out. */
+async function loadPhotos(products: CatalogueProduct[]) {
+  const found = await Promise.all(products.map(async (p) => {
+    const spec = p.image_url ? parsePhotoPath(photo(p.image_url, 700, "product", "jpg").split("/").slice(2)) : null;
+    return [p.id, spec ? await watermarked(spec).catch(() => null) : null] as const;
+  }));
+  return new Map(found);
+}
 
 const pairs = <T,>(xs: T[]) => xs.reduce<T[][]>((acc, x, i) => (i % 2 ? acc[acc.length - 1].push(x) : acc.push([x]), acc), []);
 
@@ -58,7 +66,7 @@ function Footer() {
   );
 }
 
-function CatalogueDoc({ products }: { products: CatalogueProduct[] }) {
+function CatalogueDoc({ products, photos }: { products: CatalogueProduct[]; photos: Map<string, Buffer | null> }) {
   const groups = new Map<string, CatalogueProduct[]>();
   for (const p of products) {
     const k = p.category_name ?? "More gifts";
@@ -89,7 +97,7 @@ function CatalogueDoc({ products }: { products: CatalogueProduct[] }) {
             <View key={pair[0].id} style={s.row} wrap={false}>
               {pair.map((p) => (
                 <View key={p.id} style={s.card}>
-                  {p.image_url ? <Image style={s.img} src={jpg(p.image_url)!} /> : <View style={[s.img, { backgroundColor: C.paper }]} />}
+                  {photos.get(p.id) ? <Image style={s.img} src={{ data: photos.get(p.id)!, format: "jpg" }} /> : <View style={[s.img, { backgroundColor: C.paper }]} />}
                   <View style={s.body}>
                     <Link src={`${env.siteUrl}/products/${p.slug}`} style={{ textDecoration: "none" }}><Text style={s.name}>{p.name}</Text></Link>
                     {p.short_description ? <Text style={s.desc}>{p.short_description}</Text> : null}
@@ -136,7 +144,7 @@ function CatalogueDoc({ products }: { products: CatalogueProduct[] }) {
 
 export async function GET() {
   const products = await getCatalogue({ sort: "featured" });
-  const pdf = await renderToBuffer(<CatalogueDoc products={products} />);
+  const pdf = await renderToBuffer(<CatalogueDoc products={products} photos={await loadPhotos(products)} />);
   return new Response(new Uint8Array(pdf), {
     headers: {
       "Content-Type": "application/pdf",

@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { photo, type PhotoStyle } from "@/lib/photo";
 import Link from "next/link";
 import { getCatalogue, getCollections, getMakers } from "@/lib/catalogue";
 import { ProductGrid } from "@/components/product-card";
@@ -10,7 +11,7 @@ import { upcomingOccasions, orderByDate } from "@/lib/occasions";
 import { formatDate } from "@/lib/format";
 
 // Royalty-free imagery carried over from the original brand website (Unsplash licence).
-const img = (id: string, w = 900) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=70&w=${w}`;
+const img = (id: string, style: PhotoStyle, w: 700 | 900 = 700) => photo(`https://images.unsplash.com/photo-${id}`, w, style);
 
 export default async function Home() {
   const [storyProducts, experiential, makers, regions] = await Promise.all([
@@ -40,9 +41,9 @@ export default async function Home() {
             </div>
           </div>
           <div className="hero__visual">
-            <div className="hero__img hero__img--main"><img src={img("1608755728617-aefab37d2edd", 900)} alt="A premium gift box with ribbon" /></div>
-            <div className="hero__img hero__img--a"><img src={img("1577083753695-e010191bacb5", 500)} alt="Lit diyas" /></div>
-            <div className="hero__img hero__img--b"><img src={img("1764385827707-081defd5a4db", 600)} alt="Hands wrapping a gift" /></div>
+            <div className="hero__img hero__img--main"><img src={img("1608755728617-aefab37d2edd", "hero", 900)} alt="A premium gift box with ribbon" /></div>
+            <div className="hero__img hero__img--a"><img src={img("1577083753695-e010191bacb5", "scene")} alt="Lit diyas" /></div>
+            <div className="hero__img hero__img--b"><img src={img("1764385827707-081defd5a4db", "product")} alt="Hands wrapping a gift" /></div>
           </div>
         </div>
       </section>
@@ -76,7 +77,7 @@ export default async function Home() {
           <div className="grid grid--4 swipe">
             {regions.slice(0, 8).map((r) => (
               <Link key={r.id} href={`/stories-from-india/${r.slug}`} className="region-card">
-                {r.hero_image_url && <img src={r.hero_image_url} alt="" />}
+                {r.hero_image_url && <img src={photo(r.hero_image_url, 700, "tile")} alt="" loading="lazy" />}
                 <div>
                   <h3>{r.name}</h3>
                   <p>{r.tagline}</p>
@@ -140,7 +141,7 @@ export default async function Home() {
             <div className="grid grid--3">
               {makers.slice(0, 6).map((m) => (
                 <Link key={m.id} href={`/makers/${m.slug}`} className="card card-link maker-card">
-                  {m.photo_url ? <img className="avatar" src={m.photo_url} alt={m.name} /> : <span className="avatar">{m.name[0]}</span>}
+                  {m.photo_url ? <img className="avatar" src={photo(m.photo_url, 160)} alt={m.name} /> : <span className="avatar">{m.name[0]}</span>}
                   <div>
                     <h3 className="mb-0" style={{ fontSize: "1.2rem" }}>{m.name}</h3>
                     <p className="small muted mb-0">{[m.craft_specialisation, m.state].filter(Boolean).join(" · ")}</p>
@@ -186,17 +187,17 @@ export default async function Home() {
           </div>
           <div className="occasion-tiles swipe">
             <Link href="/enquire" className="occasion-tile">
-              <img src={img("1512909006721-3d6018887383", 700)} alt="" />
+              <img src={img("1512909006721-3d6018887383", "tile")} alt="" />
               <h3>Corporate gifting</h3>
               <p>Onboarding, festive, client and leadership gifting at any scale.</p>
             </Link>
             <Link href="/events" className="occasion-tile">
-              <img src={img("1625552187571-7ee60ac43d2b", 700)} alt="" />
+              <img src={img("1625552187571-7ee60ac43d2b", "tile")} alt="" />
               <h3>Events & conferences</h3>
               <p>Delegate kits, speaker gifts and custom event souvenirs.</p>
             </Link>
             <Link href="/weddings" className="occasion-tile">
-              <img src={img("1759563871375-d5b140f6646e", 700)} alt="" />
+              <img src={img("1759563871375-d5b140f6646e", "tile")} alt="" />
               <h3>Weddings & celebrations</h3>
               <p>Welcome hampers, guest kits and personalised return gifts.</p>
             </Link>

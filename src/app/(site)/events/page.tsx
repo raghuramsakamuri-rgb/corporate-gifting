@@ -1,7 +1,10 @@
 import { PageHero } from "@/components/page-hero";
 import { EventEnquiryForm } from "@/components/event-form";
 
-export const metadata = { title: "Event & conference gifting" };
+export const metadata = {
+  title: "Event & Conference Gifts",
+  description: "Delegate kits, speaker gifts and custom souvenirs for conferences and corporate events, delivered across India.",
+};
 
 const types = [
   { value: "conference_welcome_kits", label: "Conference welcome kits", text: "Arrive-and-belong kits for every attendee, packed and labelled by delegate." },

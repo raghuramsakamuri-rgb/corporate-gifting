@@ -1,4 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
+import { photo } from "@/lib/photo";
+import { env } from "@/lib/env";
+import { JsonLd } from "@/components/json-ld";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCatalogue, getProduct } from "@/lib/catalogue";
@@ -11,7 +14,11 @@ type P = Promise<{ slug: string }>;
 
 export async function generateMetadata({ params }: { params: P }) {
   const p = await getProduct((await params).slug);
-  return { title: p?.name ?? "Product", description: p?.short_description ?? undefined };
+  if (!p) return { title: "Product" };
+  const image = [...p.product_images].sort((a, b) => a.sort_order - b.sort_order)[0]?.url;
+  const title = p.categories ? `${p.name} · ${p.categories.name}` : p.name;
+  const description = [p.short_description, "Personalised for corporate, event and wedding gifting, delivered across India."].filter(Boolean).join(" ");
+  return { title, description, openGraph: { title, description, ...(image ? { images: [photo(image, 1200, "product", "jpg")] } : {}) } };
 }
 
 export default async function ProductPage({ params }: { params: P }) {
@@ -28,6 +35,30 @@ export default async function ProductPage({ params }: { params: P }) {
 
   return (
     <>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              { name: "Home", item: env.siteUrl },
+              { name: "Catalogue", item: `${env.siteUrl}/catalogue` },
+              { name: p.name, item: `${env.siteUrl}/products/${p.slug}` },
+            ].map((b, i) => ({ "@type": "ListItem", position: i + 1, ...b })),
+          },
+          // Google only accepts a product listing with a real price, so "price on request" pieces leave it out.
+          ...(p.price_inr === null ? [] : [{
+            "@type": "Product",
+            name: p.name,
+            description: p.short_description ?? p.name,
+            ...(images[0] ? { image: `${env.siteUrl}${photo(images[0].url, 1200, "product", "jpg")}` } : {}),
+            offers: {
+              "@type": "Offer", price: Number(p.price_inr), priceCurrency: "INR", url: `${env.siteUrl}/products/${p.slug}`,
+              ...(p.stock_status === "in_stock" ? { availability: "https://schema.org/InStock" } : p.stock_status === "made_to_order" ? { availability: "https://schema.org/MadeToOrder" } : {}),
+            },
+          }]),
+        ],
+      }} />
       <section className="section section--tight">
         <div className="container">
           <ol className="breadcrumb" style={{ color: "var(--ink-soft)" }}>
@@ -36,10 +67,10 @@ export default async function ProductPage({ params }: { params: P }) {
           </ol>
           <div className="pdp">
             <div className="pdp__gallery">
-              {images[0] ? <img src={images[0].url} alt={images[0].alt || p.name} /> : <div className="frame" style={{ aspectRatio: "4/3", background: "var(--paper)", backgroundImage: "var(--pattern)" }} />}
+              {images[0] ? <img src={photo(images[0].url, 1200, "product")} alt={images[0].alt || p.name} /> : <div className="frame" style={{ aspectRatio: "4/3", background: "var(--paper)", backgroundImage: "var(--pattern)" }} />}
               {images.length > 1 && (
                 <div className="pdp__thumbs">
-                  {images.slice(1, 5).map((i) => <img key={i.url} src={i.url} alt={i.alt || p.name} loading="lazy" />)}
+                  {images.slice(1, 5).map((i) => <img key={i.url} src={photo(i.url, 700, "product")} alt={i.alt || p.name} loading="lazy" />)}
                 </div>
               )}
             </div>
@@ -121,7 +152,7 @@ export default async function ProductPage({ params }: { params: P }) {
               </dl>
               {maker && (
                 <Link href={`/makers/${maker.slug}`} className="card card-link maker-card">
-                  {maker.photo_url ? <img className="avatar" src={maker.photo_url} alt={maker.name} /> : <span className="avatar">{maker.name[0]}</span>}
+                  {maker.photo_url ? <img className="avatar" src={photo(maker.photo_url, 160)} alt={maker.name} /> : <span className="avatar">{maker.name[0]}</span>}
                   <div>
                     <span className="small muted">Made by</span>
                     <h3 className="mb-0" style={{ fontSize: "1.25rem" }}>{maker.name}</h3>

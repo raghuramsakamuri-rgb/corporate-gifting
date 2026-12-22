@@ -2,7 +2,10 @@ import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { site } from "@/lib/site";
 
-export const metadata = { title: "Terms & Conditions" };
+export const metadata = {
+  title: "Terms & Conditions",
+  description: "The terms for ordering gifts from ARV Gifting & Co: quotations, payment, personalisation, delivery and replacements.",
+};
 const UPDATED = "21 December 2026";
 
 export default function TermsPage() {

@@ -4,7 +4,10 @@ import { getCollections } from "@/lib/catalogue";
 import { getSession } from "@/lib/auth";
 import { OCCASIONS } from "@/lib/site";
 
-export const metadata = { title: "Corporate & bulk enquiry" };
+export const metadata = {
+  title: "Bulk Corporate Gift Enquiry & Quotation",
+  description: "Tell us the occasion, number of gifts, budget and delivery date, and get options with a clear quotation for bulk corporate gifts.",
+};
 type SP = Promise<Record<string, string | undefined>>;
 
 export default async function EnquirePage({ searchParams }: { searchParams: SP }) {

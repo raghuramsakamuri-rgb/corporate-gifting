@@ -16,12 +16,14 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.siteUrl),
+  // Each page names its own clean address (no filters or tracking), so Google never sees duplicates.
+  alternates: { canonical: "./" },
   openGraph: { siteName: site.brand, type: "website", locale: "en_IN" },
   twitter: { card: "summary_large_image" },
-  title: { default: "ARV Gifting & Co — Gifting with a story", template: "%s · ARV Gifting & Co" },
+  title: { default: "Corporate Gifts & Gift Hampers in Bengaluru · ARV Gifting & Co", template: "%s · ARV Gifting & Co" },
   verification: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : undefined,
   description:
-    "Premium corporate, event and wedding gifting from India: artisan-made collections, creative experiences, an AI gifting consultant and transparent fulfilment.",
+    "Corporate gifts, festive hampers and wedding return gifts from Bengaluru, personalised with your branding and delivered across India. Get a quotation from ARV Gifting & Co.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

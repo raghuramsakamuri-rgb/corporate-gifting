@@ -5,7 +5,10 @@ import { FilterSheet } from "@/components/filter-sheet";
 import { PageHero } from "@/components/page-hero";
 import { OCCASIONS } from "@/lib/site";
 
-export const metadata = { title: "Catalogue" };
+export const metadata = {
+  title: "Corporate Gift Hampers & Gifts Catalogue",
+  description: "Browse corporate gift hampers, dry fruit boxes, festive gifts and wedding favours. Filter by category, region, occasion or budget.",
+};
 
 type SP = Promise<Record<string, string | undefined>>;
 

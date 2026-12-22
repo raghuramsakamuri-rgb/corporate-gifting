@@ -2,7 +2,10 @@ import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { site } from "@/lib/site";
 
-export const metadata = { title: "Privacy Policy" };
+export const metadata = {
+  title: "Privacy Policy",
+  description: "How ARV Gifting & Co collects, uses and protects your details and your gift recipients\u2019 details.",
+};
 const UPDATED = "22 December 2026";
 
 export default function PrivacyPage() {

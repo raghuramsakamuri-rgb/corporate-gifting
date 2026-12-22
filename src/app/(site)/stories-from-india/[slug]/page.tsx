@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { photo } from "@/lib/photo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCatalogue, getCollection, getGiftSets, getMakers } from "@/lib/catalogue";
@@ -10,7 +11,7 @@ type P = Promise<{ slug: string }>;
 
 export async function generateMetadata({ params }: { params: P }) {
   const c = await getCollection((await params).slug);
-  return { title: c ? `${c.name} · Stories from India` : "Stories from India" };
+  return { title: c ? `${c.name} Gifts · Stories from India` : "Stories from India", description: c ? `${c.name}-themed corporate and wedding gifts. ${c.tagline ?? ""}`.trim() : undefined };
 }
 
 export default async function RegionPage({ params }: { params: P }) {
@@ -20,7 +21,7 @@ export default async function RegionPage({ params }: { params: P }) {
   return (
     <>
       <PageHero crumbs={[{ href: "/stories-from-india", label: "Stories from India" }]} eyebrow={c.region_name ?? "Stories from India"} title={c.name} lead={c.tagline} />
-      {c.hero_image_url && <div className="container"><img className="collection-banner" src={c.hero_image_url} alt={`${c.name} — ${c.tagline ?? ""}`} /></div>}
+      {c.hero_image_url && <div className="container"><img className="collection-banner" src={photo(c.hero_image_url, 1600)} alt={`${c.name} — ${c.tagline ?? ""}`} /></div>}
       <section className="section section--tight">
         <div className="container two-col">
           <div className="prose">
@@ -44,7 +45,7 @@ export default async function RegionPage({ params }: { params: P }) {
             <div className="grid grid--3">
               {makers.map((m) => (
                 <Link key={m.id} href={`/makers/${m.slug}`} className="card card-link maker-card">
-                  {m.photo_url ? <img className="avatar" src={m.photo_url} alt={m.name} /> : <span className="avatar">{m.name[0]}</span>}
+                  {m.photo_url ? <img className="avatar" src={photo(m.photo_url, 160)} alt={m.name} /> : <span className="avatar">{m.name[0]}</span>}
                   <div><h3 className="mb-0" style={{ fontSize: "1.15rem" }}>{m.name}</h3><span className="small muted">{m.craft_specialisation}</span></div>
                 </Link>
               ))}

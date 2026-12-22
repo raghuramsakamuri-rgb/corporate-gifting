@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import { photo } from "@/lib/photo";
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { useBox, clearBox, type BoxLine } from "./box-store";
@@ -136,7 +137,7 @@ export function GiftBoxBuilder({ productOptions, packagingOptions, packaging, si
             <div key={l.productId} className="box-line">
               <div className="stack" style={{ "--gap": "0.5rem" } as React.CSSProperties}>
                 <div className="row">
-                  {l.imageUrl ? <img src={l.imageUrl} alt="" width={48} height={48} style={{ borderRadius: 8, objectFit: "cover", width: 48, height: 48 }} /> : null}
+                  {l.imageUrl ? <img src={photo(l.imageUrl, 160, "product")} alt="" width={48} height={48} style={{ borderRadius: 8, objectFit: "cover", width: 48, height: 48 }} /> : null}
                   <div>
                     <Link href={`/products/${l.slug}`}><strong>{l.name}</strong></Link>
                     <div className="small muted">{formatINR(l.priceInr)} each</div>

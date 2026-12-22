@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { photo } from "@/lib/photo";
 import { notFound } from "next/navigation";
 import { getCatalogue, getMaker } from "@/lib/catalogue";
 import { ProductGrid } from "@/components/product-card";
@@ -28,7 +29,7 @@ export default async function MakerPage({ params }: { params: P }) {
             <div className="row">{m.women_led && <span className="badge">Women-led</span>}</div>
           </div>
           <div className="frame frame--arch" style={{ aspectRatio: "4/5", background: "var(--paper)" }}>
-            {m.photo_url ? <img src={m.photo_url} alt={m.name} /> : <div style={{ height: "100%", display: "grid", placeItems: "center", fontFamily: "var(--font-display)", fontSize: "5rem", color: "var(--maroon-700)" }}>{m.name[0]}</div>}
+            {m.photo_url ? <img src={photo(m.photo_url, 900)} alt={m.name} /> : <div style={{ height: "100%", display: "grid", placeItems: "center", fontFamily: "var(--font-display)", fontSize: "5rem", color: "var(--maroon-700)" }}>{m.name[0]}</div>}
           </div>
         </div>
       </section>
@@ -38,7 +39,7 @@ export default async function MakerPage({ params }: { params: P }) {
             {stories.map((s) => (
               <article key={s.id}>
                 <h2 style={{ fontSize: "1.6rem" }}>{s.title}</h2>
-                {s.media_url && <img src={s.media_url} alt="" className="frame mb-1" />}
+                {s.media_url && <img src={photo(s.media_url, 900)} alt="" className="frame mb-1" />}
                 <div className="prose"><p>{s.body}</p></div>
               </article>
             ))}

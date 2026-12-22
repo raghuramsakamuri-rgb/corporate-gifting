@@ -1,6 +1,9 @@
 import { EventEnquiryForm } from "@/components/event-form";
 
-export const metadata = { title: "Wedding & celebration gifting" };
+export const metadata = {
+  title: "Wedding Return Gifts & Welcome Hampers",
+  description: "Wedding return gifts, welcome hampers and guest kits, personalised for your celebration by a Bengaluru gifting company.",
+};
 
 const types = [
   { value: "wedding_welcome_hampers", label: "Wedding welcome hampers", text: "A warm welcome waiting in every guest's room." },

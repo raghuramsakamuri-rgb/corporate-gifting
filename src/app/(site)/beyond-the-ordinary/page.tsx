@@ -1,10 +1,14 @@
 /* eslint-disable @next/next/no-img-element */
+import { photo } from "@/lib/photo";
 import Link from "next/link";
 import { getCatalogue, getCategories, getCollections } from "@/lib/catalogue";
 import { ProductGrid } from "@/components/product-card";
 import { PageHero } from "@/components/page-hero";
 
-export const metadata = { title: "Beyond the Ordinary" };
+export const metadata = {
+  title: "Puzzles, Games & Experience Gifts for Teams",
+  description: "Puzzles, board games, art and DIY kits for employee onboarding, team days and retreats. Gifts people open, play and share.",
+};
 type SP = Promise<Record<string, string | undefined>>;
 
 export default async function BeyondTheOrdinary({ searchParams }: { searchParams: SP }) {
@@ -32,7 +36,7 @@ export default async function BeyondTheOrdinary({ searchParams }: { searchParams
           </div>
           {activeCollection && (
             <div className="mt-1">
-              {activeCollection.hero_image_url && <img className="collection-banner" src={activeCollection.hero_image_url} alt={activeCollection.name} />}
+              {activeCollection.hero_image_url && <img className="collection-banner" src={photo(activeCollection.hero_image_url, 1600)} alt={activeCollection.name} />}
               <h2 className="mb-0">{activeCollection.name}</h2>
               <p className="lead">{activeCollection.tagline} {activeCollection.introduction}</p>
             </div>

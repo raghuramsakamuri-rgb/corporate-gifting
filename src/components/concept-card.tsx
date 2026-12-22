@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
+import { photo } from "@/lib/photo";
 import Link from "next/link";
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
@@ -73,7 +74,7 @@ export function ConceptCard({ c, enquiryDefaults }: { c: ConceptRow; enquiryDefa
         <div className="concept__items">
           {c.items.map((i) => (
             <div key={i.product_id} className="concept__item">
-              {i.image_url ? <img src={i.image_url} alt="" /> : <span className="thumb" />}
+              {i.image_url ? <img src={photo(i.image_url, 160, "product")} alt="" /> : <span className="thumb" />}
               <div>
                 <Link href={`/products/${i.slug}`}><strong>{i.name}</strong></Link>{i.qty_per_box > 1 ? ` × ${i.qty_per_box}` : ""}
                 <div className="small muted">{i.reason}</div>

@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { photo } from "@/lib/photo";
 import Link from "next/link";
 import type { CatalogueProduct } from "@/lib/types";
 import { formatINR } from "@/lib/format";
@@ -8,7 +9,7 @@ export function ProductCard({ p }: { p: CatalogueProduct }) {
   return (
     <Link href={`/products/${p.slug}`} className="product-card">
       <div className="product-card__media">
-        {p.image_url ? <img src={p.image_url} alt={p.image_alt ?? p.name} loading="lazy" /> : <div className="placeholder-art">ARV</div>}
+        {p.image_url ? <img src={photo(p.image_url, 700, "product")} alt={p.image_alt ?? p.name} loading="lazy" /> : <div className="placeholder-art">ARV</div>}
       </div>
       <div className="product-card__body">
         {story && <span className="product-card__story">{story}</span>}

@@ -3,7 +3,10 @@ import { PageHero } from "@/components/page-hero";
 import { FaqList } from "@/components/faq-list";
 import { faqGroups } from "@/lib/faqs";
 
-export const metadata = { title: "Frequently asked questions" };
+export const metadata = {
+  title: "Corporate Gifting Questions Answered",
+  description: "Answers on ordering, quantities, personalisation, delivery across India and pricing for corporate, event and wedding gifts.",
+};
 
 export default function FaqPage() {
   return (

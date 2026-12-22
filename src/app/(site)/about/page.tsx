@@ -1,7 +1,10 @@
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 
-export const metadata = { title: "About us" };
+export const metadata = {
+  title: "About ARV Gifting & Co",
+  description: "Who we are and why we started ARV Gifting & Co, a Bengaluru gifting company for businesses, events and weddings.",
+};
 
 const values = [
   { n: "01", t: "Never a single supplier", d: "We keep alternatives for important products and packaging, so one vendor can't derail your deadline." },

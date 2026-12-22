@@ -1,9 +1,13 @@
 /* eslint-disable @next/next/no-img-element */
+import { photo } from "@/lib/photo";
 import Link from "next/link";
 import { getMakers } from "@/lib/catalogue";
 import { PageHero } from "@/components/page-hero";
 
-export const metadata = { title: "Makers" };
+export const metadata = {
+  title: "The Makers Behind Our Gifts",
+  description: "Meet the artisans and small enterprises behind our gifts. Every profile is published with the maker\u2019s consent.",
+};
 
 export default async function MakersPage() {
   const makers = await getMakers();
@@ -17,7 +21,7 @@ export default async function MakersPage() {
               {makers.map((m) => (
                 <Link key={m.id} href={`/makers/${m.slug}`} className="card card-link stack">
                   <div className="maker-card">
-                    {m.photo_url ? <img className="avatar" src={m.photo_url} alt={m.name} /> : <span className="avatar">{m.name[0]}</span>}
+                    {m.photo_url ? <img className="avatar" src={photo(m.photo_url, 160)} alt={m.name} /> : <span className="avatar">{m.name[0]}</span>}
                     <div>
                       <h3 className="mb-0" style={{ fontSize: "1.25rem" }}>{m.name}</h3>
                       <span className="small muted">{[m.city, m.state].filter(Boolean).join(", ")}</span>

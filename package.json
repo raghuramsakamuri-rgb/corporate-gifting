@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "test:db": "tsx tests/db.test.ts",
-    "test:unit": "tsx --test tests/unit.test.ts tests/parse.test.ts",
+    "test:unit": "tsx --test tests/unit.test.ts tests/parse.test.ts tests/photo.test.ts",
     "test": "npm run test:unit && npm run test:db"
   },
   "dependencies": {
@@ -24,6 +24,7 @@
     "react-dom": "19.3.1",
     "read-excel-file": "^9.3.31",
     "server-only": "^0.0.1",
+    "sharp": "0.35.6",
     "zod": "^4.6.7"
   },
   "devDependencies": {

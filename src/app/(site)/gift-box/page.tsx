@@ -3,7 +3,10 @@ import { GiftBoxBuilder } from "@/components/gift-box-builder";
 import { getPackagingOptions, getPersonalisationOptions } from "@/lib/catalogue";
 import { getSession } from "@/lib/auth";
 
-export const metadata = { title: "Build a gift box" };
+export const metadata = {
+  title: "Build Your Own Corporate Gift Box",
+  description: "Choose the gifts, packaging, colours and message, and build a custom corporate gift box online. We reply with a clear quotation.",
+};
 
 export default async function GiftBoxPage() {
   const [productOptions, packagingOptions, packaging, { user, profile }] = await Promise.all([
