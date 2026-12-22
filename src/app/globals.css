@@ -84,7 +84,7 @@
 
 .region-card { position: relative; border-radius: var(--radius-lg); overflow: hidden; min-height: 240px; display: flex; align-items: flex-end; padding: 1.5rem; text-decoration: none; color: var(--white);
   background: radial-gradient(120% 120% at 0% 0%, var(--maroon-600), var(--maroon-900) 70%); }
-.region-card::before { content: ""; position: absolute; inset: 0; background-image: var(--pattern); opacity: 0.35; }
+.region-card:not(:has(img))::before { content: ""; position: absolute; inset: 0; background-image: var(--pattern); opacity: 0.35; }
 .region-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.55; }
 .region-card > div { position: relative; }
 .region-card h3 { color: var(--white); margin-bottom: 0.25rem; }
