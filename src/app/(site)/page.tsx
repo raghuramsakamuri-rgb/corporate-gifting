@@ -10,6 +10,7 @@ import { RiseText } from "@/components/rise-text";
 import { Testimonials } from "@/components/testimonials";
 import { upcomingOccasions, orderByDate } from "@/lib/occasions";
 import { formatDate } from "@/lib/format";
+import { festivals, PLAN_YEAR } from "@/lib/festivals";
 
 // Royalty-free imagery carried over from the original brand website (Unsplash licence).
 const img = (id: string, style: PhotoStyle, w: 700 | 900 = 700) => photo(`https://images.unsplash.com/photo-${id}`, w, style);
@@ -213,6 +214,22 @@ export default async function Home() {
               <p>Welcome hampers, guest kits and personalised return gifts.</p>
             </Link>
           </div>
+        </div>
+      </section>
+
+      <section className="section section--dark section--pattern">
+        <div className="container split">
+          <div>
+            <p className="eyebrow">Yearly gifting plan {PLAN_YEAR}</p>
+            <h2>One plan. Every festival.</h2>
+            <p className="lead">Choose your festivals once. We plan the gifts with you at the start of the year, then deliver for each one.</p>
+            <div className="btn-row"><Link href="/yearly-plan" className="btn btn--gold">Plan my year <Arrow /></Link></div>
+          </div>
+          <ul className="plan-dates">
+            {["sankranti-pongal", "holi", "ugadi", "raksha-bandhan", "ganesh-chaturthi", "diwali"].map((s) => festivals.find((f) => f.slug === s)!).map((f) => (
+              <li key={f.slug}><span>{formatDate(f.date, { day: "numeric", month: "short" })}</span>{f.name}</li>
+            ))}
+          </ul>
         </div>
       </section>
 

@@ -14,12 +14,13 @@ export default async function AccountHome({ searchParams }: { searchParams: SP }
   const { user, profile } = await requireUser();
   const org = await getPrimaryOrg(user.id);
   const db = await createClient();
-  const [orders, quotes, enquiries, events, concepts] = await Promise.all([
+  const [orders, quotes, enquiries, events, concepts, plans] = await Promise.all([
     db.from("orders").select("id, ref, title, status, current_milestone, is_delayed, created_at").order("created_at", { ascending: false }).limit(6),
     db.from("quotations").select("id, ref, title, status, total, valid_until").in("status", ["sent", "accepted"]).order("created_at", { ascending: false }).limit(6),
     db.from("enquiries").select("id, ref, kind, occasion, status, created_at").order("created_at", { ascending: false }).limit(6),
     db.from("event_enquiries").select("id, ref, kind, event_name, status, created_at").order("created_at", { ascending: false }).limit(4),
     db.from("ai_gifting_recommendations").select("id", { count: "exact", head: true }).eq("is_saved", true),
+    db.from("yearly_plans").select("id, ref, plan_year, status, yearly_plan_festivals(id, name, festival_date, gift, status)").neq("status", "cancelled").order("created_at", { ascending: false }).limit(3),
   ]);
   const commitments = orders.data?.length
     ? (await db.from("current_delivery_commitments").select("order_id, committed_date, estimated_date, status, is_guaranteed").in("order_id", orders.data.map((o) => o.id))).data ?? []
@@ -70,6 +71,19 @@ export default async function AccountHome({ searchParams }: { searchParams: SP }
           </table></div>
         ) : <div className="empty-state">No orders yet.</div>}
       </section>
+
+      {(plans.data ?? []).map((p) => (
+        <section key={p.id}>
+          <div className="row row--between"><h2 style={{ fontSize: "1.5rem" }}>Yearly plan {p.plan_year}</h2><span className="small muted">{p.ref}</span></div>
+          <div className="table-wrap"><table className="table">
+            <thead><tr><th>Festival</th><th>Date</th><th>Gift</th><th>Status</th></tr></thead>
+            <tbody>{[...p.yearly_plan_festivals].sort((a, b) => a.festival_date.localeCompare(b.festival_date)).map((f) => (
+              <tr key={f.id}><td>{f.name}</td><td>{formatDate(f.festival_date)}</td><td>{f.gift ?? <span className="muted">Being planned</span>}</td><td><StatusBadge status={f.status} /></td></tr>
+            ))}</tbody>
+          </table></div>
+          <p className="small muted mt-1 mb-0">To change your plan, <Link href="/contact">contact us</Link>.</p>
+        </section>
+      ))}
 
       <div className="grid grid--2">
         <section className="card">

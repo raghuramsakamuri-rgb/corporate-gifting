@@ -1,3 +1,4 @@
+import { addDays, todayIST } from "@/lib/festivals";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { formatDate, formatINR } from "@/lib/format";
@@ -15,7 +16,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: S
   const sp = await searchParams;
   const db = await createClient();
   const since = isoDaysAgo(180);
-  const [newEnq, newEvt, openOrders, delayed, pendingAI, openIssues, pipeline, quotes, delivery, recent, aiRequests] = await Promise.all([
+  const [newEnq, newEvt, openOrders, delayed, pendingAI, openIssues, pipeline, quotes, delivery, recent, aiRequests, newPlans, dueFestivals] = await Promise.all([
     db.from("enquiries").select("id", { count: "exact", head: true }).eq("status", "new"),
     db.from("event_enquiries").select("id", { count: "exact", head: true }).eq("status", "new"),
     db.from("orders").select("id", { count: "exact", head: true }).not("status", "in", "(delivered,cancelled)"),
@@ -27,6 +28,9 @@ export default async function AdminDashboard({ searchParams }: { searchParams: S
     db.from("analytics_delivery").select("on_time, committed_date, is_guaranteed"),
     db.from("enquiries").select("id, ref, company_name, occasion, recipient_count, status, created_at").order("created_at", { ascending: false }).limit(8),
     db.from("ai_access").select("user_id", { count: "exact", head: true }).eq("status", "pending"),
+    db.from("yearly_plans").select("id", { count: "exact", head: true }).eq("status", "new"),
+    db.from("yearly_plan_festivals").select("id, yearly_plans!inner(status)", { count: "exact", head: true }).in("status", ["pending", "confirmed"])
+      .gte("festival_date", todayIST()).lte("order_by", addDays(todayIST(), 30)).not("yearly_plans.status", "in", "(cancelled,completed,on_hold)"),
   ]);
   const delivered = (delivery.data ?? []).filter((d) => d.on_time !== null);
   const onTime = delivered.length ? Math.round((100 * delivered.filter((d) => d.on_time).length) / delivered.length) : null;
@@ -44,6 +48,8 @@ export default async function AdminDashboard({ searchParams }: { searchParams: S
       <div className="kpis">
         <Link href="/admin/enquiries" className="kpi card-link"><strong>{newEnq.count ?? 0}</strong><span>New corporate enquiries</span></Link>
         <Link href="/admin/enquiries?type=events" className="kpi card-link"><strong>{newEvt.count ?? 0}</strong><span>New event & wedding enquiries</span></Link>
+        <Link href="/admin/yearly-plans" className="kpi card-link"><strong>{newPlans.count ?? 0}</strong><span>New yearly plans</span></Link>
+        <Link href="/admin/yearly-plans" className={`kpi card-link ${dueFestivals.count ? "kpi--alert" : ""}`}><strong>{dueFestivals.count ?? 0}</strong><span>Yearly plan festivals to order in the next 30 days</span></Link>
         <Link href="/admin/orders" className="kpi card-link"><strong>{openOrders.count ?? 0}</strong><span>Orders in progress</span></Link>
         <Link href="/admin/orders?filter=delayed" className={`kpi card-link ${delayed.data?.length ? "kpi--alert" : ""}`}><strong>{delayed.data?.length ?? 0}</strong><span>Delayed orders</span></Link>
         <Link href="/admin/ai-concepts" className="kpi card-link"><strong>{pendingAI.count ?? 0}</strong><span>AI concepts awaiting review</span></Link>

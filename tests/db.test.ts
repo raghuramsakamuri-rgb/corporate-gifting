@@ -359,6 +359,26 @@ async function main() {
     await rejects(as(ids.alice, `select * from sign_in_link_log`), /permission denied/);
     await rejects(as(null, `insert into sign_in_link_log (email) values ('x@y.z')`), /permission denied/);
   });
+  const plan = (await db.query<{ id: string; ref: string }>(`insert into yearly_plans (user_id, plan_year, company_name, contact_name, staff_notes) values ($1, 2027, 'Acme', 'A', 'secret') returning id, ref`, [ids.alice])).rows[0];
+  await db.query(`insert into yearly_plan_festivals (plan_id, name, festival_date) values ($1, 'Diwali', '2027-10-29')`, [plan.id]);
+  await test("yearly plans get a reference and customers see only their own", async () => {
+    assert.match(plan.ref, /^YRP-/);
+    assert.equal((await as(ids.alice, `select id from yearly_plans`)).length, 1);
+    assert.equal((await as(ids.alice, `select id from yearly_plan_festivals`)).length, 1);
+    assert.equal((await as(ids.bob, `select id from yearly_plans`)).length, 0);
+    assert.equal((await as(ids.bob, `select id from yearly_plan_festivals`)).length, 0);
+    await rejects(as(null, `select id from yearly_plans`), /permission denied/);
+  });
+  await test("customers cannot read team notes on a yearly plan or change it", async () => {
+    await rejects(as(ids.alice, `select staff_notes from yearly_plans`), /permission denied/);
+    assert.equal((await as(ids.alice, `update yearly_plans set status = 'active' returning id`)).length, 0);
+    assert.equal((await as(ids.alice, `update yearly_plan_festivals set status = 'delivered' returning id`)).length, 0);
+    await rejects(as(ids.alice, `insert into yearly_plan_festivals (plan_id, name, festival_date) values ($1, 'Holi', '2027-03-22')`, [plan.id]), /row-level security/);
+  });
+  await test("staff can manage every yearly plan", async () => {
+    assert.equal((await as(ids.staff, `update yearly_plans set status = 'active' returning id`)).length, 1);
+    assert.equal((await as(ids.staff, `update yearly_plan_festivals set gift = 'Sweets box' returning id`)).length, 1);
+  });
   void other;
 
   console.log(`\n${passed} passed${process.exitCode ? ", some FAILED" : ""}`);

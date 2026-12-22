@@ -25,6 +25,7 @@ export default async function OccasionsPage() {
           <nav className="chips" aria-label="Jump to an occasion">
             {list.map((o) => <a key={o.slug} className="chip" href={`#${o.slug}`}>{o.name}</a>)}
           </nav>
+          <p className="mt-2 mb-0">Want us to handle them all? <Link href="/yearly-plan">Set up a yearly festival plan →</Link></p>
         </div>
       </section>
       {list.map((o, i) => {

@@ -128,12 +128,12 @@ export async function notifyOrderCustomers(orderId: string, subject: string, bod
  * and send the customer an acknowledgement with their reference. Failures
  * never block the enquiry itself.
  */
-export async function notifyNewEnquiry(e: { ref: string; kind: string; name: string; email: string; summary: string[] }) {
+export async function notifyNewEnquiry(e: { ref: string; kind: string; name: string; email: string; summary: string[]; link?: string }) {
   try {
     const db = createServiceClient();
     const { data: team } = await db.from("profiles").select("email").in("role", ["staff", "admin"]);
     const details = e.summary.filter(Boolean).join("\n");
-    const adminLink = `${env.siteUrl}/admin/enquiries`;
+    const adminLink = `${env.siteUrl}${e.link ?? "/admin/enquiries"}`;
     for (const t of team ?? []) {
       if (!t.email) continue;
       await queueNotification({
