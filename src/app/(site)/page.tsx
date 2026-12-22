@@ -3,6 +3,8 @@ import Link from "next/link";
 import { getCatalogue, getCollections, getMakers } from "@/lib/catalogue";
 import { ProductGrid } from "@/components/product-card";
 import { Arrow } from "@/components/brand";
+import { GiftAnim } from "@/components/gift-anim";
+import { RiseText } from "@/components/rise-text";
 import { Testimonials } from "@/components/testimonials";
 import { upcomingOccasions, orderByDate } from "@/lib/occasions";
 import { formatDate } from "@/lib/format";
@@ -26,7 +28,7 @@ export default async function Home() {
           <div>
             <p className="eyebrow">Corporate · Events · Weddings</p>
             <h1>
-              Offer a <em>story</em>, not just a catalogue.
+              <RiseText>Offer a <em>story</em>, not just a catalogue.</RiseText>
             </h1>
             <p className="lead">
               ARV Gifting & Co designs meaningful gifts with India&apos;s makers — artisan-made, regionally inspired, creatively personal — and shows you every
@@ -48,12 +50,15 @@ export default async function Home() {
       {/* 1. Gifting with a story */}
       <section className="section">
         <div className="container">
-          <div className="section-head">
+          <div className="section-head section-head--gift">
+            <GiftAnim />
+            <div>
             <p className="eyebrow">Gifting with a story</p>
             <h2>Every Gift Has a Story. Let Yours Be Meaningful.</h2>
             <p className="lead">Artisan-made and regionally inspired pieces, each with the maker, craft and place behind it — printed on a story card that travels in the box.</p>
+            </div>
           </div>
-          <ProductGrid products={storyProducts} empty={<>Our first artisan collections are being curated. <Link href="/stories-from-india">Explore Stories from India</Link>.</>} />
+          <ProductGrid swipe products={storyProducts} empty={<>Our first artisan collections are being curated. <Link href="/stories-from-india">Explore Stories from India</Link>.</>} />
           <p className="mt-2"><Link href="/catalogue?handmade=1" className="link-arrow">See all handmade gifts <Arrow /></Link></p>
         </div>
       </section>
@@ -68,7 +73,7 @@ export default async function Home() {
             </div>
             <Link href="/stories-from-india" className="link-arrow">All regions <Arrow /></Link>
           </div>
-          <div className="grid grid--4">
+          <div className="grid grid--4 swipe">
             {regions.slice(0, 8).map((r) => (
               <Link key={r.id} href={`/stories-from-india/${r.slug}`} className="region-card">
                 {r.hero_image_url && <img src={r.hero_image_url} alt="" />}
@@ -90,7 +95,7 @@ export default async function Home() {
             <h2>Not Just Gifts. Experiences Worth Remembering.</h2>
             <p className="lead">Puzzles, games, art and DIY kits that people open, play, make and share — for onboarding, team days, retreats and celebrations.</p>
           </div>
-          <ProductGrid products={experiential} empty={<>Experiential gifts are on their way. <Link href="/beyond-the-ordinary">Browse the categories</Link>.</>} />
+          <ProductGrid swipe products={experiential} empty={<>Experiential gifts are on their way. <Link href="/beyond-the-ordinary">Browse the categories</Link>.</>} />
           <p className="mt-2"><Link href="/beyond-the-ordinary" className="link-arrow">Explore experiential gifting <Arrow /></Link></p>
         </div>
       </section>
@@ -162,11 +167,11 @@ export default async function Home() {
             <p className="philosophy">Your gifting, delivered when it matters.</p>
           </div>
           <div className="card" style={{ background: "var(--maroon-900)" }}>
-            <div className="mini-journey">
+            <ol className="route">
               {["Confirmed", "Sourcing", "Quality check", "Personalisation", "Packaging", "Dispatched", "Delivered"].map((s, i) => (
-                <div key={s} className={i < 4 ? "is-done" : ""}>{s}</div>
+                <li key={s} className={i < 4 ? "is-done" : ""} style={{ "--i": i } as React.CSSProperties}>{s}</li>
               ))}
-            </div>
+            </ol>
             <p className="small mt-1 mb-0" style={{ color: "var(--gold-100)" }}>An illustration of the order journey customers see in their dashboard.</p>
           </div>
         </div>
@@ -179,7 +184,7 @@ export default async function Home() {
             <p className="eyebrow">Made for every occasion</p>
             <h2>Corporate gifting, events and weddings</h2>
           </div>
-          <div className="occasion-tiles">
+          <div className="occasion-tiles swipe">
             <Link href="/enquire" className="occasion-tile">
               <img src={img("1512909006721-3d6018887383", 700)} alt="" />
               <h3>Corporate gifting</h3>

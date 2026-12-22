@@ -62,6 +62,7 @@ export default async function ProductPage({ params }: { params: P }) {
                 <span className={`badge ${p.stock_status === "in_stock" ? "badge--success" : "badge--muted"}`}>{humanise(p.stock_status)}</span>
               </div>
               <AddToBox
+                price={formatINR(p.price_inr)}
                 product={{
                   productId: p.id, slug: p.slug, name: p.name, priceInr: p.price_inr === null ? null : Number(p.price_inr), imageUrl: images[0]?.url ?? null,
                   storyCardAvailable: Boolean(card), storyCardPriceInr: card?.addon_price_inr ?? null,
@@ -147,7 +148,7 @@ export default async function ProductPage({ params }: { params: P }) {
               <h2 className="mb-0">More from {region.name}</h2>
               <Link href={`/stories-from-india/${region.slug}`} className="link-arrow">The {region.name} collection</Link>
             </div>
-            <ProductGrid products={related} />
+            <ProductGrid swipe products={related} />
           </div>
         </section>
       )}

@@ -29,10 +29,10 @@ export function ProductCard({ p }: { p: CatalogueProduct }) {
   );
 }
 
-export function ProductGrid({ products, empty }: { products: CatalogueProduct[]; empty?: React.ReactNode }) {
+export function ProductGrid({ products, empty, swipe }: { products: CatalogueProduct[]; empty?: React.ReactNode; /** On phones, a sideways row instead of a long column. */ swipe?: boolean }) {
   if (!products.length) return <div className="empty-state">{empty ?? "No products here yet."}</div>;
   return (
-    <div className="product-grid">
+    <div className={`product-grid ${swipe ? "swipe" : ""}`}>
       {products.map((p) => (
         <ProductCard key={p.id} p={p} />
       ))}

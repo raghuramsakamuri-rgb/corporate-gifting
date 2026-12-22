@@ -1,4 +1,5 @@
 "use client";
+import { SentNotice } from "./sent-notice";
 
 export function Field({ label, name, type = "text", required, error, hint, full, children, ...rest }: {
   label: string; name: string; type?: string; required?: boolean; error?: string; hint?: string; full?: boolean; children?: React.ReactNode;
@@ -19,9 +20,9 @@ export function Field({ label, name, type = "text", required, error, hint, full,
 export function FormStatus({ state }: { state: { ok?: boolean; ref?: string; error?: string } }) {
   if (state.ok)
     return (
-      <div className="notice notice--success" role="status">
+      <SentNotice>
         Thank you — your enquiry has been received{state.ref ? <> (reference <strong>{state.ref}</strong>)</> : null}. Our team will be in touch shortly.
-      </div>
+      </SentNotice>
     );
   if (state.error) return <div className="notice notice--error" role="alert">{state.error}</div>;
   return null;

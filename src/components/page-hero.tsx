@@ -1,14 +1,17 @@
 import Link from "next/link";
+import { RiseText } from "./rise-text";
 
-export function PageHero({ eyebrow, title, lead, crumbs, children }: {
+export function PageHero({ eyebrow, title, lead, crumbs, compact, children }: {
   eyebrow?: string;
   title: React.ReactNode;
   lead?: React.ReactNode;
   crumbs?: { href: string; label: string }[];
+  /** Shorter on phones, so the content below is reached sooner. */
+  compact?: boolean;
   children?: React.ReactNode;
 }) {
   return (
-    <section className="page-hero">
+    <section className={`page-hero ${compact ? "page-hero--compact" : ""}`}>
       <div className="container">
         {crumbs && (
           <ol className="breadcrumb">
@@ -19,7 +22,7 @@ export function PageHero({ eyebrow, title, lead, crumbs, children }: {
           </ol>
         )}
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
-        <h1>{title}</h1>
+        <h1><RiseText>{title}</RiseText></h1>
         {lead && <p className="lead">{lead}</p>}
         {children}
       </div>

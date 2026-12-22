@@ -1,6 +1,8 @@
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { WhatsAppButton } from "@/components/whatsapp-button";
+import { WhatsAppButton, WhatsAppTab } from "@/components/whatsapp-button";
+import { BottomBar } from "@/components/bottom-bar";
+import { ScrollMotion } from "@/components/motion";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -9,6 +11,8 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <main id="main">{children}</main>
       <Footer />
       <WhatsAppButton />
+      <BottomBar whatsapp={<WhatsAppTab />} />
+      <ScrollMotion />
     </>
   );
 }

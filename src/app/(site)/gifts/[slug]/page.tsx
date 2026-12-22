@@ -82,7 +82,7 @@ export default async function GiftsLandingPage({ params }: { params: P }) {
         <section className="section section--tight section--paper">
           <div className="container stack" style={{ "--gap": "1.5rem" } as React.CSSProperties}>
             <h2 className="mb-0">Popular choices</h2>
-            <ProductGrid products={picks} />
+            <ProductGrid swipe products={picks} />
             <p className="mb-0"><Link href="/catalogue" className="link-arrow">See the full catalogue</Link> · <a href="/catalogue.pdf" className="link-arrow">Download the PDF catalogue</a></p>
           </div>
         </section>

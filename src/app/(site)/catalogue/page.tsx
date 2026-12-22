@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getCatalogue, getCategories, getCollections } from "@/lib/catalogue";
 import { ProductGrid } from "@/components/product-card";
+import { FilterSheet } from "@/components/filter-sheet";
 import { PageHero } from "@/components/page-hero";
 import { OCCASIONS } from "@/lib/site";
 
@@ -29,7 +30,7 @@ export default async function CataloguePage({ searchParams }: { searchParams: SP
 
   return (
     <>
-      <PageHero eyebrow="The collection" title={<>A curated collection of <em>meaningful</em> things</>} lead="Every piece is chosen for its story, its maker or the experience it creates. Filter by region, craft, occasion or budget.">
+      <PageHero compact eyebrow="The collection" title={<>A curated collection of <em>meaningful</em> things</>} lead="Every piece is chosen for its story, its maker or the experience it creates. Filter by region, craft, occasion or budget.">
         <div className="btn-row mt-1">
           <a href="/catalogue.pdf" className="btn btn--gold btn--sm" download>Download catalogue (PDF)</a>
           <a href="/occasions" className="btn btn--ghost-light btn--sm">Upcoming occasions</a>
@@ -37,6 +38,7 @@ export default async function CataloguePage({ searchParams }: { searchParams: SP
       </PageHero>
       <section className="section section--tight">
         <div className="container catalogue-layout">
+          <FilterSheet active={active}>
           <form className="filters" method="get">
             <fieldset>
               <legend>Search</legend>
@@ -85,6 +87,7 @@ export default async function CataloguePage({ searchParams }: { searchParams: SP
             <button className="btn btn--sm btn--block">Apply filters</button>
             {active > 0 && <Link href="/catalogue" className="small center">Clear all</Link>}
           </form>
+          </FilterSheet>
           <div>
             <p className="results-meta">{products.length} {products.length === 1 ? "piece" : "pieces"}</p>
             <ProductGrid products={products} empty={active ? "Nothing matches those filters yet — try widening them." : "The catalogue is being curated. Please check back soon, or send us an enquiry."} />

@@ -49,7 +49,7 @@ export default async function OccasionsPage() {
                 </div>
               </div>
               <ul className="occasion-ideas">{o.ideas.map((idea) => <li key={idea}>{idea}</li>)}</ul>
-              {picks.length > 0 && <ProductGrid products={picks} />}
+              {picks.length > 0 && <ProductGrid swipe products={picks} />}
             </div>
           </section>
         );
