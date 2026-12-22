@@ -3,7 +3,7 @@ import { env } from "@/lib/env";
 
 export default function robots(): MetadataRoute.Robots {
   return {
-    rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/account", "/auth", "/login", "/join"] },
+    rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/api", "/account", "/auth", "/login", "/join"] },
     sitemap: `${env.siteUrl}/sitemap.xml`,
   };
 }

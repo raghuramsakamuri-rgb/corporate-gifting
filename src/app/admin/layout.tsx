@@ -12,6 +12,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
       <div className="shell">
         <ShellNav label="Admin">
           <Link href="/admin">Dashboard</Link>
+          <Link href="/admin/heatmaps">Heat maps</Link>
           <h4>Sales</h4>
           <Link href="/admin/enquiries">Corporate enquiries</Link>
           <Link href="/admin/enquiries?type=events">Events & weddings</Link>

@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   // session or live stock/order data. Cache Components stays off until pages
   // are split into cached shells + Suspense boundaries (see README).
   cacheComponents: false,
+  // Development only: a second address for testing signed out beside a signed-in localhost.
+  allowedDevOrigins: ["127.0.0.1"],
   experimental: {
     // Photos and documents upload straight from the browser to Supabase
     // Storage; only recipient spreadsheets (max 4 MB) pass through actions.

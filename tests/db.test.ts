@@ -388,6 +388,31 @@ async function main() {
   await test("staff cannot make themselves an owner", async () => {
     await rejects(as(ids.staff, `update profiles set role = 'admin' where id = $1`, [ids.staff]), /permission denied/);
   });
+  await test("page activity adds up as anonymous totals", async () => {
+    const clicks = JSON.stringify([{ t: "#main", x: 1, y: 2 }, { t: "#main", x: 1, y: 2 }]);
+    await db.query(`select record_page_activity('/', 'phone', true, array[1,2,3], $1::jsonb)`, [clicks]);
+    await db.query(`select record_page_activity('/', 'phone', false, array[4], $1::jsonb)`, [clicks]);
+    const t = (await db.query<{ r: { views: number; clicks: number; reached: number[] }[] }>(`select heat_page_totals(7) as r`)).rows[0].r;
+    assert.deepEqual([t[0].views, t[0].clicks, t[0].reached], [1, 4, [1, 1, 1, 1, 0, 0, 0, 0, 0, 0]]);
+    const p = (await db.query<{ r: { n: number }[] }>(`select heat_click_points('/', 'phone', 7) as r`)).rows[0].r;
+    assert.deepEqual(p.map((x) => x.n), [4]);
+    const v = (await db.query<{ r: { n: number }[] }>(`select heat_times('visits', 7) as r`)).rows[0].r;
+    assert.equal(v.reduce((a, x) => a + x.n, 0), 1);
+  });
+  await test("busy times and places read enquiries and orders", async () => {
+    const q = async (sql: string) => (await db.query<{ r: { n: number }[] & string[] }>(`select ${sql} as r`)).rows[0].r;
+    const want = (await db.query<{ n: number }>(`select ((select count(*) from enquiries) + (select count(*) from event_enquiries) + (select count(*) from yearly_plans))::int as n`)).rows[0].n;
+    assert.equal((await q(`heat_times('enquiries', 7)`)).reduce((a, x) => a + (x as { n: number }).n, 0), want);
+    assert.equal((await q(`heat_places('enquiries', 7)`)).length, want);
+    assert.ok(Array.isArray(await q(`heat_places('orders', 7)`)));
+  });
+  await test("visitors and customers cannot read or write heat map data", async () => {
+    for (const who of [null, ids.alice, ids.staff]) {
+      await rejects(as(who, `select * from heat_clicks`), /permission denied/);
+      await rejects(as(who, `select heat_page_totals(7)`), /permission denied/);
+      await rejects(as(who, `select record_page_activity('/', 'phone', true, array[1], '[]')`), /permission denied/);
+    }
+  });
   void other;
 
   console.log(`\n${passed} passed${process.exitCode ? ", some FAILED" : ""}`);

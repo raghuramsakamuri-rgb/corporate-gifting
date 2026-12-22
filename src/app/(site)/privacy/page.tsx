@@ -63,7 +63,9 @@ export default function PrivacyPage() {
           <p>
             We use only the cookies needed to keep you signed in and to protect the site. Your gift box is saved in your own browser&apos;s local storage until you
             send it to us. We do not use advertising or tracking cookies. To understand which pages are useful, we use Vercel Web Analytics, which counts
-            page views without cookies and without identifying you.
+            page views without cookies and without identifying you. We also count which parts of a page are clicked and how far down it is scrolled. These are kept
+            only as daily totals, with no name, IP address or anything you type, and are deleted after 90 days. We don&apos;t count them if your browser sends a
+            &ldquo;Do Not Track&rdquo; or Global Privacy Control signal.
           </p>
 
           <h2>6. How long we keep it</h2>
