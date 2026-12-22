@@ -33,7 +33,7 @@ export default async function CataloguePage({ searchParams }: { searchParams: SP
 
   return (
     <>
-      <PageHero compact eyebrow="The collection" title={<>A curated collection of <em>meaningful</em> things</>} lead="Every piece is chosen for its story, its maker or the experience it creates. Filter by region, craft, occasion or budget.">
+      <PageHero compact eyebrow="The collection" title={<>A curated collection of <em>meaningful</em> things</>} lead="Hampers and gift boxes for festivals, teams, clients and celebrations. Filter by category, region, occasion or budget.">
         <div className="btn-row mt-1">
           <a href="/catalogue.pdf" className="btn btn--gold btn--sm" download>Download catalogue (PDF)</a>
           <a href="/occasions" className="btn btn--ghost-light btn--sm">Upcoming occasions</a>

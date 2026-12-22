@@ -57,7 +57,7 @@ export default async function RegionPage({ params }: { params: P }) {
       <section className="section section--tight">
         <div className="container">
           <h2>From the collection</h2>
-          <ProductGrid products={products} empty={<>We&apos;re curating pieces and onboarding makers for this collection. You can still <Link href={`/enquire?kind=region_themed&region=${c.slug}`}>request a {c.name}-themed box</Link>.</>} />
+          <ProductGrid products={products} empty={<>We&apos;re curating pieces for this collection. You can still <Link href={`/enquire?kind=region_themed&region=${c.slug}`}>request a {c.name}-themed box</Link>.</>} />
         </div>
       </section>
 

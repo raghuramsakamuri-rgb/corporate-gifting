@@ -43,7 +43,7 @@ export default function AboutPage() {
               their privacy, we keep our corporate customers&apos; names confidential.
             </p>
             <p>
-              Today, ARV Gifting &amp; Co brings that experience together with India&apos;s makers — gifts with a story behind them, delivered when it matters.
+              Today, ARV Gifting &amp; Co brings that experience to every order — curated hampers and gift boxes, personalised for the people receiving them and delivered when it matters.
             </p>
           </div>
           <div className="about-stats">

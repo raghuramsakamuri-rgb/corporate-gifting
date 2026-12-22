@@ -13,7 +13,7 @@ export default async function StoriesFromIndia() {
   const regions = await getCollections("regional");
   return (
     <>
-      <PageHero eyebrow="Stories from India" title={<>Gifts that carry a <em>place</em> with them</>} lead="Region-themed collections inspired by India's crafts and traditions — each with its cultural background, makers, suggested combinations and packaging inspired by the region." />
+      <PageHero eyebrow="Stories from India" title={<>Gifts that carry a <em>place</em> with them</>} lead="Region-themed collections inspired by India's crafts and traditions — each with its cultural background, suggested combinations and packaging inspired by the region." />
       <section className="section">
         <div className="container">
           <div className="grid grid--2">

@@ -44,7 +44,7 @@ const shared = {
 };
 
 const faq = {
-  minimum: { q: "Is there a minimum order?", a: "Most of our gifts have no fixed minimum. Where a handmade or custom piece has one, it is shown on the product page and in your quotation." },
+  minimum: { q: "Is there a minimum order?", a: "Most of our gifts have no fixed minimum. Where a custom piece has one, it is shown on the product page and in your quotation." },
   price: { q: "How much do corporate gift hampers cost?", a: "Every order is quoted individually based on quantity, contents, packaging and branding. Share your budget per gift and we design within it." },
   multi: { q: "Can you deliver to employees in different cities?", a: "Yes. Upload your recipient list as a spreadsheet and we personalise and ship each box to its recipient anywhere in India, with tracking for every parcel." },
   damage: { q: "What if something arrives damaged?", a: "Tell us within 48 hours of delivery with a photo of the item and packaging, and we arrange a replacement or a fair resolution." },
@@ -80,7 +80,7 @@ export const seoPages: SeoPage[] = [
     eyebrow: "Corporate gifting · Bengaluru",
     h1: "A corporate gifting company in Bengaluru",
     intro: [
-      "ARV Gifting & Co designs corporate gifts that people keep and remember: curated hampers, artisan-made pieces from across India, and boxes built around your brand. We work with HR, admin and leadership teams on employee gifting, client appreciation, events and festive campaigns.",
+      "ARV Gifting & Co designs corporate gifts that people keep and remember: curated hampers, dry fruit and festive gift boxes, and boxes built around your brand. We work with HR, admin and leadership teams on employee gifting, client appreciation, events and festive campaigns.",
       "Tell us the occasion, the number of gifts and your budget per gift. We come back with options, a clear quotation and a realistic delivery plan, then handle sourcing, quality checks, personalisation, packing and dispatch.",
     ],
     why: [shared.personalise, shared.quality, shared.bulk, shared.delivery],
@@ -88,7 +88,7 @@ export const seoPages: SeoPage[] = [
     productSlugs: ["signature-corporate", "employee-appreciation", "personalised-brand-box", "bespoke-hamper"],
     enquiryOccasion: "Corporate events",
     faqs: [
-      { q: "What kinds of corporate gifts do you offer?", a: "Curated hampers, gourmet and dry fruit boxes, home and décor gifts, artisan-made pieces and fully bespoke boxes. You can browse the catalogue, build your own box online, or send us a brief." },
+      { q: "What kinds of corporate gifts do you offer?", a: "Curated hampers, gourmet and dry fruit boxes, home and décor gifts, and fully bespoke boxes. You can browse the catalogue, build your own box online, or send us a brief." },
       faq.minimum,
       faq.price,
       faq.damage,
@@ -129,7 +129,7 @@ export const seoPages: SeoPage[] = [
     eyebrow: "Client gifting",
     h1: "Client appreciation gifts that get remembered",
     intro: [
-      "A client gift is a quiet piece of marketing: it should feel generous, reflect your brand and arrive exactly when it should. We design premium hampers and artisan-made gifts for client thank-yous, deal closures, partner programmes and festive greetings.",
+      "A client gift is a quiet piece of marketing: it should feel generous, reflect your brand and arrive exactly when it should. We design premium hampers and personalised gift boxes for client thank-yous, deal closures, partner programmes and festive greetings.",
       "Every box can carry your logo and a personal note from the account owner, and we deliver directly to each client's office or home.",
     ],
     why: [
@@ -197,7 +197,7 @@ export const seoPages: SeoPage[] = [
     eyebrow: "Weddings",
     h1: "Wedding return gifts and guest hampers",
     intro: [
-      "A return gift is the last thing your guests take home, so it should feel like part of the celebration. We put together wedding favours and guest hampers with sweets, dry fruits, décor and artisan-made pieces, personalised with names, initials or a message from the couple.",
+      "A return gift is the last thing your guests take home, so it should feel like part of the celebration. We put together wedding favours and guest hampers with sweets, dry fruits and décor, personalised with names, initials or a message from the couple.",
       "Tell us the number of guests, your budget per gift and the date, and we'll suggest options and plan delivery to the venue or to guests' homes.",
     ],
     why: [

@@ -22,7 +22,7 @@ export default function WeddingsPage() {
         <div className="container" style={{ maxWidth: 860, textAlign: "center" }}>
           <p className="eyebrow">Weddings & celebrations</p>
           <h1>Gifts as <em>personal</em> as the celebration</h1>
-          <p className="lead" style={{ margin: "0 auto 2rem" }}>Welcome hampers, guest kits and return gifts made with India&apos;s makers — personalised for every guest and delivered to every venue on time.</p>
+          <p className="lead" style={{ margin: "0 auto 2rem" }}>Welcome hampers, guest kits and return gifts — personalised for every guest and delivered to every venue on time.</p>
         </div>
       </section>
       <section className="section section--tight">

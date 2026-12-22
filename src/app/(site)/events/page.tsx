@@ -8,7 +8,7 @@ export const metadata = {
 
 const types = [
   { value: "conference_welcome_kits", label: "Conference welcome kits", text: "Arrive-and-belong kits for every attendee, packed and labelled by delegate." },
-  { value: "speaker_gifts", label: "Speaker gifts", text: "Considered thank-yous for speakers and panellists — often artisan-made." },
+  { value: "speaker_gifts", label: "Speaker gifts", text: "Considered thank-yous for speakers and panellists, personalised with a name or message." },
   { value: "delegate_kits", label: "Delegate kits", text: "Useful, branded essentials for multi-day events." },
   { value: "event_merchandise", label: "Event merchandise", text: "Merch people actually keep, made in small or large runs." },
   { value: "brand_activation_gifts", label: "Brand activation gifts", text: "Interactive, shareable gifts that bring your brand to life on the floor." },
@@ -31,7 +31,7 @@ export default function EventsPage() {
           <EventEnquiryForm kind="event" giftingTypes={types} />
           <aside className="stack">
             <div className="card"><p className="card__title">How event gifting works</p>
-              <ol className="small mb-0"><li>Share your event details and deadline.</li><li>We propose kits and a quotation.</li><li>We commit to a delivery date only after checking it with our makers and couriers.</li><li>Track sourcing, packing and dispatch to each venue live.</li></ol>
+              <ol className="small mb-0"><li>Share your event details and deadline.</li><li>We propose kits and a quotation.</li><li>We commit to a delivery date only after checking it with our suppliers and couriers.</li><li>Track sourcing, packing and dispatch to each venue live.</li></ol>
             </div>
           </aside>
         </div>
