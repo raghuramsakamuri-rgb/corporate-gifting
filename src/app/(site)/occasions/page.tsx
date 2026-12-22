@@ -4,6 +4,7 @@ import { ProductGrid } from "@/components/product-card";
 import { getCatalogue } from "@/lib/catalogue";
 import { upcomingOccasions, orderByDate } from "@/lib/occasions";
 import { formatDate } from "@/lib/format";
+import { getSeoPage } from "@/lib/seo-pages";
 
 export const metadata = {
   title: "Upcoming gifting occasions",
@@ -30,6 +31,7 @@ export default async function OccasionsPage() {
       </section>
       {list.map((o, i) => {
         const by = orderByDate(o);
+        const guide = o.guide ? getSeoPage(o.guide) : undefined;
         const picks = o.productSlugs.map((s) => products.find((p) => p.slug === s)).filter((p): p is NonNullable<typeof p> => Boolean(p));
         return (
           <section key={o.slug} id={o.slug} className={`section section--tight ${i % 2 ? "section--paper" : ""}`} style={{ scrollMarginTop: "var(--header-h, 80px)" }}>
@@ -39,6 +41,7 @@ export default async function OccasionsPage() {
                   <p className="eyebrow mb-0">{o.when}</p>
                   <h2 className="mb-0">{o.name}</h2>
                   <p className="lead mb-0">{o.blurb}</p>
+                  {guide && <p className="mt-1 mb-0">Gift guide: <Link href={`/gifts/${guide.slug}`}>{guide.h1}</Link></p>}
                 </div>
                 <div className="occasion-orderby">
                   {by ? (

@@ -496,6 +496,14 @@ html:has(dialog:modal) { overflow: hidden; }
 @media (max-width: 900px) { .festival-picker__grid, .plan-steps { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .festival-picker__grid, .plan-steps { grid-template-columns: 1fr; } }
 
+/* Gift guides: advice as ruled rows */
+.guide-section { margin-top: 1.5rem; }
+.guide-section ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.guide-section li { display: flex; gap: 0.35rem 2rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
+.guide-section h3 { flex: 0 0 14rem; font-size: 1.1rem; margin: 0; line-height: 1.5; }
+.guide-section li p { margin: 0; color: var(--ink-soft); max-width: 60ch; }
+@media (max-width: 640px) { .guide-section li { flex-direction: column; } .guide-section h3 { flex-basis: auto; } }
+
 /* Admin: team */
 .team-add { display: grid; grid-template-columns: minmax(0, 1fr) 10rem auto; gap: 0.9rem; align-items: end; }
 .team-list { list-style: none; margin: 0; padding: 0; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }

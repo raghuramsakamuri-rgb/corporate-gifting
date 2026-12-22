@@ -4,7 +4,7 @@ import { seoPages } from "@/lib/seo-pages";
 
 export const metadata = {
   title: "Corporate Gift Guides",
-  description: "Gift guides for Diwali, Sankranti, employees, clients, dry fruit hampers and weddings, from a Bengaluru gifting company delivering across India.",
+  description: "Gift guides for Diwali, Sankranti, Women's Day, welcome kits, employees, clients, dry fruits and weddings, from a Bengaluru gifting company delivering across India.",
   alternates: { canonical: "/gifts" },
 };
 

@@ -16,6 +16,8 @@ export interface Occasion {
   productSlugs: string[];
   /** Pre-selects the occasion on the enquiry form. */
   enquiryOccasion: string;
+  /** Gift guide with more detail, at /gifts/[guide]. */
+  guide?: string;
 }
 
 export const occasions: Occasion[] = [
@@ -29,6 +31,7 @@ export const occasions: Occasion[] = [
     ideas: ["Til-gud, chikki and sweets boxes", "Dry fruit hampers", "Festive packaging with a harvest theme"],
     productSlugs: ["motichoor-laddoo-box", "mithai-treats", "royal-dry-fruit"],
     enquiryOccasion: "Festive gifting",
+    guide: "sankranti-corporate-gifts",
   },
   {
     slug: "republic-day",
@@ -47,10 +50,11 @@ export const occasions: Occasion[] = [
     date: "2027-03-08",
     when: "8 March 2027",
     leadDays: 28,
-    blurb: "Recognise the women on your team with thoughtful, personal gifts — including pieces from women-led enterprises.",
-    ideas: ["Wellness and self-care boxes", "Gift boxes personalised with her name", "Personal message cards for each recipient"],
-    productSlugs: ["employee-appreciation", "bespoke-hamper", "personalised-brand-box"],
+    blurb: "Recognise the women on your team with thoughtful gifts that carry their name and a message that means something.",
+    ideas: ["Rose and pistachio sweets", "Gift boxes personalised with her name", "Personal message cards for each recipient"],
+    productSlugs: ["rose-pistachio-roll-box", "tea-time-treats-box", "employee-appreciation"],
     enquiryOccasion: "Team celebrations",
+    guide: "womens-day-corporate-gifts",
   },
   {
     slug: "year-end",
@@ -62,6 +66,7 @@ export const occasions: Occasion[] = [
     ideas: ["Premium client hampers", "Leadership and partner gifts", "Team milestone boxes"],
     productSlugs: ["signature-corporate", "royal-barfi-box", "royal-dry-fruit"],
     enquiryOccasion: "Client appreciation",
+    guide: "client-gifts-bengaluru",
   },
   {
     slug: "onboarding-season",
@@ -73,6 +78,7 @@ export const occasions: Occasion[] = [
     ideas: ["Welcome kits in brand colours", "Named desk accessories", "Ship-to-home kits for remote joiners"],
     productSlugs: ["new-joiner-welcome-box", "personalised-brand-box", "employee-appreciation"],
     enquiryOccasion: "Employee onboarding",
+    guide: "new-joiner-welcome-kits",
   },
   {
     slug: "diwali",
@@ -84,6 +90,7 @@ export const occasions: Occasion[] = [
     ideas: ["Diya and décor boxes", "Dry fruit and mithai hampers", "Branded festive hampers for every employee"],
     productSlugs: ["festive-diwali", "festival-of-lights", "royal-dry-fruit"],
     enquiryOccasion: "Diwali",
+    guide: "diwali-corporate-gifts-bengaluru",
   },
 ];
 

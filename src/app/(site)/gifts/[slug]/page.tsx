@@ -75,6 +75,15 @@ export default async function GiftsLandingPage({ params }: { params: P }) {
             <h2>Ideas we put together</h2>
             <ul className="occasion-ideas">{page.ideas.map((i) => <li key={i}>{i}</li>)}</ul>
           </div>
+          {page.sections?.map((s) => (
+            <div key={s.title} className="guide-section">
+              <h2>{s.title}</h2>
+              {s.intro && <p className="lead">{s.intro}</p>}
+              <ul>
+                {s.points.map((p) => <li key={p.text}>{p.title && <h3>{p.title}</h3>}<p>{p.text}</p></li>)}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
 
