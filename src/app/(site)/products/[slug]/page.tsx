@@ -67,10 +67,10 @@ export default async function ProductPage({ params }: { params: P }) {
           </ol>
           <div className="pdp">
             <div className="pdp__gallery">
-              {images[0] ? <img src={photo(images[0].url, 1200, "product")} alt={images[0].alt || p.name} /> : <div className="frame" style={{ aspectRatio: "4/3", background: "var(--paper)", backgroundImage: "var(--pattern)" }} />}
+              {images[0] ? <img src={photo(images[0].url, 1200, "square")} alt={images[0].alt || p.name} /> : <div className="frame" style={{ aspectRatio: "1", background: "var(--paper)", backgroundImage: "var(--pattern)" }} />}
               {images.length > 1 && (
                 <div className="pdp__thumbs">
-                  {images.slice(1, 5).map((i) => <img key={i.url} src={photo(i.url, 700, "product")} alt={i.alt || p.name} loading="lazy" />)}
+                  {images.slice(1, 5).map((i) => <img key={i.url} src={photo(i.url, 700, "square")} alt={i.alt || p.name} loading="lazy" />)}
                 </div>
               )}
             </div>

@@ -6,6 +6,8 @@ export type PhotoWidth = (typeof PHOTO_WIDTHS)[number];
 /** Crop (width / height), where the middle of the mark sits (0 top, 1 bottom) and its share of the width. */
 export const PHOTO_STYLES = {
   product: { ratio: 4 / 3, y: 0.9, size: 0.46 },
+  /** Catalogue cards and product pages: every product photo is square. */
+  square: { ratio: 1, y: 0.93, size: 0.42 },
   /** Titles cover the lower half, so the mark goes at the top. */
   tile: { ratio: 4 / 3, y: 0.16, size: 0.42 },
   /** The arch photo on the home page: this band is clear of the two photos laid over it. */
