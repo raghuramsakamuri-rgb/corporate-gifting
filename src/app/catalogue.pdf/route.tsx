@@ -2,7 +2,7 @@
 import { Document, Page, View, Text, Image, Link, StyleSheet, Font, renderToBuffer } from "@react-pdf/renderer";
 import { getCatalogue } from "@/lib/catalogue";
 import { photo } from "@/lib/photo";
-import { parsePhotoPath, watermarked } from "@/lib/watermark";
+import { parsePhotoPath, renderPhoto } from "@/lib/photo-file";
 import { site } from "@/lib/site";
 import { env } from "@/lib/env";
 import type { CatalogueProduct } from "@/lib/types";
@@ -46,11 +46,11 @@ const s = StyleSheet.create({
 
 const price = (p: CatalogueProduct) =>
   p.price_inr === null ? "Price on request" : `Rs. ${Number(p.price_inr).toLocaleString("en-IN")} + GST`;
-/** Watermarked photo bytes for each product, keyed by id. A photo that can't be loaded is left out. */
+/** Photo bytes for each product, keyed by id. A photo that can't be loaded is left out. */
 async function loadPhotos(products: CatalogueProduct[]) {
   const found = await Promise.all(products.map(async (p) => {
     const spec = p.image_url ? parsePhotoPath(photo(p.image_url, 700, "product", "jpg").split("/").slice(2)) : null;
-    return [p.id, spec ? await watermarked(spec).catch(() => null) : null] as const;
+    return [p.id, spec ? await renderPhoto(spec).catch(() => null) : null] as const;
   }));
   return new Map(found);
 }
