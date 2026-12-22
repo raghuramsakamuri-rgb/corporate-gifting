@@ -379,6 +379,15 @@ async function main() {
     assert.equal((await as(ids.staff, `update yearly_plans set status = 'active' returning id`)).length, 1);
     assert.equal((await as(ids.staff, `update yearly_plan_festivals set gift = 'Sweets box' returning id`)).length, 1);
   });
+  await test("only the server can see or create team invitations", async () => {
+    for (const who of [null, ids.alice, ids.staff, ids.admin]) {
+      await rejects(as(who, `select * from team_invites`), /permission denied/);
+      await rejects(as(who, `insert into team_invites (email, role, token_hash, expires_at) values ('x@y.z', 'admin', 'h', now())`), /permission denied/);
+    }
+  });
+  await test("staff cannot make themselves an owner", async () => {
+    await rejects(as(ids.staff, `update profiles set role = 'admin' where id = $1`, [ids.staff]), /permission denied/);
+  });
   void other;
 
   console.log(`\n${passed} passed${process.exitCode ? ", some FAILED" : ""}`);

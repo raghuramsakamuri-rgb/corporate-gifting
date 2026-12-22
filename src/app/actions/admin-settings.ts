@@ -48,19 +48,3 @@ export async function purgeRecipientDataNow() {
   if (error) back(error.message, true);
   back(`Purged ${data ?? 0} expired recipient list(s).`);
 }
-
-/** Change a team member's role. Only admins; the service role is needed because customers can't edit roles. */
-export async function setUserRole(form: FormData) {
-  const { user } = await requireAdmin();
-  const email = String(form.get("email") ?? "").trim().toLowerCase();
-  const role = String(form.get("role"));
-  if (!["customer", "staff", "admin"].includes(role)) back("Unknown role.", true);
-  const svc = createServiceClient();
-  const { data: profile } = await svc.from("profiles").select("id, role").ilike("email", email).maybeSingle();
-  if (!profile) back("No account with that email. They need to sign in once first.", true);
-  if (profile!.id === user.id && role !== "admin") back("You can’t remove your own admin access.", true);
-  const { error } = await svc.from("profiles").update({ role }).eq("id", profile!.id);
-  if (error) back(error.message, true);
-  await svc.from("audit_log").insert({ actor: user.id, action: "role_change", table_name: "profiles", row_id: profile!.id, detail: { from: profile!.role, to: role } });
-  back(`${email} is now ${role}.`);
-}

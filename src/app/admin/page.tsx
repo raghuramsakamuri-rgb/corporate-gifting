@@ -44,7 +44,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: S
   return (
     <div className="stack" style={{ "--gap": "2rem" } as React.CSSProperties}>
       <h1 className="mb-0">Dashboard</h1>
-      {sp.denied && <div className="notice notice--error">That area is for administrators only.</div>}
+      {sp.denied && <div className="notice notice--error">That area is for owners only.</div>}
       <div className="kpis">
         <Link href="/admin/enquiries" className="kpi card-link"><strong>{newEnq.count ?? 0}</strong><span>New corporate enquiries</span></Link>
         <Link href="/admin/enquiries?type=events" className="kpi card-link"><strong>{newEvt.count ?? 0}</strong><span>New event & wedding enquiries</span></Link>

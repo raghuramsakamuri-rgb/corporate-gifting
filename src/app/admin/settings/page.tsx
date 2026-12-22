@@ -5,8 +5,9 @@ import { createClient } from "@/lib/supabase/server";
 import { env, isEmailConfigured, isEmailTestMode, isServiceRoleConfigured, isWhatsAppConfigured } from "@/lib/env";
 import { loadEstimatorSettings } from "@/lib/fulfilment/load";
 import { getProvider } from "@/lib/ai/provider";
-import { purgeRecipientDataNow, saveEstimatorSettings, saveRetention, setUserRole } from "@/app/actions/admin-settings";
-import { formatDateTime, humanise } from "@/lib/format";
+import { purgeRecipientDataNow, saveEstimatorSettings, saveRetention } from "@/app/actions/admin-settings";
+import { roleLabel } from "@/lib/team";
+import { formatDateTime } from "@/lib/format";
 
 type SP = Promise<Record<string, string | undefined>>;
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
@@ -25,10 +26,9 @@ export default async function AdminSettings({ searchParams }: { searchParams: SP
   const { user: me } = await requireAdmin();
   const sp = await searchParams;
   const db = await createClient();
-  const [settings, retention, team, roleChanges] = await Promise.all([
+  const [settings, retention, roleChanges] = await Promise.all([
     loadEstimatorSettings(),
     db.from("app_settings").select("value").eq("key", "recipient_data").maybeSingle(),
-    db.from("profiles").select("id, full_name, email, role").in("role", ["staff", "admin"]).order("role"),
     db.from("audit_log").select("created_at, detail, row_id").eq("action", "role_change").order("created_at", { ascending: false }).limit(10),
   ]);
   const ai = getProvider().status();
@@ -98,17 +98,8 @@ export default async function AdminSettings({ searchParams }: { searchParams: SP
 
       <section className="stack">
         <h2 className="mb-0">Team</h2>
-        <div className="table-wrap"><table className="table">
-          <thead><tr><th>Name</th><th>Email</th><th>Role</th></tr></thead>
-          <tbody>{team.data?.map((m) => <tr key={m.id}><td>{m.full_name ?? "—"}</td><td>{m.email}</td><td>{humanise(m.role)}</td></tr>)}</tbody>
-        </table></div>
-        <form action={setUserRole} className="card filters">
-          <div className="field" style={{ flex: 2 }}><label htmlFor="re">Account email</label><input id="re" name="email" type="email" required /></div>
-          <div className="field"><label htmlFor="rr">Role</label><select id="rr" name="role" defaultValue="staff"><option value="staff">Staff</option><option value="admin">Admin</option><option value="customer">Customer (remove access)</option></select></div>
-          <button className="btn btn--sm">Set role</button>
-        </form>
-        <p className="tiny muted mb-0">The person must have signed in once. Staff can manage catalogue, enquiries, orders and vendors; admins can also change settings and roles.</p>
-        {roleChanges.data?.length ? <ul className="tiny muted">{roleChanges.data.map((r, i) => { const d = r.detail as { from: string; to: string }; return <li key={i}>{formatDateTime(r.created_at)} · {d.from} → {d.to}</li>; })}</ul> : null}
+        <p className="small muted mb-0">Add or remove people and change their roles on the <Link href="/admin/team">Team page</Link>.</p>
+        {roleChanges.data?.length ? <ul className="tiny muted">{roleChanges.data.map((r, i) => { const d = r.detail as { email?: string; from: string; to: string }; return <li key={i}>{formatDateTime(r.created_at)} · {d.email ? `${d.email}: ` : ""}{roleLabel(d.from)} → {roleLabel(d.to)}</li>; })}</ul> : null}
       </section>
     </div>
   );

@@ -5,6 +5,7 @@ import { requireStaff } from "@/lib/auth";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const { profile } = await requireStaff();
+  const owner = profile?.role === "admin";
   return (
     <>
       <Header />
@@ -34,13 +35,14 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <Link href="/admin/manage/categories">Categories</Link>
           <Link href="/admin/manage/personalisation_options">Personalisation</Link>
           <Link href="/admin/manage/packaging_options">Packaging</Link>
-          <h4>System</h4>
-          <Link href="/admin/settings">Settings & integrations</Link>
+          {owner && <h4>System</h4>}
+          {owner && <Link href="/admin/team">Team</Link>}
+          {owner && <Link href="/admin/settings">Settings & integrations</Link>}
           <h4>You</h4>
-          <Link href="/admin/settings#password">Change password</Link>
+          <Link href={owner ? "/admin/settings#password" : "/account/settings#password"}>Change password</Link>
           <Link href="/account">My account</Link>
           <form action="/auth/signout" method="post" style={{ padding: "0.4rem 0.6rem" }}><button className="btn btn--ghost-light btn--sm">Sign out</button></form>
-          <span className="tiny" style={{ display: "block", padding: "1rem 0.6rem 0", opacity: 0.6 }}>Signed in as {profile?.role}</span>
+          <span className="tiny" style={{ display: "block", padding: "1rem 0.6rem 0", opacity: 0.6 }}>Signed in as {owner ? "owner" : "staff"}</span>
         </ShellNav>
         <main id="main" className="shell__main">{children}</main>
       </div>

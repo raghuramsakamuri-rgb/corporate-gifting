@@ -527,3 +527,15 @@ html:has(dialog:modal) { overflow: hidden; }
 .plan-dates span { flex: 0 0 4.5rem; color: var(--gold-300); }
 @media (max-width: 900px) { .festival-picker__grid, .plan-steps { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 520px) { .festival-picker__grid, .plan-steps { grid-template-columns: 1fr; } }
+
+/* Admin: team */
+.team-add { display: grid; grid-template-columns: minmax(0, 1fr) 10rem auto; gap: 0.9rem; align-items: end; }
+.team-list { list-style: none; margin: 0; padding: 0; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); }
+.team-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; padding: 0.95rem 1.2rem; border-bottom: 1px solid var(--line); }
+.team-row:last-child { border-bottom: 0; }
+.team-row__who { flex: 1 1 18rem; min-width: 0; display: grid; gap: 0.15rem; overflow-wrap: anywhere; }
+.team-row__wide { flex: 1 0 100%; }
+.btn.btn--remove { --fg: var(--danger); border-color: rgba(163, 48, 47, 0.45); }
+.btn.btn--remove:hover { --bg: var(--danger); --fg: var(--white); border-color: var(--danger); }
+.invite-link { width: 100%; padding: 0.6rem 0.75rem; border: 1px solid var(--line); border-radius: 10px; background: var(--white); font-size: 0.85rem; }
+@media (max-width: 640px) { .team-add { grid-template-columns: 1fr; } }

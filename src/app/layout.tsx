@@ -4,7 +4,7 @@ import "./globals.css";
 import { env, isSupabaseConfigured } from "@/lib/env";
 import { site } from "@/lib/site";
 import { SetupRequired } from "@/components/setup-required";
-import { Analytics } from "@vercel/analytics/next";
+import { SiteAnalytics } from "@/components/site-analytics";
 import { JsonLd } from "@/components/json-ld";
 
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", style: ["normal", "italic"], axes: ["opsz"] });
@@ -44,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           areaServed: "IN",
         }} />
         {isSupabaseConfigured() ? children : <SetupRequired />}
-        <Analytics />
+        <SiteAnalytics />
       </body>
     </html>
   );
