@@ -14,12 +14,16 @@ import { formatDate } from "@/lib/format";
 const img = (id: string, style: PhotoStyle, w: 700 | 900 = 700) => photo(`https://images.unsplash.com/photo-${id}`, w, style);
 
 export default async function Home() {
-  const [storyProducts, experiential, makers, regions] = await Promise.all([
+  const [handmade, featured, experiential, makers, regions] = await Promise.all([
     getCatalogue({ handmade: true, limit: 4, sort: "featured" }),
+    getCatalogue({ limit: 4, sort: "featured" }),
     getCatalogue({ group: "beyond_the_ordinary", limit: 4, sort: "featured" }),
     getMakers(),
     getCollections("regional"),
   ]);
+
+  // Until there are handmade pieces to show, lead with the featured gifts and wording that is true of them.
+  const hasHandmade = handmade.length > 0;
 
   return (
     <>
@@ -56,11 +60,15 @@ export default async function Home() {
             <div>
             <p className="eyebrow">Gifting with a story</p>
             <h2>Every Gift Has a Story. Let Yours Be Meaningful.</h2>
-            <p className="lead">Artisan-made and regionally inspired pieces, each with the maker, craft and place behind it — printed on a story card that travels in the box.</p>
+            <p className="lead">
+              {hasHandmade
+                ? "Artisan-made and regionally inspired pieces, each with the maker, craft and place behind it — printed on a story card that travels in the box."
+                : "Curated hampers and gift boxes for festivals, teams and clients, tailored to your quantity, budget and branding."}
+            </p>
             </div>
           </div>
-          <ProductGrid swipe products={storyProducts} empty={<>Our first artisan collections are being curated. <Link href="/stories-from-india">Explore Stories from India</Link>.</>} />
-          <p className="mt-2"><Link href="/catalogue?handmade=1" className="link-arrow">See all handmade gifts <Arrow /></Link></p>
+          <ProductGrid swipe products={hasHandmade ? handmade : featured} />
+          <p className="mt-2"><Link href={hasHandmade ? "/catalogue?handmade=1" : "/catalogue"} className="link-arrow">{hasHandmade ? "See all handmade gifts" : "See the full catalogue"} <Arrow /></Link></p>
         </div>
       </section>
 
@@ -129,7 +137,8 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 4. Crafted by People */}
+      {/* 4. Crafted by People — appears once the first maker profile is published */}
+      {makers.length > 0 && (
       <section className="section">
         <div className="container">
           <div className="section-head section-head--center">
@@ -137,7 +146,6 @@ export default async function Home() {
             <h2>Meet the makers behind the gifts</h2>
             <p className="lead">Every maker profile is published with their consent, and impact information appears only once we&apos;ve verified it.</p>
           </div>
-          {makers.length ? (
             <div className="grid grid--3">
               {makers.slice(0, 6).map((m) => (
                 <Link key={m.id} href={`/makers/${m.slug}`} className="card card-link maker-card">
@@ -149,11 +157,9 @@ export default async function Home() {
                 </Link>
               ))}
             </div>
-          ) : (
-            <div className="empty-state">Maker profiles will appear here as we onboard artisans and enterprises.</div>
-          )}
         </div>
       </section>
+      )}
 
       {/* 5. Every Step, Made Visible */}
       <section className="section section--paper">
