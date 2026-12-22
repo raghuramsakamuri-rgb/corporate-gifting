@@ -96,7 +96,8 @@ export default async function Home() {
         </div>
       </section>
 
-      {/* 2. Beyond the Ordinary */}
+      {/* 2. Beyond the Ordinary — appears once there are experiential gifts to show */}
+      {experiential.length > 0 && (
       <section className="section">
         <div className="container">
           <div className="section-head">
@@ -104,10 +105,11 @@ export default async function Home() {
             <h2>Not Just Gifts. Experiences Worth Remembering.</h2>
             <p className="lead">Puzzles, games, art and DIY kits that people open, play, make and share — for onboarding, team days, retreats and celebrations.</p>
           </div>
-          <ProductGrid swipe products={experiential} empty={<>Experiential gifts are on their way. <Link href="/beyond-the-ordinary">Browse the categories</Link>.</>} />
+          <ProductGrid swipe products={experiential} />
           <p className="mt-2"><Link href="/beyond-the-ordinary" className="link-arrow">Explore experiential gifting <Arrow /></Link></p>
         </div>
       </section>
+      )}
 
       {/* 3. Intelligence Meets Imagination */}
       <section className="section section--dark section--pattern">

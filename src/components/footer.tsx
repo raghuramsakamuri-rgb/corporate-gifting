@@ -1,8 +1,10 @@
 import Link from "next/link";
+import { emptySections } from "@/lib/nav-sections";
 import { site, whatsappLink } from "@/lib/site";
 import { BrandMark, Placeholder } from "./brand";
 
-export function Footer() {
+export async function Footer() {
+  const hidden = await emptySections();
   return (
     <footer className="site-footer">
       <div className="container">
@@ -25,8 +27,8 @@ export function Footer() {
             <ul>
               <li><Link href="/catalogue">Catalogue</Link></li>
               <li><Link href="/stories-from-india">Stories from India</Link></li>
-              <li><Link href="/beyond-the-ordinary">Beyond the Ordinary</Link></li>
-              <li><Link href="/makers">Makers</Link></li>
+              {!hidden.includes("/beyond-the-ordinary") && <li><Link href="/beyond-the-ordinary">Beyond the Ordinary</Link></li>}
+              {!hidden.includes("/makers") && <li><Link href="/makers">Makers</Link></li>}
             </ul>
           </div>
           <div>

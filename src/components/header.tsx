@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BrandMark } from "./brand";
 import { SiteMenu } from "./site-menu";
 import { BoxCount } from "./bottom-bar";
+import { emptySections } from "@/lib/nav-sections";
 import { getSession, isStaffRole } from "@/lib/auth";
 
 const links = [
@@ -29,7 +30,8 @@ const menuLinks = [
 ];
 
 export async function Header() {
-  const { user, profile } = await getSession();
+  const [{ user, profile }, hidden] = await Promise.all([getSession(), emptySections()]);
+  const shown = (l: { href: string }) => !hidden.includes(l.href);
   const staff = isStaffRole(profile);
   const account = user
     ? [...(staff ? [{ href: "/admin", label: "Admin" }] : []), { href: "/account", label: "My account" }]
@@ -43,7 +45,7 @@ export async function Header() {
         </Link>
         <nav className="nav__menu" aria-label="Main">
           <ul className="nav__links">
-            {links.map((l) => (
+            {links.filter(shown).map((l) => (
               <li key={l.href}><Link href={l.href}>{l.label}</Link></li>
             ))}
           </ul>
@@ -56,7 +58,7 @@ export async function Header() {
             <Link href="/login" className="btn btn--sm">Sign in</Link>
           )}
         </div>
-        <SiteMenu links={menuLinks} account={account} />
+        <SiteMenu links={menuLinks.filter(shown)} account={account} />
       </div>
     </header>
   );
