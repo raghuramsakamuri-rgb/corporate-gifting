@@ -1,5 +1,5 @@
 -- =============================================================================
--- Tohfa platform · 0700 · Recipient personalisation, storage, analytics, reorder
+-- ARV Gifting platform · 0700 · Recipient personalisation, storage, analytics, reorder
 -- =============================================================================
 
 -- ---------------------------------------------------------------------------

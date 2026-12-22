@@ -1,5 +1,5 @@
 -- =============================================================================
--- Tohfa platform · 0100 · Foundation
+-- ARV Gifting platform · 0100 · Foundation
 -- Profiles, roles, organisations, shared helpers, audit log, settings.
 -- Roles: customer (default) · staff · admin. Customers belong to organisations.
 -- =============================================================================

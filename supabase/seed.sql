@@ -1,5 +1,5 @@
 -- =============================================================================
--- Tohfa platform · reference data
+-- ARV Gifting platform · reference data
 -- Contains NO products, makers, vendors, prices or impact claims: those are
 -- business data your team enters in the admin dashboard. Regional collection
 -- text describes publicly documented craft traditions only, and makes no claim

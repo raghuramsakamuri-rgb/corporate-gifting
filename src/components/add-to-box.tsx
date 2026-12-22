@@ -28,12 +28,12 @@ function flyToBox(from: HTMLElement) {
     [
       { transform: "scale(0.6)", opacity: 0 },
       { transform: "translateY(-28px) scale(1)", opacity: 1, offset: 0.2 },
-      { transform: `translate(${dx * 0.55}px, ${lift}px) scale(0.85) rotate(8deg)`, opacity: 1, offset: 0.6 },
-      { transform: `translate(${dx}px, ${dy}px) scale(0.2) rotate(18deg)`, opacity: 0.4 },
+      { transform: `translate(${dx * 0.55}px, ${lift}px) scale(0.85)`, opacity: 1, offset: 0.6 },
+      { transform: `translate(${dx}px, ${dy}px) scale(0.2)`, opacity: 0.4 },
     ],
     { duration: 850, easing: "ease-in-out", fill: "forwards" },
   ).finished.then(() => {
-    target.animate([{ transform: "none" }, { transform: "scale(1.14)" }, { transform: "none" }], { duration: 320, easing: "ease-out" });
+    target.animate([{ transform: "none" }, { transform: "scale(1.06)" }, { transform: "none" }], { duration: 320, easing: "ease-out" });
   }).catch(() => {}).finally(() => el.remove());
 }
 
@@ -61,7 +61,7 @@ export function AddToBox({ product, price }: { product: Omit<BoxLine, "qtyPerBox
   return (
     <>
       <div className="row">
-        <button ref={main} type="button" className="btn btn--shine" onClick={add}>{inBox ? "Add another to the box" : label}</button>
+        <button ref={main} type="button" className="btn" onClick={add}>{inBox ? "Add another to the box" : label}</button>
         {(added > 0 || inBox) && <Link href="/gift-box" className="link-arrow">Open your box ({box.lines.length})</Link>}
       </div>
       <span className="visually-hidden" role="status">{added > 0 ? `${product.name} added to your gift box${added > 1 ? `, ${added} times` : ""}.` : ""}</span>

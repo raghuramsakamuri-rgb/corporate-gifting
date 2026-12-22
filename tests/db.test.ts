@@ -293,7 +293,7 @@ async function main() {
     await rejects(as(ids.alice, `update ai_gifting_recommendations set price_per_box_inr = 1 where id = $1`, [rec]), /permission denied/);
   });
   await test("customers cannot approve their own concept", async () => {
-    await rejects(as(ids.alice, `update ai_gifting_recommendations set review_status = 'approved' where id = $1`, [rec]), /Only the Tohfa team/);
+    await rejects(as(ids.alice, `update ai_gifting_recommendations set review_status = 'approved' where id = $1`, [rec]), /Only the ARV Gifting team/);
   });
   await test("other customers cannot see the session", async () => {
     assert.equal((await as(ids.bob, `select * from ai_gifting_recommendations`)).length, 0);

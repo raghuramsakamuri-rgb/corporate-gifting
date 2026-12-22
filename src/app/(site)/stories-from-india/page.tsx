@@ -21,7 +21,7 @@ export default async function StoriesFromIndia() {
               <Link key={r.id} href={`/stories-from-india/${r.slug}`} className="region-card" style={{ minHeight: 300 }}>
                 {r.hero_image_url && <img src={photo(r.hero_image_url, 700, "tile")} alt="" />}
                 <div>
-                  <p className="eyebrow mb-0" style={{ color: "var(--gold-300)" }}>{r.region_name}</p>
+                  <p className="eyebrow mb-0" style={{ color: "var(--accent-300)" }}>{r.region_name}</p>
                   <h3 style={{ fontSize: "2rem" }}>{r.name}</h3>
                   <p>{r.tagline}</p>
                 </div>

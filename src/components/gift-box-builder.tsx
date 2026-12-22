@@ -195,7 +195,7 @@ export function GiftBoxBuilder({ productOptions, packagingOptions, packaging, si
             {packaging.length ? (
               <div className="grid grid--2">
                 {packaging.map((p) => (
-                  <label key={p.id} className="card check" style={{ cursor: "pointer", borderColor: box.packagingOptionId === p.id ? "var(--gold-500)" : undefined }}>
+                  <label key={p.id} className="card check" style={{ cursor: "pointer", borderColor: box.packagingOptionId === p.id ? "var(--accent-500)" : undefined }}>
                     <input type="radio" name="packaging" checked={box.packagingOptionId === p.id} onChange={() => update((b) => ({ ...b, packagingOptionId: p.id }))} />
                     <span><strong>{p.name}</strong><br /><span className="small muted">{p.description}</span><br /><span className="price">{formatINR(p.price_inr)}</span></span>
                   </label>
@@ -213,7 +213,7 @@ export function GiftBoxBuilder({ productOptions, packagingOptions, packaging, si
                     <button type="button" className="linkish tiny" onClick={() => update((b) => ({ ...b, brandColours: b.brandColours.filter((_, j) => j !== i) }))}>remove</button>
                   </span>
                 ))}
-                {box.brandColours.length < 6 && <button type="button" className="btn btn--outline btn--sm" onClick={() => update((b) => ({ ...b, brandColours: [...b.brandColours, "#5a1a2d"] }))}>+ Add colour</button>}
+                {box.brandColours.length < 6 && <button type="button" className="btn btn--outline btn--sm" onClick={() => update((b) => ({ ...b, brandColours: [...b.brandColours, "#0a5c69"] }))}>+ Add colour</button>}
               </div>
             </div>
             {packagingOptions.filter((o) => o.kind !== "brand_colours" && o.kind !== "story_card").map((o) => {

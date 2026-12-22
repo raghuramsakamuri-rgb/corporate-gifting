@@ -25,7 +25,7 @@ export interface BoxState {
   aiRecommendationId: string | null;
 }
 
-const KEY = "tohfa.giftbox.v1";
+const KEY = "arv.giftbox.v1";
 const empty: BoxState = { name: "My gift box", quantity: 50, packagingOptionId: null, brandColours: [], packaging: [], greetingMessage: "", lines: [], aiRecommendationId: null };
 const listeners = new Set<() => void>();
 let cache: BoxState | null = null;
@@ -34,6 +34,12 @@ function read(): BoxState {
   if (cache) return cache;
   if (typeof window === "undefined") return empty;
   try {
+    // Boxes started under an earlier storage name are carried over once.
+    const old = Object.keys(localStorage).find((k) => k !== KEY && k.endsWith(".giftbox.v1"));
+    if (old) {
+      if (!localStorage.getItem(KEY)) localStorage.setItem(KEY, localStorage.getItem(old)!);
+      localStorage.removeItem(old);
+    }
     cache = { ...empty, ...(JSON.parse(localStorage.getItem(KEY) ?? "null") ?? {}) };
   } catch {
     cache = empty;

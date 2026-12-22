@@ -23,13 +23,13 @@ export default async function MakerPage({ params }: { params: P }) {
         <div className="container split">
           <div>
             <p className="eyebrow">{humanise(m.maker_type)}{m.state ? ` · ${[m.city, m.state].filter(Boolean).join(", ")}` : ""}</p>
-            <h1 style={{ color: "var(--maroon-800)" }}>{m.name}</h1>
+            <h1 style={{ color: "var(--brand-800)" }}>{m.name}</h1>
             {m.craft_specialisation && <p className="lead"><strong>{m.craft_specialisation}</strong></p>}
             {m.background_story && <div className="prose"><p>{m.background_story}</p></div>}
             <div className="row">{m.women_led && <span className="badge">Women-led</span>}</div>
           </div>
           <div className="frame frame--arch" style={{ aspectRatio: "4/5", background: "var(--paper)" }}>
-            {m.photo_url ? <img src={photo(m.photo_url, 900)} alt={m.name} /> : <div style={{ height: "100%", display: "grid", placeItems: "center", fontFamily: "var(--font-display)", fontSize: "5rem", color: "var(--maroon-700)" }}>{m.name[0]}</div>}
+            {m.photo_url ? <img src={photo(m.photo_url, 900)} alt={m.name} /> : <div style={{ height: "100%", display: "grid", placeItems: "center", fontFamily: "var(--font-display)", fontSize: "5rem", color: "var(--brand-700)" }}>{m.name[0]}</div>}
           </div>
         </div>
       </section>

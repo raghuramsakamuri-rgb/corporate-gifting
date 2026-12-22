@@ -1,5 +1,5 @@
 -- =============================================================================
--- Tohfa platform · 0400 · AI gifting consultant
+-- ARV Gifting platform · 0400 · AI gifting consultant
 -- Sessions hold the customer's brief and conversation; recommendations hold
 -- concepts whose product lines and prices were validated and computed by the
 -- server against the live catalogue (never trusted from the model).
@@ -118,7 +118,7 @@ begin
     or new.reviewed_by is distinct from old.reviewed_by
     or new.reviewed_at is distinct from old.reviewed_at
     or new.enquiry_id is distinct from old.enquiry_id) then
-    raise exception 'Only the Tohfa team can review concepts';
+    raise exception 'Only the ARV Gifting team can review concepts';
   end if;
   return new;
 end $$;

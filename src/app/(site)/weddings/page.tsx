@@ -18,7 +18,7 @@ const types = [
 export default function WeddingsPage() {
   return (
     <section>
-      <section className="hero section--pattern" style={{ background: "linear-gradient(180deg, var(--gold-100), var(--ivory))" }}>
+      <section className="hero section--pattern" style={{ background: "linear-gradient(180deg, var(--tint), var(--canvas))" }}>
         <div className="container" style={{ maxWidth: 860, textAlign: "center" }}>
           <p className="eyebrow">Weddings & celebrations</p>
           <h1>Gifts as <em>personal</em> as the celebration</h1>

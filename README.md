@@ -2,7 +2,7 @@
 
 The full-stack ARV Gifting & Co gifting platform: a story-led catalogue, Stories from India regional collections, the Beyond the Ordinary experiential range, maker profiles and story cards, a gift box builder, an AI gifting consultant, corporate and event/wedding enquiries, quotations, orders with delivery assurance and a customer transparency dashboard, plus private admin modules (vendors, sourcing, fulfilment, QC, catalogue, settings).
 
-It sits beside `../tohfa-website` (the static marketing site) and reuses its design system (`src/app/brand.css`).
+It began as a static marketing site and keeps that design system in `src/app/brand.css`.
 
 **Stack:** Next.js 16 (App Router, Server Actions) · Supabase (Postgres + RLS, Auth, Storage) · Anthropic Claude for the consultant (swappable) · Resend email and WhatsApp Cloud API notifications (optional).
 

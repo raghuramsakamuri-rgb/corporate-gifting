@@ -17,24 +17,24 @@ export const dynamic = "force-dynamic";
 // Keep words whole: no automatic hyphenation.
 Font.registerHyphenationCallback((word) => [word]);
 
-const C = { maroon: "#5a1a2d", maroonDark: "#3a0f1d", gold: "#c8963e", goldLight: "#e6c88a", ink: "#241a17", soft: "#5b4d47", line: "#e8dccb", paper: "#faf5ec" };
+const C = { teal: "#0a5c69", tealDark: "#053740", gold: "#f2a33a", goldLight: "#fbcf8a", ink: "#12262a", soft: "#4a5f63", line: "#d9e3e3", paper: "#f3f8f8" };
 
 const s = StyleSheet.create({
-  page: { padding: 36, fontFamily: "Helvetica", fontSize: 9.5, color: C.ink, backgroundColor: "#fffdf9" },
-  cover: { backgroundColor: C.maroonDark, color: "#fff", padding: 56, justifyContent: "space-between" },
-  mark: { width: 42, height: 42, backgroundColor: C.maroon, borderRadius: 8, alignItems: "center", justifyContent: "center" },
+  page: { padding: 36, fontFamily: "Helvetica", fontSize: 9.5, color: C.ink, backgroundColor: "#ffffff" },
+  cover: { backgroundColor: C.tealDark, color: "#fff", padding: 56, justifyContent: "space-between" },
+  mark: { width: 42, height: 42, backgroundColor: C.teal, borderRadius: 8, alignItems: "center", justifyContent: "center" },
   diamond: { width: 16, height: 16, backgroundColor: C.goldLight, transform: "rotate(45deg)" },
   coverBrand: { fontFamily: "Times-Roman", fontSize: 40, marginTop: 28 },
   coverTag: { fontSize: 10, letterSpacing: 3, color: C.goldLight, marginTop: 8, textTransform: "uppercase" },
-  coverLead: { fontFamily: "Times-Italic", fontSize: 20, marginTop: 36, lineHeight: 1.35, color: "#f6ead0" },
-  coverMeta: { fontSize: 10, color: "#f6ead0", lineHeight: 1.6 },
-  h1: { fontFamily: "Times-Roman", fontSize: 22, color: C.maroon, marginBottom: 4 },
+  coverLead: { fontFamily: "Times-Italic", fontSize: 20, marginTop: 36, lineHeight: 1.35, color: "#e0f0ef" },
+  coverMeta: { fontSize: 10, color: "#e0f0ef", lineHeight: 1.6 },
+  h1: { fontFamily: "Times-Roman", fontSize: 22, color: C.teal, marginBottom: 4 },
   eyebrow: { fontSize: 7.5, letterSpacing: 2, textTransform: "uppercase", color: C.gold, marginBottom: 4 },
   row: { flexDirection: "row", justifyContent: "space-between", marginBottom: 12 },
   card: { width: "48.5%", borderWidth: 1, borderColor: C.line, borderRadius: 6, overflow: "hidden", backgroundColor: "#fff" },
   img: { width: "100%", height: 118, objectFit: "cover" },
   body: { padding: 10 },
-  name: { fontFamily: "Times-Roman", fontSize: 14, color: C.maroon, marginBottom: 3 },
+  name: { fontFamily: "Times-Roman", fontSize: 14, color: C.teal, marginBottom: 3 },
   desc: { color: C.soft, marginBottom: 5 },
   meta: { flexDirection: "row", justifyContent: "space-between", borderTopWidth: 1, borderTopColor: C.line, paddingTop: 6 },
   price: { color: C.gold, fontFamily: "Helvetica-Bold" },
@@ -127,14 +127,14 @@ function CatalogueDoc({ products, photos }: { products: CatalogueProduct[]; phot
         ].map(([t, d], i) => (
           <View key={t} style={s.step}>
             <Text style={s.stepN}>{String(i + 1).padStart(2, "0")}</Text>
-            <View style={{ flex: 1 }}><Text style={{ fontFamily: "Helvetica-Bold", color: C.maroon, marginBottom: 2 }}>{t}</Text><Text style={s.desc}>{d}</Text></View>
+            <View style={{ flex: 1 }}><Text style={{ fontFamily: "Helvetica-Bold", color: C.teal, marginBottom: 2 }}>{t}</Text><Text style={s.desc}>{d}</Text></View>
           </View>
         ))}
         <View style={{ marginTop: 18, padding: 16, backgroundColor: C.paper, borderRadius: 6 }}>
           <Text style={[s.name, { fontSize: 16 }]}>Request a quotation</Text>
           <Text style={s.desc}>Prices are before GST and delivery. Every order is quoted individually based on quantity, contents, packaging and personalisation.</Text>
           {contact.map((c) => <Text key={c} style={{ marginBottom: 2 }}>{c}</Text>)}
-          <Link src={`${env.siteUrl}/enquire`} style={{ color: C.maroon, marginTop: 6 }}>{`${env.siteUrl.replace(/^https?:\/\//, "")}/enquire`}</Link>
+          <Link src={`${env.siteUrl}/enquire`} style={{ color: C.teal, marginTop: 6 }}>{`${env.siteUrl.replace(/^https?:\/\//, "")}/enquire`}</Link>
         </View>
         <Footer />
       </Page>

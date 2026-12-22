@@ -1,5 +1,5 @@
 -- =============================================================================
--- Tohfa platform · 0200 · Story-driven catalogue
+-- ARV Gifting platform · 0200 · Story-driven catalogue
 -- Categories, collections (regional "Stories from India", "Beyond the Ordinary",
 -- occasion), makers, products with stories and experiences, story cards,
 -- personalisation options, packaging and suggested gift sets.

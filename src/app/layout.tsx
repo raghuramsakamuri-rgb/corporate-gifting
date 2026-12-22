@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Fraunces, Manrope } from "next/font/google";
 import "./globals.css";
@@ -5,6 +6,7 @@ import { env, isSupabaseConfigured } from "@/lib/env";
 import { site } from "@/lib/site";
 import { SetupRequired } from "@/components/setup-required";
 import { SiteAnalytics } from "@/components/site-analytics";
+import { NavProgress } from "@/components/nav-progress";
 import { JsonLd } from "@/components/json-ld";
 
 const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", style: ["normal", "italic"], axes: ["opsz"] });
@@ -43,6 +45,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           ...(site.city ? { address: { "@type": "PostalAddress", addressLocality: site.city.split(",")[0].trim(), addressRegion: site.city.split(",")[1]?.trim(), addressCountry: "IN" } } : {}),
           areaServed: "IN",
         }} />
+        <Suspense fallback={null}><NavProgress /></Suspense>
         {isSupabaseConfigured() ? children : <SetupRequired />}
         <SiteAnalytics />
       </body>

@@ -1,5 +1,5 @@
 -- =============================================================================
--- Tohfa platform · 0600 · Delivery assurance, fulfilment and transparency
+-- ARV Gifting platform · 0600 · Delivery assurance, fulfilment and transparency
 -- "Your gifting, delivered when it matters."
 --
 -- Rules enforced here:

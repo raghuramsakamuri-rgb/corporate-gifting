@@ -76,7 +76,7 @@ export function ClickMap({ path, device, points }: { path: string; device: "phon
     for (const t of ["click", "submit"]) doc.addEventListener(t, stop, true);
 
     const style = doc.createElement("style");
-    style.textContent = "[data-wait]{opacity:1!important;transform:none!important}.heat-layer{pointer-events:none;top:0;left:0;z-index:2147483000}.heat-tip{position:fixed;z-index:2147483001;pointer-events:none;background:#241a17;color:#fff;font:600 13px/1.35 system-ui;padding:6px 10px;border-radius:8px;max-width:260px;display:none}";
+    style.textContent = "[data-wait]{opacity:1!important;transform:none!important}.heat-layer{pointer-events:none;top:0;left:0;z-index:2147483000}.heat-tip{position:fixed;z-index:2147483001;pointer-events:none;background:#12262a;color:#fff;font:600 13px/1.35 system-ui;padding:6px 10px;border-radius:8px;max-width:260px;display:none}";
     doc.head.append(style);
     const make = (position: string) => { const c = doc.createElement("canvas"); c.className = "heat-layer"; c.style.position = position; doc.body.append(c); return c; };
     const page = make("absolute"), pinned = make("fixed");

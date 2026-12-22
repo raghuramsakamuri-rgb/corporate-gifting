@@ -26,7 +26,7 @@ export function BriefForm({ categories, regions, defaults }: { categories: { slu
         <div className="field"><label htmlFor="b-date">Needed by</label><input id="b-date" name="required_by" type="date" /></div>
         <div className="field field--full"><label htmlFor="b-loc">Delivery location(s)</label><input id="b-loc" name="delivery_location" placeholder="Bengaluru, Karnataka; Pune, Maharashtra" maxLength={300} /></div>
         <fieldset className="field field--full" style={{ border: 0, padding: 0 }}>
-          <legend className="small" style={{ fontWeight: 700, color: "var(--maroon-800)" }}>Preferred categories</legend>
+          <legend className="small" style={{ fontWeight: 700, color: "var(--brand-800)" }}>Preferred categories</legend>
           <div className="row" style={{ "--gap": "0.4rem 1rem" } as React.CSSProperties}>
             {categories.map((c) => <label key={c.slug} className="check small"><input type="checkbox" name="preferred_categories" value={c.name} /> {c.name}</label>)}
           </div>

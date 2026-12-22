@@ -2,6 +2,7 @@ import Link from "next/link";
 import { BrandMark } from "./brand";
 import { SiteMenu } from "./site-menu";
 import { BoxCount } from "./bottom-bar";
+import { NavLinks } from "./nav-links";
 import { emptySections } from "@/lib/nav-sections";
 import { getSession, isStaffRole } from "@/lib/auth";
 
@@ -48,11 +49,7 @@ export async function Header() {
           <span className="brand__name">ARV Gifting & Co<small>Gifting with a story</small></span>
         </Link>
         <nav className="nav__menu" aria-label="Main">
-          <ul className="nav__links">
-            {links.filter(shown).map((l) => (
-              <li key={l.href}><Link href={l.href}>{l.label}</Link></li>
-            ))}
-          </ul>
+          <NavLinks links={links.filter(shown)} />
         </nav>
         <div className="nav__cta">
           <Link href="/gift-box" className="btn btn--outline btn--sm btn--box" data-box-target="">Build a box<BoxCount /></Link>

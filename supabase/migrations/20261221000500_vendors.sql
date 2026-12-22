@@ -1,5 +1,5 @@
 -- =============================================================================
--- Tohfa platform · 0500 · Vendor & sourcing management (INTERNAL ONLY)
+-- ARV Gifting platform · 0500 · Vendor & sourcing management (INTERNAL ONLY)
 -- Every table here is staff-only. Nothing is readable by customers or the
 -- public; customer-facing features (e.g. delivery estimates) read vendor data
 -- on the server and expose only aggregates.

@@ -6,9 +6,9 @@ import { useEffect } from "react";
  *  depends on JavaScript to be readable. */
 const CARDS = [
   ".product-grid > *", ".grid > *", ".occasion-tiles > *", ".coming-up > *", ".testimonials > *",
-  ".contact-cards > *", ".process-steps > *", ".about-stats > *",
+  ".contact-cards > *", ".process-steps > *", ".about-stats > *", ".section-head", ".split > *", ".cta-band", ".plan-dates > *",
 ].join(",");
-const SCENES = ".gift-anim, .route";
+const SCENES = ".gift-anim";
 
 export function ScrollMotion() {
   useEffect(() => {

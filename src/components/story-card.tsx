@@ -13,7 +13,7 @@ export interface StoryCardData {
 /** Preview of the printed story card that travels in the gift box. */
 export async function StoryCardPreview({ card, makerSlug }: { card: StoryCardData; makerSlug?: string | null }) {
   const qrTarget = card.include_qr && makerSlug ? `${env.siteUrl}/makers/${makerSlug}` : null;
-  const qr = qrTarget ? await QRCode.toString(qrTarget, { type: "svg", margin: 0, color: { dark: "#3d1220", light: "#ffffff" } }) : null;
+  const qr = qrTarget ? await QRCode.toString(qrTarget, { type: "svg", margin: 0, color: { dark: "#08454f", light: "#ffffff" } }) : null;
   return (
     <figure className="story-card" aria-label="Story card preview">
       <span className="story-card__eyebrow">The story behind your gift</span>

@@ -63,8 +63,8 @@ export default async function ProductPage({ params }: { params: P }) {
       <section className="section section--tight">
         <div className="container">
           <ol className="breadcrumb" style={{ color: "var(--ink-soft)" }}>
-            <li><Link href="/catalogue" style={{ color: "var(--gold-600)" }}>Catalogue</Link></li>
-            {p.categories && <li><Link href={`/catalogue?category=${p.categories.slug}`} style={{ color: "var(--gold-600)" }}>{p.categories.name}</Link></li>}
+            <li><Link href="/catalogue" style={{ color: "var(--accent-600)" }}>Catalogue</Link></li>
+            {p.categories && <li><Link href={`/catalogue?category=${p.categories.slug}`} style={{ color: "var(--accent-600)" }}>{p.categories.name}</Link></li>}
           </ol>
           <div className="pdp">
             <div className="pdp__gallery">
@@ -80,11 +80,11 @@ export default async function ProductPage({ params }: { params: P }) {
                 {(story?.craft_tradition || region) && (
                   <p className="eyebrow mb-0">{[story?.craft_tradition, region?.name ?? story?.state].filter(Boolean).join(" · ")}</p>
                 )}
-                <h1 style={{ fontSize: "clamp(2rem, 4vw, 3rem)", color: "var(--maroon-800)" }}>{p.name}</h1>
+                <h1 style={{ fontSize: "clamp(2rem, 4vw, 3rem)", color: "var(--brand-800)" }}>{p.name}</h1>
                 {p.short_description && <p className="lead">{p.short_description}</p>}
               </div>
               <div className="row">
-                <strong style={{ fontFamily: "var(--font-display)", fontSize: "1.8rem", color: "var(--maroon-700)", fontWeight: 500 }}>{formatINR(p.price_inr)}</strong>
+                <strong style={{ fontFamily: "var(--font-display)", fontSize: "1.8rem", color: "var(--brand-700)", fontWeight: 500 }}>{formatINR(p.price_inr)}</strong>
                 {p.price_inr !== null && <span className="muted small">per piece, before GST · minimum {p.min_order_qty}</span>}
               </div>
               <div className="row">

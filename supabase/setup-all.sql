@@ -1,8 +1,8 @@
--- Tohfa: full database setup (all migrations + seed). Paste into Supabase SQL editor and Run, once, on a new project.
+-- ARV Gifting: full database setup (all migrations + seed). Paste into Supabase SQL editor and Run, once, on a new project.
 
 -- ===== migrations/20261221000100_foundation.sql =====
 -- =============================================================================
--- Tohfa platform · 0100 · Foundation
+-- ARV Gifting platform · 0100 · Foundation
 -- Profiles, roles, organisations, shared helpers, audit log, settings.
 -- Roles: customer (default) · staff · admin. Customers belong to organisations.
 -- =============================================================================
@@ -244,7 +244,7 @@ create policy audit_staff_read on public.audit_log for select using (public.is_s
 
 -- ===== migrations/20261221000200_catalogue.sql =====
 -- =============================================================================
--- Tohfa platform · 0200 · Story-driven catalogue
+-- ARV Gifting platform · 0200 · Story-driven catalogue
 -- Categories, collections (regional "Stories from India", "Beyond the Ordinary",
 -- occasion), makers, products with stories and experiences, story cards,
 -- personalisation options, packaging and suggested gift sets.
@@ -567,7 +567,7 @@ create policy gift_set_items_public on public.gift_set_items for select using (t
 
 -- ===== migrations/20261221000300_commerce.sql =====
 -- =============================================================================
--- Tohfa platform · 0300 · Gift boxes, enquiries, quotations, orders
+-- ARV Gifting platform · 0300 · Gift boxes, enquiries, quotations, orders
 -- =============================================================================
 
 -- ---------------------------------------------------------------------------
@@ -915,7 +915,7 @@ create policy order_documents_customer_read on public.order_documents for select
 
 -- ===== migrations/20261221000400_ai_consultant.sql =====
 -- =============================================================================
--- Tohfa platform · 0400 · AI gifting consultant
+-- ARV Gifting platform · 0400 · AI gifting consultant
 -- Sessions hold the customer's brief and conversation; recommendations hold
 -- concepts whose product lines and prices were validated and computed by the
 -- server against the live catalogue (never trusted from the model).
@@ -1034,7 +1034,7 @@ begin
     or new.reviewed_by is distinct from old.reviewed_by
     or new.reviewed_at is distinct from old.reviewed_at
     or new.enquiry_id is distinct from old.enquiry_id) then
-    raise exception 'Only the Tohfa team can review concepts';
+    raise exception 'Only the ARV Gifting team can review concepts';
   end if;
   return new;
 end $$;
@@ -1046,7 +1046,7 @@ grant update (title, status) on public.ai_gifting_sessions to authenticated;
 
 -- ===== migrations/20261221000500_vendors.sql =====
 -- =============================================================================
--- Tohfa platform · 0500 · Vendor & sourcing management (INTERNAL ONLY)
+-- ARV Gifting platform · 0500 · Vendor & sourcing management (INTERNAL ONLY)
 -- Every table here is staff-only. Nothing is readable by customers or the
 -- public; customer-facing features (e.g. delivery estimates) read vendor data
 -- on the server and expose only aggregates.
@@ -1241,7 +1241,7 @@ end $$;
 
 -- ===== migrations/20261221000600_fulfilment.sql =====
 -- =============================================================================
--- Tohfa platform · 0600 · Delivery assurance, fulfilment and transparency
+-- ARV Gifting platform · 0600 · Delivery assurance, fulfilment and transparency
 -- "Your gifting, delivered when it matters."
 --
 -- Rules enforced here:
@@ -1533,7 +1533,7 @@ create policy transit_lanes_staff on public.transit_lanes for all using (public.
 
 -- ===== migrations/20261221000700_recipients_storage_analytics.sql =====
 -- =============================================================================
--- Tohfa platform · 0700 · Recipient personalisation, storage, analytics, reorder
+-- ARV Gifting platform · 0700 · Recipient personalisation, storage, analytics, reorder
 -- =============================================================================
 
 -- ---------------------------------------------------------------------------
@@ -1756,7 +1756,7 @@ update storage.buckets
 
 -- ===== seed.sql =====
 -- =============================================================================
--- Tohfa platform · reference data
+-- ARV Gifting platform · reference data
 -- Contains NO products, makers, vendors, prices or impact claims: those are
 -- business data your team enters in the admin dashboard. Regional collection
 -- text describes publicly documented craft traditions only, and makes no claim

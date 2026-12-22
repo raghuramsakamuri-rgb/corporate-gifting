@@ -5,7 +5,7 @@ import Link from "next/link";
 import { getCatalogue, getCollections, getMakers } from "@/lib/catalogue";
 import { ProductGrid } from "@/components/product-card";
 import { Arrow } from "@/components/brand";
-import { GiftAnim } from "@/components/gift-anim";
+import { OrderStory } from "@/components/order-story";
 import { RiseText } from "@/components/rise-text";
 import { Testimonials } from "@/components/testimonials";
 import { upcomingOccasions, orderByDate } from "@/lib/occasions";
@@ -14,6 +14,13 @@ import { festivals, PLAN_YEAR } from "@/lib/festivals";
 
 // Royalty-free imagery carried over from the original brand website (Unsplash licence).
 const img = (id: string, style: PhotoStyle, w: 700 | 900 = 700) => photo(`https://images.unsplash.com/photo-${id}`, w, style);
+
+const orderSteps = [
+  { title: "Chosen for your occasion", text: "Tell us who the gifts are for, how many and your budget. We put the contents together with you and line up the suppliers.", src: img("1695568181310-41f4133d1279", "hero", 900), alt: "Barfi with silver leaf arranged around a bowl of almonds" },
+  { title: "Made yours", text: "Your logo, names, message and packaging are agreed before anything is made.", src: img("1669994814741-fa5a07c97c67", "hero", 900), alt: "A navy gift box tied with silver ribbon" },
+  { title: "Checked and packed", text: "We check quantity and quality when stock arrives, and again before packing.", src: img("1699788201352-c700fd34a38c", "hero", 900), alt: "A person in an apron holding a wrapped gift box" },
+  { title: "Delivered on a date we can keep", text: "Our team commits to a delivery date only after checking it can be met. Then you follow it to the doorstep.", src: img("1544639044-4f142ceb6a2b", "hero", 900), alt: "Two hands holding out a wrapped gift" },
+];
 
 export default async function Home() {
   const [handmade, featured, experiential, makers, regions] = await Promise.all([
@@ -57,9 +64,7 @@ export default async function Home() {
       {/* 1. Gifting with a story */}
       <section className="section">
         <div className="container">
-          <div className="section-head section-head--gift">
-            <GiftAnim />
-            <div>
+          <div className="section-head">
             <p className="eyebrow">Gifting with a story</p>
             <h2>Every Gift Has a Story. Let Yours Be Meaningful.</h2>
             <p className="lead">
@@ -67,7 +72,6 @@ export default async function Home() {
                 ? "Artisan-made and regionally inspired pieces, each with the maker, craft and place behind it — printed on a story card that travels in the box."
                 : "Curated hampers and gift boxes for festivals, teams and clients, tailored to your quantity, budget and branding."}
             </p>
-            </div>
           </div>
           <ProductGrid swipe products={hasHandmade ? handmade : featured} />
           <p className="mt-2"><Link href={hasHandmade ? "/catalogue?handmade=1" : "/catalogue"} className="link-arrow">{hasHandmade ? "See all handmade gifts" : "See the full catalogue"} <Arrow /></Link></p>
@@ -128,8 +132,8 @@ export default async function Home() {
               <Link href="/consultant" className="btn btn--gold">Start a gifting brief <Arrow /></Link>
             </div>
           </div>
-          <div className="card" style={{ background: "rgba(255,255,255,0.05)", borderColor: "rgba(230,200,138,0.25)" }}>
-            <p className="small" style={{ color: "var(--gold-300)" }}>Example brief</p>
+          <div className="card" style={{ background: "rgba(255,255,255,0.05)", borderColor: "rgba(168,208,207,0.25)" }}>
+            <p className="small" style={{ color: "var(--accent-300)" }}>Example brief</p>
             <p style={{ fontFamily: "var(--font-display)", fontStyle: "italic", fontSize: "1.2rem", color: "var(--white)" }}>
               “500 welcome kits for a technology company, ₹1,500 per employee. Creative, useful and memorable.”
             </p>
@@ -169,24 +173,14 @@ export default async function Home() {
 
       {/* 5. Every Step, Made Visible */}
       <section className="section section--paper">
-        <div className="container split">
-          <div>
+        <div className="container">
+          <div className="section-head">
             <p className="eyebrow">Every step, made visible</p>
-            <h2>Know Where Your Gifts Are. Every Step of the Way.</h2>
-            <p className="lead">
-              Your order has a live journey: sourcing, quality checks, personalisation, packaging and dispatch, with photos as your boxes come together and
-              a delivery date our team commits to only after checking it can be met.
-            </p>
-            <p className="philosophy">Your gifting, delivered when it matters.</p>
+            <h2>Know where your gifts are, every step of the way</h2>
+            <p className="lead">Follow your order from your dashboard, with photos as your boxes come together.</p>
           </div>
-          <div className="card" style={{ background: "var(--maroon-900)" }}>
-            <ol className="route">
-              {["Confirmed", "Sourcing", "Quality check", "Personalisation", "Packaging", "Dispatched", "Delivered"].map((s, i) => (
-                <li key={s} className={i < 4 ? "is-done" : ""} style={{ "--i": i } as React.CSSProperties}>{s}</li>
-              ))}
-            </ol>
-            <p className="small mt-1 mb-0" style={{ color: "var(--gold-100)" }}>An illustration of the order journey customers see in their dashboard.</p>
-          </div>
+          <OrderStory steps={orderSteps} />
+          <p className="philosophy">Your gifting, delivered when it matters.</p>
         </div>
       </section>
 
