@@ -12,7 +12,7 @@ export const faqGroups: FaqGroup[] = [
       },
       {
         q: "Is there a minimum order quantity?",
-        a: "Most of our gifts have no fixed minimum. Where a piece does have one (usually handmade or custom-made items), the minimum is shown on its product page and in your quotation.",
+        a: "Most of our gifts have no fixed minimum. Where a piece does have one (usually custom-made items), the minimum is shown on its product page and in your quotation.",
       },
       {
         q: "Can you create a completely custom hamper?",

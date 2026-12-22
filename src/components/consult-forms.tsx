@@ -52,7 +52,7 @@ export function RefineForm({ sessionId }: { sessionId: string }) {
     <form action={action} className="stack" style={{ "--gap": "0.5rem" } as React.CSSProperties}>
       <input type="hidden" name="session_id" value={sessionId} />
       <label htmlFor="refine" className="small"><strong>Refine the concepts</strong></label>
-      <textarea id="refine" name="message" maxLength={1500} required placeholder="Make the second one more premium, swap the notebook for something handmade, keep it under ₹1,200…" style={{ minHeight: 80, padding: "0.75rem", borderRadius: 12, border: "1px solid var(--line)" }} />
+      <textarea id="refine" name="message" maxLength={1500} required placeholder="Make the second one more premium, swap the notebook for dry fruits, keep it under ₹1,200…" style={{ minHeight: 80, padding: "0.75rem", borderRadius: 12, border: "1px solid var(--line)" }} />
       <button className="btn btn--sm" disabled={pending}>{pending ? "Working on it…" : "Send"}</button>
       {state.error && <div className="notice notice--error small">{state.error}</div>}
     </form>
