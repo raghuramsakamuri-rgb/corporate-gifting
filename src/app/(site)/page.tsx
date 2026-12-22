@@ -36,8 +36,8 @@ export default async function Home() {
               <RiseText>Offer a <em>story</em>, not just a catalogue.</RiseText>
             </h1>
             <p className="lead">
-              ARV Gifting & Co designs meaningful gifts with India&apos;s makers — artisan-made, regionally inspired, creatively personal — and shows you every
-              step from sourcing to doorstep.
+              Curated hampers and gift boxes for your team, clients and guests, personalised with your branding and message. Tell us the occasion and
+              budget, then follow your order from packing to doorstep.
             </p>
             <div className="btn-row">
               <Link href="/consultant" className="btn">Design with the AI consultant <Arrow /></Link>
