@@ -8,6 +8,7 @@ import { getCatalogue, getProduct } from "@/lib/catalogue";
 import { formatINR, humanise } from "@/lib/format";
 import { StoryCardPreview } from "@/components/story-card";
 import { AddToBox } from "@/components/add-to-box";
+import { WhatsAppProduct } from "@/components/whatsapp-button";
 import { ProductGrid } from "@/components/product-card";
 
 type P = Promise<{ slug: string }>;
@@ -99,7 +100,11 @@ export default async function ProductPage({ params }: { params: P }) {
                   storyCardAvailable: Boolean(card), storyCardPriceInr: card?.addon_price_inr ?? null,
                 }}
               />
-              {p.description && <div className="prose"><p>{p.description}</p></div>}
+              <div className="row">
+                <WhatsAppProduct name={p.name} url={`${env.siteUrl}/products/${p.slug}`} />
+                <Link href={`/enquire?product=${p.slug}`} className="btn btn--outline">Get a free quote</Link>
+              </div>
+              {p.description && <div className="prose"><p style={{ whiteSpace: "pre-line" }}>{p.description}</p></div>}
               {options.length > 0 && (
                 <div className="card card--paper">
                   <p className="card__title">Personalise it</p>

@@ -13,11 +13,13 @@ const links = [
   { href: "/consultant", label: "AI Consultant" },
   { href: "/events", label: "Events" },
   { href: "/weddings", label: "Weddings" },
+  { href: "/enquire", label: "Get a quote" },
 ];
 
 const menuLinks = [
   { href: "/", label: "Home" },
   { href: "/catalogue", label: "Catalogue" },
+  { href: "/enquire", label: "Get a free quote" },
   { href: "/gift-box", label: "Build a gift box" },
   { href: "/consultant", label: "AI Consultant" },
   { href: "/occasions", label: "Upcoming occasions" },

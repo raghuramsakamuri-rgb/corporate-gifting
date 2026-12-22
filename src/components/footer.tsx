@@ -34,9 +34,9 @@ export async function Footer() {
           <div>
             <h4>Gifting</h4>
             <ul>
-              <li><Link href="/consultant">AI gifting consultant</Link></li>
+              {!hidden.includes("/consultant") && <li><Link href="/consultant">AI gifting consultant</Link></li>}
               <li><Link href="/gift-box">Build a gift box</Link></li>
-              <li><Link href="/enquire">Corporate & bulk enquiry</Link></li>
+              <li><Link href="/enquire">Get a free quote</Link></li>
               <li><Link href="/events">Events</Link> · <Link href="/weddings">Weddings</Link></li>
               <li><Link href="/occasions">Upcoming occasions</Link></li>
               <li><Link href="/gifts">Gift guides</Link></li>

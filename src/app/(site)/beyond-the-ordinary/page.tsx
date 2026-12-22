@@ -61,8 +61,8 @@ export default async function BeyondTheOrdinary({ searchParams }: { searchParams
           <div>
             <ProductGrid products={products} empty="New experiential gifts are being added. Tell us what you have in mind and we'll curate for you." />
             <div className="cta-band mt-2">
-              <div><h2>Planning a team experience?</h2><p>Our consultant can build a box around a shared activity for your group.</p></div>
-              <Link href="/consultant" className="btn btn--gold">Ask the AI consultant</Link>
+              <div><h2>Planning a team experience?</h2><p>We can build a box around a shared activity for your group.</p></div>
+              <Link href="/enquire" className="btn btn--gold">Get a free quote</Link>
             </div>
           </div>
         </div>

@@ -112,7 +112,7 @@ export const seoPages: SeoPage[] = [
       shared.quality,
     ],
     ideas: ["New-joiner welcome kits", "Work-anniversary gifts", "Team celebration and milestone boxes", "Festive gifts for every employee", "Leadership and long-service gifts"],
-    productSlugs: ["employee-appreciation", "personalised-brand-box", "classic-nut-medley", "signature-corporate"],
+    productSlugs: ["new-joiner-welcome-box", "employee-appreciation", "tea-time-treats-box", "personalised-brand-box"],
     enquiryOccasion: "Employee onboarding",
     faqs: [
       { q: "Can each box carry the employee's name?", a: "Yes. Upload your recipient list as a spreadsheet and each box can carry a name, initials or a personal message." },
@@ -207,7 +207,7 @@ export const seoPages: SeoPage[] = [
       { title: "Delivered to the venue or to guests", text: "Bulk delivery to your venue, or individual delivery to guests across India." },
     ],
     ideas: ["Sweets and dry fruit favours", "Décor and diya gift boxes", "Hampers for close family", "Welcome kits for outstation guests"],
-    productSlugs: ["bespoke-hamper", "mithai-treats", "festival-of-lights", "royal-dry-fruit"],
+    productSlugs: ["wedding-favour-box", "rose-pistachio-roll-box", "bespoke-hamper", "royal-dry-fruit"],
     enquiryOccasion: "Weddings",
     faqs: [
       { q: "How early should we order wedding return gifts?", a: "Four to six weeks before the wedding for most orders, and earlier for large or custom-designed ones." },

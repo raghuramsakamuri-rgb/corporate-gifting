@@ -17,6 +17,16 @@ export function WhatsAppButton() {
   );
 }
 
+/** Opens a chat with the product already named in the message. */
+export function WhatsAppProduct({ name, url }: { name: string; url: string }) {
+  if (!site.whatsapp) return null;
+  return (
+    <a className="btn btn--wa" href={whatsappLink(`Hi ${site.brand}, I'd like to know more about the ${name}. ${url}`)} target="_blank" rel="noopener noreferrer">
+      <WhatsAppIcon />Ask on WhatsApp
+    </a>
+  );
+}
+
 /** The same link as an item in the phone bottom bar, which replaces the floating button. */
 export function WhatsAppTab() {
   if (!site.whatsapp) return null;

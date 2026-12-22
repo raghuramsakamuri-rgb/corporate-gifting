@@ -81,7 +81,7 @@ export default async function EnquiryDetail({ params, searchParams }: { params: 
               <button className="btn btn--outline btn--sm">Create quotation</button>
             </form>
           </div>
-          <p className="tiny muted">Contact: {e.contact_name} · <a href={`mailto:${e.email}`}>{e.email}</a>{e.phone ? ` · ${e.phone}` : ""}</p>
+          <p className="tiny muted">Contact: {e.contact_name} · {e.email ? <a href={`mailto:${e.email}`}>{e.email}</a> : "no email given"}{e.phone ? ` · ${e.phone}` : ""}</p>
         </aside>
       </div>
     </div>

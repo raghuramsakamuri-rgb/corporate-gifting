@@ -16,7 +16,8 @@ const EnquirySchema = z.object({
   kind: z.enum(["corporate", "bulk", "gift_box", "region_themed", "ai_concept"]).default("corporate"),
   company_name: z.string().trim().min(2, "Please enter your company").max(160),
   contact_name: z.string().trim().min(2, "Please enter your name").max(120),
-  email: z.string().trim().email("Please enter a valid email"),
+  // Phone or email: whichever the customer prefers. The column is not nullable, so no email is stored as "".
+  email: z.string().trim().email("Please enter a valid email").or(z.literal("")).default(""),
   phone: opt(30),
   industry: opt(80),
   occasion: opt(120),
@@ -56,7 +57,12 @@ async function insertWithRef(table: "enquiries" | "event_enquiries", row: Record
 export async function submitEnquiry(_prev: FormState, form: FormData): Promise<FormState> {
   if (form.get("website")) return { ok: true }; // honeypot
   const parsed = EnquirySchema.safeParse(Object.fromEntries(form));
-  if (!parsed.success) return { error: "Please check the highlighted fields.", fieldErrors: zodErrors(parsed.error) };
+  const phone = String(form.get("phone") ?? "").trim();
+  const contactErrors: Record<string, string> = phone
+    ? phone.replace(/\D/g, "").length < 8 ? { phone: "Please enter a full phone number" } : {}
+    : String(form.get("email") ?? "").trim() ? {} : { phone: "Please add a phone number or an email" };
+  if (!parsed.success || Object.keys(contactErrors).length)
+    return { error: "Please check the highlighted fields.", fieldErrors: { ...(parsed.success ? {} : zodErrors(parsed.error)), ...contactErrors } };
   const { user } = await getSession();
   const org = user ? await getPrimaryOrg(user.id) : null;
 
@@ -80,7 +86,7 @@ export async function submitEnquiry(_prev: FormState, form: FormData): Promise<F
     const d = parsed.data;
     await notifyNewEnquiry({
       ref: row.ref, kind: d.kind.replace(/_/g, " "), name: `${d.contact_name} (${d.company_name})`, email: d.email,
-      summary: [d.phone && `Phone: ${d.phone}`, d.occasion && `Occasion: ${d.occasion}`, d.recipient_count && `Gifts: ${d.recipient_count}`, d.budget_per_gift && `Budget per gift: ₹${d.budget_per_gift}`, d.delivery_location && `Deliver to: ${d.delivery_location}`, d.required_by && `Needed by: ${d.required_by}`, d.message && `Message: ${d.message}`].filter((x): x is string => Boolean(x)),
+      summary: [d.phone && `Phone: ${d.phone}`, d.occasion && `Occasion: ${d.occasion}`, d.recipient_count && `Gifts: ${d.recipient_count}`, d.budget_per_gift && `Budget per gift: ₹${d.budget_per_gift}`, d.personalisation_notes && `Personalisation: ${d.personalisation_notes}`, d.delivery_location && `Deliver to: ${d.delivery_location}`, d.required_by && `Needed by: ${d.required_by}`, d.message && `Message: ${d.message}`].filter((x): x is string => Boolean(x)),
     });
     return { ok: true, ref: row.ref };
   } catch {

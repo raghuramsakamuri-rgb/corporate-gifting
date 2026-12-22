@@ -139,10 +139,10 @@ export async function notifyNewEnquiry(e: { ref: string; kind: string; name: str
       await queueNotification({
         channel: "email", to: t.email, template: "staff_new_enquiry",
         subject: `New ${e.kind} enquiry ${e.ref} — ${e.name}`,
-        body: `A new enquiry has arrived.\n\nReference: ${e.ref}\nFrom: ${e.name} <${e.email}>\n${details}\n\nOpen it: ${adminLink}`,
+        body: `A new enquiry has arrived.\n\nReference: ${e.ref}\nFrom: ${e.name}${e.email ? ` <${e.email}>` : " (no email, please call)"}\n${details}\n\nOpen it: ${adminLink}`,
       });
     }
-    await queueNotification({
+    if (e.email) await queueNotification({
       channel: "email", to: e.email, template: "enquiry_received",
       subject: `We've received your enquiry ${e.ref}`,
       body: `Hello,\n\nThank you for your enquiry. Your reference is ${e.ref}. Our team will reply shortly with ideas and a quotation.\n\nTeam ${site.brand}`,

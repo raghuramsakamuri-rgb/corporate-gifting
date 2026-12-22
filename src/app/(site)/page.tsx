@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element */
+import { aiReady } from "@/lib/nav-sections";
 import { photo, type PhotoStyle } from "@/lib/photo";
 import Link from "next/link";
 import { getCatalogue, getCollections, getMakers } from "@/lib/catalogue";
@@ -40,7 +41,7 @@ export default async function Home() {
               budget, then follow your order from packing to doorstep.
             </p>
             <div className="btn-row">
-              <Link href="/consultant" className="btn">Design with the AI consultant <Arrow /></Link>
+              <Link href="/enquire" className="btn">Get a free quote <Arrow /></Link>
               <Link href="/catalogue" className="btn btn--outline">Explore the collection</Link>
             </div>
           </div>
@@ -111,7 +112,8 @@ export default async function Home() {
       </section>
       )}
 
-      {/* 3. Intelligence Meets Imagination */}
+      {/* 3. Intelligence Meets Imagination — appears once the AI consultant is connected */}
+      {aiReady() && (
       <section className="section section--dark section--pattern">
         <div className="container split">
           <div>
@@ -138,6 +140,7 @@ export default async function Home() {
           </div>
         </div>
       </section>
+      )}
 
       {/* 4. Crafted by People — appears once the first maker profile is published */}
       {makers.length > 0 && (

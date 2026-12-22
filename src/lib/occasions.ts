@@ -27,7 +27,7 @@ export const occasions: Occasion[] = [
     leadDays: 21,
     blurb: "The harvest festival — a warm way to thank teams and clients at the start of the year, especially across South India.",
     ideas: ["Til-gud, chikki and sweets boxes", "Dry fruit hampers", "Festive packaging with a harvest theme"],
-    productSlugs: ["mithai-treats", "royal-dry-fruit", "classic-nut-medley"],
+    productSlugs: ["motichoor-laddoo-box", "mithai-treats", "royal-dry-fruit"],
     enquiryOccasion: "Festive gifting",
   },
   {
@@ -60,7 +60,7 @@ export const occasions: Occasion[] = [
     leadDays: 28,
     blurb: "Close the year by thanking the clients, partners and teams who made it — before budgets reset on 1 April.",
     ideas: ["Premium client hampers", "Leadership and partner gifts", "Team milestone boxes"],
-    productSlugs: ["signature-corporate", "royal-dry-fruit", "bespoke-hamper"],
+    productSlugs: ["signature-corporate", "royal-barfi-box", "royal-dry-fruit"],
     enquiryOccasion: "Client appreciation",
   },
   {
@@ -71,7 +71,7 @@ export const occasions: Occasion[] = [
     leadDays: 30,
     blurb: "Campus hires and new teams join through spring and summer. A welcome kit in your brand colours makes day one memorable.",
     ideas: ["Welcome kits in brand colours", "Named desk accessories", "Ship-to-home kits for remote joiners"],
-    productSlugs: ["personalised-brand-box", "employee-appreciation"],
+    productSlugs: ["new-joiner-welcome-box", "personalised-brand-box", "employee-appreciation"],
     enquiryOccasion: "Employee onboarding",
   },
   {

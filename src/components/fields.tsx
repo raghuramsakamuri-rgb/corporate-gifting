@@ -1,13 +1,13 @@
 "use client";
 import { SentNotice } from "./sent-notice";
 
-export function Field({ label, name, type = "text", required, error, hint, full, children, ...rest }: {
-  label: string; name: string; type?: string; required?: boolean; error?: string; hint?: string; full?: boolean; children?: React.ReactNode;
+export function Field({ label, name, type = "text", required, error, hint, note = "optional", full, children, ...rest }: {
+  label: string; name: string; type?: string; required?: boolean; error?: string; hint?: string; note?: string; full?: boolean; children?: React.ReactNode;
 } & Omit<React.InputHTMLAttributes<HTMLInputElement>, "name" | "type">) {
   const id = `f-${name}`;
   return (
     <div className={`field${full ? " field--full" : ""}${error ? " has-error" : ""}`}>
-      <label htmlFor={id}>{label} {required ? <span className="req">*</span> : <span className="opt">(optional)</span>}</label>
+      <label htmlFor={id}>{label} {required ? <span className="req">*</span> : <span className="opt">({note})</span>}</label>
       {children ?? (type === "textarea"
         ? <textarea id={id} name={name} required={required} defaultValue={rest.defaultValue as string} placeholder={rest.placeholder} maxLength={rest.maxLength} />
         : <input id={id} name={name} type={type} required={required} aria-invalid={!!error} {...rest} />)}

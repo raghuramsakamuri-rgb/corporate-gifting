@@ -494,3 +494,11 @@ html:has(dialog:modal) { overflow: hidden; }
   .section-head--gift .gift-anim { order: 0; width: 130px; margin-top: 1rem; }
   .link-arrow, .site-header .brand { min-height: 44px; }
 }
+
+/* Quote form: extra fields */
+.more-details { margin-top: 1.25rem; border-top: 1px solid var(--line); }
+.more-details summary { cursor: pointer; padding: 1rem 0; font-weight: 700; color: var(--maroon-800); }
+.more-details summary .opt { font-weight: 400; color: var(--ink-soft); }
+.btn--wa { background: #1a7a42; border-color: #1a7a42; color: #fff; }
+.btn--wa:hover { background: #14622f; border-color: #14622f; color: #fff; }
+.btn--wa svg { width: 20px; height: 20px; }

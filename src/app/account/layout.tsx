@@ -1,3 +1,4 @@
+import { aiReady } from "@/lib/nav-sections";
 import Link from "next/link";
 import { ShellNav } from "@/components/shell-nav";
 import { Header } from "@/components/header";
@@ -17,7 +18,7 @@ export default async function AccountLayout({ children }: { children: React.Reac
           <Link href="/account/settings">Profile & notifications</Link>
           <Link href="/account/settings#password">Password</Link>
           <h4>Gifting</h4>
-          <Link href="/consultant">AI consultant</Link>
+          {aiReady() && <Link href="/consultant">AI consultant</Link>}
           <Link href="/gift-box">Gift-box builder</Link>
           <Link href="/enquire">New enquiry</Link>
           {isStaffRole(profile) && (<><h4>Team</h4><Link href="/admin">Admin dashboard</Link></>)}

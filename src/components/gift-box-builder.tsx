@@ -80,7 +80,7 @@ export function GiftBoxBuilder({ productOptions, packagingOptions, packaging, si
         <p>Your box is empty.</p>
         <div className="btn-row" style={{ justifyContent: "center" }}>
           <Link className="btn" href="/catalogue">Browse the catalogue</Link>
-          <Link className="btn btn--outline" href="/consultant">Ask the AI consultant</Link>
+          <Link className="btn btn--outline" href="/enquire">Get a free quote</Link>
         </div>
       </div>
     );
