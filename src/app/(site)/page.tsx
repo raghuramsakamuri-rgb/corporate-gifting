@@ -11,6 +11,7 @@ import { Testimonials } from "@/components/testimonials";
 import { upcomingOccasions, orderByDate } from "@/lib/occasions";
 import { formatDate } from "@/lib/format";
 import { festivals, PLAN_YEAR } from "@/lib/festivals";
+import { ABOUT_LINE, brandFacts } from "@/lib/brand-facts";
 
 // Royalty-free imagery carried over from the original brand website (Unsplash licence).
 const img = (id: string, style: PhotoStyle, w: 700 | 900 = 700) => photo(`https://images.unsplash.com/photo-${id}`, w, style);
@@ -252,6 +253,20 @@ export default async function Home() {
       )}
 
       <Testimonials />
+
+      <section className="section">
+        <div className="container split glance-split">
+          <div>
+            <p className="eyebrow">At a glance</p>
+            <h2>What is ARV Gifting &amp; Co?</h2>
+            <p className="lead">{ABOUT_LINE}</p>
+            <p className="mb-0"><Link href="/about" className="link-arrow">More about us <Arrow /></Link></p>
+          </div>
+          <dl className="glance">
+            {brandFacts.map((f) => <div key={f.label}><dt>{f.label}</dt><dd>{f.text}</dd></div>)}
+          </dl>
+        </div>
+      </section>
 
       <section className="section section--tight">
         <div className="container">

@@ -612,3 +612,11 @@ h1, h2 { text-wrap: balance; }
   .faq__item::details-content, .more-details::details-content { height: 0; overflow: clip; transition: height 0.4s var(--ease), content-visibility 0.4s allow-discrete; }
   .faq__item[open]::details-content, .more-details[open]::details-content { height: auto; }
 }
+
+/* Home page: key facts about the business */
+.glance-split { align-items: start; }
+.glance { margin: 0; border-top: 1px solid var(--line); }
+.glance div { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.2rem 1.5rem; padding: 0.95rem 0; border-bottom: 1px solid var(--line); }
+.glance dt { font-weight: 600; }
+.glance dd { margin: 0; color: var(--ink-soft); }
+@media (max-width: 640px) { .glance div { grid-template-columns: 1fr; } }

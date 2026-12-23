@@ -20,7 +20,7 @@ export default function OpenGraphImage() {
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.05 }}>{site.tagline}</div>
-          <div style={{ fontSize: 30, color: "#666666" }}>Corporate · Events · Weddings — gifts made with India&apos;s makers</div>
+          <div style={{ fontSize: 30, color: "#666666" }}>Corporate gifts and hampers from Bengaluru, delivered across India</div>
         </div>
       </div>
     ),

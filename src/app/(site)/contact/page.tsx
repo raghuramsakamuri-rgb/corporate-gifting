@@ -29,7 +29,7 @@ export default function ContactPage() {
               <a className="card card-link contact-card" href={`tel:${site.phone.replace(/\s/g, "")}`}>
                 <span className="eyebrow">Phone</span>
                 <strong>{site.phone}</strong>
-                <span className="small muted">Call us during working hours.</span>
+                <span className="small muted">{site.hours}.</span>
               </a>
             )}
             {site.email && (

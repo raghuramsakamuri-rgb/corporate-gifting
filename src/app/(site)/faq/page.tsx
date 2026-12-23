@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { PageHero } from "@/components/page-hero";
 import { FaqList } from "@/components/faq-list";
+import { JsonLd } from "@/components/json-ld";
 import { faqGroups } from "@/lib/faqs";
 
 export const metadata = {
@@ -11,6 +12,11 @@ export const metadata = {
 export default function FaqPage() {
   return (
     <>
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: faqGroups.flatMap((g) => g.items).map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+      }} />
       <PageHero eyebrow="Help" title={<>Questions, <em>answered</em></>} lead="Everything companies and families usually ask before they order. Can't find yours? Just ask us." />
       <section className="section section--tight">
         <div className="container stack" style={{ maxWidth: 860 }}>

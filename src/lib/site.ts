@@ -8,6 +8,7 @@ export const site = {
   phone: process.env.NEXT_PUBLIC_CONTACT_PHONE ?? "",
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "", // digits with country code
   city: process.env.NEXT_PUBLIC_CONTACT_CITY ?? "",
+  hours: "Monday to Saturday, 10 am to 7 pm", // same as the Google Business Profile
 };
 
 /** wa.me chat link with an optional pre-filled message. */

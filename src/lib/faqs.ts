@@ -1,3 +1,5 @@
+import { ABOUT_LINE } from "./brand-facts";
+
 /** Frequently asked questions, shown on /faq (all) and /contact (the first few). */
 export interface Faq { q: string; a: string }
 export interface FaqGroup { title: string; items: Faq[] }
@@ -76,6 +78,16 @@ export const faqGroups: FaqGroup[] = [
       {
         q: "What if something arrives damaged?",
         a: "Tell us within 48 hours of delivery with a photo of the item and packaging, and we'll arrange a replacement or a fair resolution.",
+      },
+    ],
+  },
+  {
+    title: "About us",
+    items: [
+      { q: "What is ARV Gifting & Co?", a: ABOUT_LINE },
+      {
+        q: "Do you have a shop I can visit?",
+        a: "We don't have a walk-in shop. You can see every gift online, and in Bengaluru we come to you. Call, message us on WhatsApp or send an enquiry to arrange it.",
       },
     ],
   },
